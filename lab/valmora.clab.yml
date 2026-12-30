@@ -29,6 +29,11 @@ topology:
       # no network-mode: the one node with a management interface, on the internal SOC network
       labels: { group: network, role: router }
       binds: [ configs/hq-rtr:/etc/frr ]   # its saved config: daemons (which FRR daemons run), frr.conf (vtysh "write file" updates it), vtysh.conf
+    hq-rtr2:
+      image: valmora/router:2027.03   # step 5: the second HQ router, VRRP backup for the staff gateway
+      labels: { group: network, role: router }
+      network-mode: none
+      binds: [ configs/hq-rtr2:/etc/frr ]
     hq-sw1:
       image: valmora/switch:2027.03
       labels: { group: network, role: switch }
@@ -142,6 +147,11 @@ topology:
     - endpoints: ["br1-rtr:eth2", "br1-staff1:eth1"]
     - endpoints: ["br2-rtr:eth2", "br2-staff1:eth1"]
     - endpoints: ["br3-rtr:eth2", "br3-staff1:eth1"]
+    # step 5: backup links between branches (OSPF cost 100), and the second HQ router
+    - endpoints: ["br1-rtr:eth4", "br2-rtr:eth3"]
+    - endpoints: ["br2-rtr:eth4", "br3-rtr:eth3"]
+    - endpoints: ["hq-sw1:eth5", "hq-rtr2:eth1"]   # staff VLAN 10, for VRRP
+    - endpoints: ["hq-rtr2:eth2", "br1-rtr:eth5"]
     # internet edge and the outside attacker
     - endpoints: ["hq-rtr:eth5", "edge:eth1"]
     - endpoints: ["edge:eth2", "kali:eth1"]

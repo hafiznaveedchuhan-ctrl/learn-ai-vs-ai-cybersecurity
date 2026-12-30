@@ -39,7 +39,7 @@ fi
 docker network inspect valmora-soc >/dev/null 2>&1 || \
   docker network create --internal --subnet 10.67.0.0/24 valmora-soc >/dev/null
 mkdir -p ../evidence-kali secrets
-FILTER="hq-rtr,hq-sw1,hq-sw2,hq-admin,hq-staff1,hq-atm1,hq-guest1,hq-voice1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,edge,kali"
+FILTER="hq-rtr,hq-rtr2,hq-sw1,hq-sw2,hq-admin,hq-staff1,hq-atm1,hq-guest1,hq-voice1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,edge,kali"
 [ "$SERVERS" = 1 ] && FILTER="$FILTER,dc1,files,web,mail,juice"
 clab deploy -t valmora.clab.yml --reconfigure --node-filter "$FILTER"
 # Each router reads its saved configuration (lab/configs/<router>/frr.conf, mounted as /etc/frr) when it starts,
@@ -71,9 +71,13 @@ head -1 secrets/radius-users.txt | docker exec -i clab-valmora-hq-staff1 sh /usr
 # Port security on the ATM port (hq-sw2 eth3): the ATM speaks once, so its address is the one pinned (sticky).
 docker exec clab-valmora-hq-atm1 ping -c1 -W1 10.66.0.65 >/dev/null 2>&1 || true
 docker exec clab-valmora-hq-sw2 sh /etc/switch/portsec.sh eth3 >/dev/null || echo "  hq-sw2: port security failed"
+# Interfaces FRR can't create itself (step 5): hq-rtr's VLAN sub-interfaces, and the VRRP interface on both HQ routers.
+for r in hq-rtr hq-rtr2; do
+  docker exec "clab-valmora-$r" sh /etc/frr/interfaces.sh >/dev/null || echo "  $r: interfaces failed"
+done
 # Router management (step 1): one local admin per router, SSH only. Each password is generated once into
 # lab/secrets/<router>-admin.pw (git-ignored) and piped in, so it never appears in a config, a log or the chat.
-for r in hq-rtr br1-rtr br2-rtr br3-rtr; do
+for r in hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr; do
   [ -f "configs/$r/mgmt.sh" ] || continue
   if [ ! -s "secrets/$r-admin.pw" ]; then
     (umask 077; openssl rand -base64 24 | tr -d '\n/+=' | cut -c1-24 > "secrets/$r-admin.pw")
