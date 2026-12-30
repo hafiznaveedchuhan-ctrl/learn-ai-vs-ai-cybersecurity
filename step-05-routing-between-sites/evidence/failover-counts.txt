@@ -1,0 +1,3 @@
+link failure (br1 eth1 shut): 5 of 75 pings lost at 5 per second
+OSPF failure on br1 (floating static takes over): 0 of 75 pings lost at 5 per second
+router failure (hq-rtr down, VRRP to hq-rtr2): 5 of 75 pings lost at 5 per second

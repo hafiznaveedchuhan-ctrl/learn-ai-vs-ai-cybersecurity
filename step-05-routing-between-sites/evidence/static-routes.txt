@@ -1,0 +1,35 @@
+# Static routing first (step 5, instruction 3): OSPF off on hq-rtr and br1-rtr, one static route each way
+
+## hq-rtr
+IPv4 unicast VRF default:
+C * 10.66.0.0/27 is directly connected, vrrp4-10, weight 1, 00:00:23
+C>* 10.66.0.0/27 is directly connected, eth1, weight 1, 00:00:23
+L>* 10.66.0.1/32 is directly connected, vrrp4-10, weight 1, 00:00:23
+L>* 10.66.0.2/32 is directly connected, eth1, weight 1, 00:00:23
+S>* 10.66.1.0/24 [1/0] via 10.66.250.2, eth2, weight 1, 00:00:06
+C>* 10.66.250.0/30 is directly connected, eth2, weight 1, 00:00:23
+L>* 10.66.250.1/32 is directly connected, eth2, weight 1, 00:00:23
+C>* 10.66.250.4/30 is directly connected, eth3, weight 1, 00:00:23
+L>* 10.66.250.5/32 is directly connected, eth3, weight 1, 00:00:23
+C>* 10.66.250.8/30 is directly connected, eth4, weight 1, 00:00:23
+L>* 10.66.250.9/32 is directly connected, eth4, weight 1, 00:00:23
+
+## br1-rtr
+IPv4 unicast VRF default:
+S>* 10.66.0.0/24 [1/0] via 10.66.250.1, eth1, weight 1, 00:00:06
+C>* 10.66.1.0/27 is directly connected, eth2, weight 1, 00:04:30
+L>* 10.66.1.1/32 is directly connected, eth2, weight 1, 00:04:30
+C>* 10.66.250.0/30 is directly connected, eth1, weight 1, 00:00:23
+L>* 10.66.250.2/32 is directly connected, eth1, weight 1, 00:00:23
+C>* 10.66.250.236/30 is directly connected, eth5, weight 1, 00:04:30
+L>* 10.66.250.238/32 is directly connected, eth5, weight 1, 00:04:30
+C>* 10.66.250.240/30 is directly connected, eth4, weight 1, 00:04:30
+L>* 10.66.250.241/32 is directly connected, eth4, weight 1, 00:04:30
+
+## br1-staff1 (10.66.1.10) to hq-staff1 (10.66.0.10) and back
+3 packets transmitted, 3 received, 0% packet loss, time 2053ms
+rtt min/avg/max/mdev = 0.072/0.074/0.077/0.002 ms
+
+## The same from br2-staff1, which has no static route at HQ's end: it fails
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1007ms
+

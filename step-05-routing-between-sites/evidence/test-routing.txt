@@ -1,0 +1,24 @@
+PASS  hq-staff1 reaches br2-staff1
+PASS  hq-staff1 reaches br3-staff1
+PASS  hq-staff1 reaches br1-staff1
+PASS  br2-staff1 reaches hq-staff1
+PASS  br2-staff1 reaches br3-staff1
+PASS  br2-staff1 reaches br1-staff1
+PASS  br3-staff1 reaches hq-staff1
+PASS  br3-staff1 reaches br2-staff1
+PASS  br3-staff1 reaches br1-staff1
+PASS  br1-staff1 reaches hq-staff1
+PASS  br1-staff1 reaches br2-staff1
+PASS  br1-staff1 reaches br3-staff1
+PASS  HQ sees branch 1 as one route, 10.66.1.0/24
+PASS  HQ sees branch 2 as one route, 10.66.2.0/24
+PASS  HQ sees branch 3 as one route, 10.66.3.0/24
+PASS  br1: OSPF route to HQ is in use, the floating static (AD 250) is not
+PASS  link down: br1 reaches HQ through br2
+      link failure: 5 of 75 pings lost (5 per second)
+PASS  OSPF down on br1: the floating static (AD 250) is now the route to HQ
+      OSPF failure on br1: 0 of 75 pings lost
+PASS  hq-rtr down: hq-rtr2 is VRRP master for 10.66.0.1
+      router failure: 5 of 75 pings lost
+PASS  hq-rtr back: it takes the gateway back (preempt)
+20 passed, 0 failed

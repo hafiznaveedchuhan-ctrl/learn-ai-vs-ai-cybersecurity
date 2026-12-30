@@ -1,0 +1,104 @@
+# OSPF across HQ and the three branches (single area 0). Costs from the design call: main links 10, branch-to-branch backup 100, hq-rtr2-br1 50.
+# Note: in this capture hq-rtr's staff VLAN is eth1 (untagged); in the full lab it is the sub-interface eth1.10.
+
+## hq-rtr: neighbours
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.66.255.11      1 Full/-          4.733s             3.597s 10.66.250.2     eth2:10.66.250.1                     1     0     0
+10.66.255.12      1 Full/-          9.734s             3.268s 10.66.250.6     eth3:10.66.250.5                     2     0     0
+10.66.255.13      1 Full/-          9.734s             3.267s 10.66.250.10    eth4:10.66.250.9                     1     0     0
+
+
+## hq-rtr2: neighbours
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.66.255.11      1 Full/-          10.285s            3.693s 10.66.250.238   eth2:10.66.250.237                   0     0     0
+
+
+## br1-rtr: neighbours
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.66.255.1       1 Full/-          4.865s             3.230s 10.66.250.1     eth1:10.66.250.2                     1     0     0
+10.66.255.12      1 Full/-          4.865s             3.501s 10.66.250.242   eth4:10.66.250.241                   1     0     0
+10.66.255.2       1 Full/-          10.350s            3.656s 10.66.250.237   eth5:10.66.250.238                   1     0     0
+
+
+## br2-rtr: neighbours
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.66.255.11      1 Full/-          9.583s             3.465s 10.66.250.241   eth3:10.66.250.242                   1     0     0
+10.66.255.13      1 Full/-          4m53s              3.465s 10.66.250.246   eth4:10.66.250.245                   0     0     0
+10.66.255.1       1 Full/-          9.947s             3.232s 10.66.250.5     eth1:10.66.250.6                     1     0     0
+
+
+## br3-rtr: neighbours
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.66.255.12      1 Full/-          4m53s              3.401s 10.66.250.245   eth3:10.66.250.246                   0     0     0
+10.66.255.1       1 Full/-          10.016s            3.241s 10.66.250.9     eth1:10.66.250.10                    0     0     0
+
+
+## hq-rtr: OSPF interfaces (passive = no hellos on host-facing ports)
+eth1 is up
+  Router ID 10.66.255.1, Network Type BROADCAST, Cost: 10
+    No Hellos (Passive interface)
+eth2 is up
+  Router ID 10.66.255.1, Network Type POINTOPOINT, Cost: 10
+eth3 is up
+  Router ID 10.66.255.1, Network Type POINTOPOINT, Cost: 10
+eth4 is up
+  Router ID 10.66.255.1, Network Type POINTOPOINT, Cost: 10
+
+## br1-rtr: OSPF interfaces
+eth1 is up
+  Router ID 10.66.255.11, Network Type POINTOPOINT, Cost: 10
+eth4 is up
+  Router ID 10.66.255.11, Network Type POINTOPOINT, Cost: 100
+eth5 is up
+  Router ID 10.66.255.11, Network Type POINTOPOINT, Cost: 50
+
+## hq-rtr routing table
+IPv4 unicast VRF default:
+O   10.66.0.0/24 [110/111] via 10.66.250.2, eth2, weight 1, 00:00:04
+                           via 10.66.250.6, eth3, weight 1, 00:00:04
+S>* 10.66.0.0/24 [1/0] unreachable (blackhole), weight 1, 00:00:11
+C * 10.66.0.0/27 is directly connected, vrrp4-10, weight 1, 00:00:47
+C>* 10.66.0.0/27 is directly connected, eth1, weight 1, 00:00:47
+L>* 10.66.0.1/32 is directly connected, vrrp4-10, weight 1, 00:00:47
+L>* 10.66.0.2/32 is directly connected, eth1, weight 1, 00:00:47
+O>* 10.66.1.0/24 [110/11] via 10.66.250.2, eth2, weight 1, 00:00:04
+O>* 10.66.2.0/24 [110/11] via 10.66.250.6, eth3, weight 1, 00:00:04
+O>* 10.66.3.0/24 [110/11] via 10.66.250.10, eth4, weight 1, 00:00:04
+C>* 10.66.250.0/30 is directly connected, eth2, weight 1, 00:00:47
+L>* 10.66.250.1/32 is directly connected, eth2, weight 1, 00:00:47
+C>* 10.66.250.4/30 is directly connected, eth3, weight 1, 00:00:47
+L>* 10.66.250.5/32 is directly connected, eth3, weight 1, 00:00:47
+C>* 10.66.250.8/30 is directly connected, eth4, weight 1, 00:00:47
+L>* 10.66.250.9/32 is directly connected, eth4, weight 1, 00:00:47
+O>* 10.66.250.236/30 [110/60] via 10.66.250.2, eth2, weight 1, 00:00:05
+O>* 10.66.250.240/30 [110/110] via 10.66.250.2, eth2, weight 1, 00:00:05
+  *                            via 10.66.250.6, eth3, weight 1, 00:00:05
+O>* 10.66.250.244/30 [110/110] via 10.66.250.6, eth3, weight 1, 00:00:05
+  *                            via 10.66.250.10, eth4, weight 1, 00:00:05
+
+## br1-rtr: the floating static is configured but not selected
+Routing entry for 10.66.0.0/24
+  Known via "static", distance 250, metric 0, best
+  Last update 00:00:10 ago
+  Flags: Recursion Selected RR Distance 
+  Status: Installed 
+  * 10.66.250.242, via eth4, weight 1
+
+
+## VRRP on hq-rtr (master) and hq-rtr2 (backup)
+ Interface                               eth1                
+ Status (v4)                             Master              
+ Priority                                120                 
+ Effective Priority (v4)                 120                 
+ Effective Priority (v6)                 120                 
+ ..................................      10.66.0.1           
+ Interface                               eth1                
+ Status (v4)                             Backup              
+ Priority                                100                 
+ Effective Priority (v4)                 100                 
+ Effective Priority (v6)                 100                 
