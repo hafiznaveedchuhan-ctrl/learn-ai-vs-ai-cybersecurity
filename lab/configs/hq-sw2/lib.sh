@@ -47,6 +47,17 @@ bundle() {
 # loop PORT...: two separate trunks with no bundle, so spanning tree has to block one (instruction 5's demonstration).
 loop_trunks() { for p in "$@"; do trunk "$p"; done; }
 
+# mgmt_ip ADDR/LEN GATEWAY: the switch's own address on the management VLAN (60), used to reach RADIUS
+# and for SSH later (IOS: interface Vlan60 / ip address ... / ip default-gateway ...).
+mgmt_ip() {
+  ip link del mgmt 2>/dev/null || true
+  bridge vlan add dev br0 vid 60 self
+  ip link add link br0 name mgmt type vlan id 60
+  ip addr add "$1" dev mgmt
+  ip link set mgmt up
+  ip route replace default via "$2" dev mgmt
+}
+
 finish() {
   # Nothing is left in VLAN 1, and no port is left out of the bridge by mistake.
   bridge vlan del dev br0 vid 1 self 2>/dev/null || true

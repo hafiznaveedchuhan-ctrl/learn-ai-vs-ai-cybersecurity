@@ -17,4 +17,5 @@ fi
 access eth3 30                   # hq-atm1
 access eth4 40                   # hq-guest1
 access eth5 50                   # hq-voice1
+mgmt_ip 10.66.0.163/27 10.66.0.161     # management VLAN 60
 finish
