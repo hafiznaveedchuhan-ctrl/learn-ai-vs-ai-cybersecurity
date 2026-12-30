@@ -1,0 +1,5 @@
+PASS  ATM port up with one pinned MAC
+PASS  second MAC: port shut (err-disabled)
+PASS  eth3 is down
+PASS  port cleared and the ATM pinned again
+4 passed, 0 failed

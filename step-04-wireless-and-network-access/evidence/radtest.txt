@@ -1,0 +1,7 @@
+# radtest against the lab RADIUS server (synthetic account; the password and shared secret are not shown)
+$ radtest fake.amina.raza <right password> 127.0.0.1 0 <secret>
+Sent Access-Request Id 93 from 0.0.0.0:40054 to 127.0.0.1:1812 length 85
+Received Access-Accept Id 93 from 127.0.0.1:1812 to 127.0.0.1:40054 length 38
+$ radtest fake.amina.raza <wrong password> 127.0.0.1 0 <secret>
+Sent Access-Request Id 33 from 0.0.0.0:35710 to 127.0.0.1:1812 length 85
+Received Access-Reject Id 33 from 127.0.0.1:1812 to 127.0.0.1:35710 length 38

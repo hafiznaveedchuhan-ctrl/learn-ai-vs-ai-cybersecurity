@@ -1,0 +1,24 @@
+# Port security on hq-sw2 eth3 (hq-atm1's port): one MAC, sticky, violation shutdown
+## 1. hq-atm1 alone on the port: its MAC is pinned
+Port Status                : Secure-up (before the second device)
+Sticky MAC Address         : ae:7c:20:d1:e0:b4
+
+## 2. A second device (02:00:00:00:0b:22) is connected behind the same port and sends an ARP request
+$ tcpdump -eni eth3
+20:12:53.750435 02:00:00:00:0b:22 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 10.66.0.80 tell 10.66.0.71, length 28
+
+## 3. The switch shuts the port (show port-security interface eth3)
+Port Security              : Enabled
+Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Maximum MAC Addresses      : 1
+Sticky MAC Address         : ae:7c:20:d1:e0:b4
+Security Violation Count   : 1
+Last violation             : 2026-12-30T20:12:54Z eth3 err-disabled: frame from a MAC other than ae:7c:20:d1:e0:b4
+$ ip -br link show eth3
+eth3@if38        DOWN           c2:c8:51:77:94:28 <BROADCAST,MULTICAST> 
+
+## 4. hq-atm1 itself is cut off too, until the cause is removed and the port is cleared
+$ portsec.sh --clear eth3
+hq-sw2: eth3 cleared and back up; the next device heard is pinned again (run portsec.sh eth3)
+eth3@if38        UP             c2:c8:51:77:94:28 <BROADCAST,MULTICAST,UP,LOWER_UP> 

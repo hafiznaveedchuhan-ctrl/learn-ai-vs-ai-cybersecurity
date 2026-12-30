@@ -1,0 +1,8 @@
+PASS  radtest: right password gets Access-Accept
+PASS  radtest: wrong password gets Access-Reject
+PASS  hq-staff1 signs in (EAP success)
+PASS  signed in: hq-staff1's frames pass the switch into VLAN 10
+PASS  wrong password: sign-in refused
+PASS  refused: hq-staff1 gets no network (design call)
+PASS  switch logs blocked frames (DOT1X-BLOCK)
+7 passed, 0 failed

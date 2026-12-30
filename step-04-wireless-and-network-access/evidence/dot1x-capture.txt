@@ -1,0 +1,84 @@
+# 802.1X sign-in captured on hq-sw1 (synthetic account fake.bilal.khan): first the right password, then a wrong one
+## EAPOL on eth3 (staff desktop port)
+    1   0.000000 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAPOL 18 Start
+    2   0.000365 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 23 Request, Identity
+    3   0.000558 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAP 38 Response, Identity
+    4   0.002165 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 24 Request, Protected EAP (EAP-PEAP)
+    5   0.003645 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1 227 Client Hello
+    6   0.005740 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 1022 Request, Protected EAP (EAP-PEAP)
+    7   0.005842 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAP 24 Response, Protected EAP (EAP-PEAP)
+    8   0.006459 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 189 Server Hello, Certificate, Server Key Exchange, Server Hello Done
+    9   0.007072 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 121 Client Key Exchange, Change Cipher Spec, Encrypted Handshake Message
+   10   0.007716 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 75 Change Cipher Spec, Encrypted Handshake Message
+   11   0.007855 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAP 24 Response, Protected EAP (EAP-PEAP)
+   12   0.008544 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 58 Application Data
+   13   0.008637 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 69 Application Data
+   14   0.009183 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 55 Application Data
+   15   0.009272 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 55 Application Data
+   16   0.009629 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 91 Application Data
+   17   0.009762 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 123 Application Data
+   18   0.010254 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 100 Application Data
+   19   0.010351 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 55 Application Data
+   20   0.010827 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 64 Application Data
+   21   0.010916 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 64 Application Data
+   22   0.011355 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 22 Success
+   23   9.102953 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAPOL 18 Start
+   24   9.103189 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 23 Request, Identity
+   25   9.103380 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAP 38 Response, Identity
+   26   9.104214 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 24 Request, Protected EAP (EAP-PEAP)
+   27   9.105298 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 227 Client Hello
+   28   9.106537 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 1022 Request, Protected EAP (EAP-PEAP)
+   29   9.106627 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAP 24 Response, Protected EAP (EAP-PEAP)
+   30   9.107018 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 189 Server Hello, Certificate, Server Key Exchange, Server Hello Done
+   31   9.107822 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 121 Client Key Exchange, Change Cipher Spec, Encrypted Handshake Message
+   32   9.108753 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 75 Change Cipher Spec, Encrypted Handshake Message
+   33   9.108954 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge EAP 24 Response, Protected EAP (EAP-PEAP)
+   34   9.109431 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 58 Application Data
+   35   9.109556 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 69 Application Data
+   36   9.110166 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 55 Application Data
+   37   9.110289 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 55 Application Data
+   38   9.110774 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 91 Application Data
+   39   9.110948 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 123 Application Data
+   40   9.111297 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge TLSv1.2 64 Application Data
+   41   9.111441 9a:b9:3e:a8:83:6c → Nearest-non-TPMR-bridge TLSv1.2 64 Application Data
+   42  10.113042 52:e0:1e:9a:c0:07 → Nearest-non-TPMR-bridge EAP 22 Failure
+
+## RADIUS on eth4 (hq-sw1 -> radius 10.66.0.171)
+    1   0.000000  10.66.0.162 → 10.66.0.171  RADIUS 223 Access-Request id=19
+    2   0.000510  10.66.0.171 → 10.66.0.162  RADIUS 106 Access-Challenge id=19
+    3   0.002419  10.66.0.162 → 10.66.0.171  RADIUS 430 Access-Request id=20
+    4   0.004094  10.66.0.171 → 10.66.0.162  RADIUS 1110 Access-Challenge id=20
+    5   0.004596  10.66.0.162 → 10.66.0.171  RADIUS 227 Access-Request id=21
+    6   0.004825  10.66.0.171 → 10.66.0.162  RADIUS 271 Access-Challenge id=21
+    7   0.005774  10.66.0.162 → 10.66.0.171  RADIUS 324 Access-Request id=22
+    8   0.006097  10.66.0.171 → 10.66.0.162  RADIUS 157 Access-Challenge id=22
+    9   0.006792  10.66.0.162 → 10.66.0.171  RADIUS 227 Access-Request id=23
+   10   0.006979  10.66.0.171 → 10.66.0.162  RADIUS 140 Access-Challenge id=23
+   11   0.007313  10.66.0.162 → 10.66.0.171  RADIUS 272 Access-Request id=24
+   12   0.007629  10.66.0.171 → 10.66.0.162  RADIUS 137 Access-Challenge id=24
+   13   0.007944  10.66.0.162 → 10.66.0.171  RADIUS 258 Access-Request id=25
+   14   0.008106  10.66.0.171 → 10.66.0.162  RADIUS 173 Access-Challenge id=25
+   15   0.008407  10.66.0.162 → 10.66.0.171  RADIUS 326 Access-Request id=26
+   16   0.008682  10.66.0.171 → 10.66.0.162  RADIUS 182 Access-Challenge id=26
+   17   0.009026  10.66.0.162 → 10.66.0.171  RADIUS 258 Access-Request id=27
+   18   0.009230  10.66.0.171 → 10.66.0.162  RADIUS 146 Access-Challenge id=27
+   19   0.009562  10.66.0.162 → 10.66.0.171  RADIUS 267 Access-Request id=28
+   20   0.009734  10.66.0.171 → 10.66.0.162  RADIUS 225 Access-Accept id=28
+   21   9.102198  10.66.0.162 → 10.66.0.171  RADIUS 223 Access-Request id=29
+   22   9.102641  10.66.0.171 → 10.66.0.162  RADIUS 106 Access-Challenge id=29
+   23   9.104027  10.66.0.162 → 10.66.0.171  RADIUS 430 Access-Request id=30
+   24   9.104912  10.66.0.171 → 10.66.0.162  RADIUS 1110 Access-Challenge id=30
+   25   9.105324  10.66.0.162 → 10.66.0.171  RADIUS 227 Access-Request id=31
+   26   9.105492  10.66.0.171 → 10.66.0.162  RADIUS 271 Access-Challenge id=31
+   27   9.106600  10.66.0.162 → 10.66.0.171  RADIUS 324 Access-Request id=32
+   28   9.107111  10.66.0.171 → 10.66.0.162  RADIUS 157 Access-Challenge id=32
+   29   9.107681  10.66.0.162 → 10.66.0.171  RADIUS 227 Access-Request id=33
+   30   9.107887  10.66.0.171 → 10.66.0.162  RADIUS 140 Access-Challenge id=33
+   31   9.108295  10.66.0.162 → 10.66.0.171  RADIUS 272 Access-Request id=34
+   32   9.108600  10.66.0.171 → 10.66.0.162  RADIUS 137 Access-Challenge id=34
+   33   9.109026  10.66.0.162 → 10.66.0.171  RADIUS 258 Access-Request id=35
+   34   9.109205  10.66.0.171 → 10.66.0.162  RADIUS 173 Access-Challenge id=35
+   35   9.109578  10.66.0.162 → 10.66.0.171  RADIUS 326 Access-Request id=36
+   36   9.109779  10.66.0.171 → 10.66.0.162  RADIUS 146 Access-Challenge id=36
+   37   9.110082  10.66.0.162 → 10.66.0.171  RADIUS 267 Access-Request id=37
+   38  10.111237  10.66.0.171 → 10.66.0.162  RADIUS 86 Access-Reject id=37

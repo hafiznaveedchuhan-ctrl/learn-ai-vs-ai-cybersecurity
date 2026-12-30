@@ -1,0 +1,7 @@
+Port Security              : Enabled
+Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Maximum MAC Addresses      : 1
+Sticky MAC Address         : ae:7c:20:d1:e0:b4
+Security Violation Count   : 1
+Last violation             : 2026-12-30T20:17:44Z eth3 err-disabled: frame from a MAC other than ae:7c:20:d1:e0:b4

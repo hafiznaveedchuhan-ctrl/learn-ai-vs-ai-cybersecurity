@@ -1,0 +1,28 @@
+# 802.1X on hq-sw1 eth3 (hq-staff1's port), design call B: no sign-in, no network
+# (test target 10.66.0.30 = a test address on the same segment, used only for this check)
+
+## A. Right password (synthetic fake.amina.raza)
+$ grep -E 'EAP-(SUCCESS|FAILURE)' /run/wpa-eth1.log | tail -1
+eth1: CTRL-EVENT-EAP-SUCCESS EAP authentication completed successfully
+$ nft list set bridge dot1x authorized | grep elements
+		elements = { "eth3" . 9a:b9:3e:a8:83:6c }
+$ ping -c2 -W1 10.66.0.30 | tail -2
+2 packets transmitted, 2 received, 0% packet loss, time 1031ms
+rtt min/avg/max/mdev = 0.060/0.088/0.116/0.028 ms
+
+## B. Wrong password: the server refuses, the switch removes the device, everything but EAPOL is dropped
+$ grep -E 'EAP-(SUCCESS|FAILURE)' /run/wpa-eth1.log | tail -1
+eth1: CTRL-EVENT-EAP-FAILURE EAP authentication failed
+$ nft list set bridge dot1x authorized | grep -c elements || echo 'no device authorized'
+0
+no device authorized
+$ ping -c2 -W1 10.66.0.30 | tail -2
+2 packets transmitted, 0 received, 100% packet loss, time 1011ms
+
+$ nft list chain bridge dot1x gate | grep counter
+		iifname "eth3" counter packets 7 bytes 420 log prefix "DOT1X-BLOCK " drop
+
+## C. A device that never signs in (supplicant stopped)
+$ ping -c2 -W1 10.66.0.30 | tail -2
+2 packets transmitted, 0 received, 100% packet loss, time 1006ms
+
