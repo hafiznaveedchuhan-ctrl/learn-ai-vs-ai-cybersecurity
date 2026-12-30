@@ -45,6 +45,15 @@ clab deploy -t valmora.clab.yml --reconfigure --node-filter "$FILTER"
 # Each router reads its saved configuration (lab/configs/<router>/frr.conf, mounted as /etc/frr) when it starts,
 # and vtysh "write file" saves back to the same file. The switch's saved configuration is applied here:
 docker exec clab-valmora-hq-sw1 sh /etc/switch/apply.sh 2>/dev/null || true
+# Router management (step 1): one local admin per router, SSH only. Each password is generated once into
+# lab/secrets/<router>-admin.pw (git-ignored) and piped in, so it never appears in a config, a log or the chat.
+for r in hq-rtr br1-rtr br2-rtr br3-rtr; do
+  [ -f "configs/$r/mgmt.sh" ] || continue
+  if [ ! -s "secrets/$r-admin.pw" ]; then
+    (umask 077; openssl rand -base64 24 | tr -d '\n/+=' | cut -c1-24 > "secrets/$r-admin.pw")
+  fi
+  docker exec -i "clab-valmora-$r" sh /etc/frr/mgmt.sh < "secrets/$r-admin.pw" || echo "  $r: management set-up failed"
+done
 if [ "$SERVERS" = 1 ]; then
   echo "Server hardware (MAC) addresses, for your DHCP reservations (step 13):"
   for s in dc1 files web mail juice; do
