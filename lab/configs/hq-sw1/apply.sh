@@ -23,4 +23,5 @@ access eth2 60                   # hq-admin
 access eth3 10                   # hq-staff1
 access eth4 60                   # radius
 for p in eth10 eth11 eth12 eth13 eth14; do access "$p" 20; done   # servers (lab/up.sh --servers)
+mgmt_ip 10.66.0.162/27 10.66.0.161     # management VLAN 60
 finish
