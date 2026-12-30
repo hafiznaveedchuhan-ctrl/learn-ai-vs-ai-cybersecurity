@@ -1,0 +1,22 @@
+{
+  "_note": "Ten subnets from plan-ipv4.md with their answers, as the calculator's test cases. Check each by hand and correct any line that is wrong; the tests then hold the calculator to your answers.",
+  "subnets": [
+    { "input": "10.66.0.10/27",   "network": "10.66.0.0",    "broadcast": "10.66.0.31",    "firstHost": "10.66.0.1",    "lastHost": "10.66.0.30",    "usableHosts": 30 },
+    { "input": "10.66.0.40/27",   "network": "10.66.0.32",   "broadcast": "10.66.0.63",    "firstHost": "10.66.0.33",   "lastHost": "10.66.0.62",    "usableHosts": 30 },
+    { "input": "10.66.17.70/27",  "network": "10.66.17.64",  "broadcast": "10.66.17.95",   "firstHost": "10.66.17.65",  "lastHost": "10.66.17.94",   "usableHosts": 30 },
+    { "input": "10.66.17.100/27", "network": "10.66.17.96",  "broadcast": "10.66.17.127",  "firstHost": "10.66.17.97",  "lastHost": "10.66.17.126",  "usableHosts": 30 },
+    { "input": "10.66.23.150/27", "network": "10.66.23.128", "broadcast": "10.66.23.159",  "firstHost": "10.66.23.129", "lastHost": "10.66.23.158",  "usableHosts": 30 },
+    { "input": "10.66.40.190/27", "network": "10.66.40.160", "broadcast": "10.66.40.191",  "firstHost": "10.66.40.161", "lastHost": "10.66.40.190",  "usableHosts": 30 },
+    { "input": "10.66.5.200/24",  "network": "10.66.5.0",    "broadcast": "10.66.5.255",   "firstHost": "10.66.5.1",    "lastHost": "10.66.5.254",   "usableHosts": 254 },
+    { "input": "10.66.250.6/30",  "network": "10.66.250.4",  "broadcast": "10.66.250.7",   "firstHost": "10.66.250.5",  "lastHost": "10.66.250.6",   "usableHosts": 2 },
+    { "input": "10.66.12.37/26",  "network": "10.66.12.0",   "broadcast": "10.66.12.63",   "firstHost": "10.66.12.1",   "lastHost": "10.66.12.62",   "usableHosts": 62 },
+    { "input": "10.66.33.1/18",   "network": "10.66.0.0",    "broadcast": "10.66.63.255",  "firstHost": "10.66.0.1",    "lastHost": "10.66.63.254",  "usableHosts": 16382 }
+  ],
+  "summaries": [
+    { "subnets": ["10.66.17.0/27", "10.66.17.32/27", "10.66.17.64/27", "10.66.17.96/27", "10.66.17.128/27", "10.66.17.160/27", "10.66.17.192/27", "10.66.17.224/27"], "summary": "10.66.17.0/24" },
+    { "subnets": ["10.66.16.0/24", "10.66.17.0/24", "10.66.18.0/24", "10.66.19.0/24"], "summary": "10.66.16.0/22" },
+    { "subnets": ["10.66.17.0/24", "10.66.18.0/24"], "summary": null },
+    { "subnets": ["10.66.17.0/27", "10.66.17.64/27"], "summary": null },
+    { "subnets": ["10.66.17.0/25", "10.66.17.64/26"], "summary": null }
+  ]
+}
