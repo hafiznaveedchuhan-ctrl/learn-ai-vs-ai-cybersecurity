@@ -1,0 +1,22 @@
+! br2-rtr: Cisco IOS form of lab/configs/br2-rtr/frr.conf (management only so far; addresses and routing follow in steps 2 to 6)
+hostname br2-rtr
+banner motd ^
+Authorised access only. All activity on this device is logged and monitored. Disconnect now if you are not authorised.
+^
+username admin privilege 15 algorithm-type scrypt secret <lab/secrets/br2-rtr-admin.pw>
+ip domain-name valmora.lab
+crypto key generate rsa modulus 2048
+ip ssh version 2
+ip ssh authentication-retries 3
+ip ssh time-out 30
+service password-encryption
+no ip http server
+line vty 0 4
+ transport input ssh
+ login local
+ exec-timeout 10 0
+line console 0
+ login local
+ exec-timeout 10 0
+end
+copy running-config startup-config
