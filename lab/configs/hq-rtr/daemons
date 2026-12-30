@@ -1,10 +1,10 @@
 # FRRouting daemons for this router. You turn on what each step needs (ospfd in step 5, bgpd if you choose).
 zebra=yes
 staticd=yes
-ospfd=no
+ospfd=yes
 ospf6d=no
 bgpd=no
-vrrpd=no
+vrrpd=yes
 vtysh_enable=yes
 mgmtd_options="  -A 127.0.0.1"
 zebra_options="  -A 127.0.0.1 -s 90000000"
