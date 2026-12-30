@@ -1,0 +1,70 @@
+! Valmora Bank, HQ network access (step 4): the IOS form of what lab/configs/ does on the lab switches.
+! Shared secrets and passwords are never written here: <RADIUS-SECRET> is typed on the device.
+
+! ---------- AAA and the RADIUS server (hq-sw1) ----------
+aaa new-model
+aaa authentication dot1x default group radius
+aaa authorization network default group radius
+aaa accounting dot1x default start-stop group radius
+!
+radius server VALMORA-RADIUS
+ address ipv4 10.66.0.171 auth-port 1812 acct-port 1813
+ key <RADIUS-SECRET>
+!
+ip radius source-interface Vlan60
+!
+interface Vlan60
+ description management (switch's own address, reaches RADIUS)
+ ip address 10.66.0.162 255.255.255.224
+ip default-gateway 10.66.0.161
+!
+dot1x system-auth-control
+!
+! ---------- 802.1X on the staff access port (design call: a device that fails gets no network) ----------
+interface GigabitEthernet1/0/3
+ description hq-staff1 (staff, VLAN 10)
+ switchport mode access
+ switchport access vlan 10
+ authentication port-control auto
+ authentication host-mode single-host
+ authentication violation restrict
+ authentication timer reauthenticate 3600
+ authentication periodic
+ dot1x pae authenticator
+ dot1x timeout tx-period 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+! No "authentication event fail action authorize vlan" and no guest VLAN:
+! a failed or missing sign-in leaves the port unauthorized (only EAPOL passes).
+!
+! Check:  show dot1x all
+!         show authentication sessions interface Gi1/0/3 details
+!         test aaa group radius fake.amina.raza <password> new-code
+
+! ---------- Port security on the ATM access port (hq-sw2) ----------
+interface GigabitEthernet1/0/3
+ description hq-atm1 (ATM, VLAN 30)
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation shutdown
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+! Check:  show port-security interface Gi1/0/3
+!         show port-security address
+! After a violation the port is err-disabled. Remove the cause, then:
+!   interface Gi1/0/3
+!    shutdown
+!    no shutdown
+! (or "errdisable recovery cause psecure-violation" with an interval, if the bank wants automatic recovery)
+
+! ---------- The three violation modes ----------
+! protect   frames from the extra MAC are dropped silently; no log, no counter. The port stays up.
+! restrict  frames from the extra MAC are dropped, a syslog message is sent and the violation counter rises.
+!           The port stays up for the known device.
+! shutdown  the first frame from the extra MAC puts the port in err-disabled: the known device is cut off too,
+!           until someone fixes the cause and brings the port back. Chosen for the ATM ports, because a second
+!           device on an ATM cable is an attack until shown otherwise.
