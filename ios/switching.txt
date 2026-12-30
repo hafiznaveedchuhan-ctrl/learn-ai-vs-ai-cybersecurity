@@ -1,0 +1,70 @@
+! HQ switching (step 3): the Linux bridge form (lab/configs/hq-sw1/apply.sh, hq-sw2/apply.sh, lib.sh) beside Cisco IOS.
+! Design call: hq-sw1 root (4096), hq-sw2 backup root (8192); native VLAN 999 carries nothing; VLAN 1 used nowhere.
+!
+! ---------------------------------------------------------------- VLANs (both switches)
+! Linux bridge                                        | Cisco IOS
+! ip link add br0 type bridge vlan_filtering 1 \      | vlan 10
+!   vlan_default_pvid 0                               |  name staff
+! bridge vlan add dev br0 vid 10 self                 | vlan 20
+! (the same for 20, 30, 40, 50, 60)                   |  name servers
+!                                                     | vlan 30
+!                                                     |  name atm
+!                                                     | vlan 40
+!                                                     |  name guest
+!                                                     | vlan 50
+!                                                     |  name voice
+!                                                     | vlan 60
+!                                                     |  name mgmt
+!                                                     | vlan 999
+!                                                     |  name native-unused
+!
+! ---------------------------------------------------------------- Access ports (hq-sw1 eth3 = hq-staff1)
+! ip link set eth3 master br0                         | interface GigabitEthernet1/0/3
+! bridge vlan del dev eth3 vid 1                      |  description hq-staff1
+! bridge vlan add dev eth3 vid 10 pvid untagged       |  switchport mode access
+!                                                     |  switchport access vlan 10
+!                                                     |  switchport nonegotiate
+! bridge link set dev eth3 guard on                   |  spanning-tree portfast
+!   (guard = BPDU guard)                              |  spanning-tree bpduguard enable
+! Other access ports: hq-sw1 eth2 hq-admin (60), eth4 radius (60), eth10-14 servers (20);
+!                     hq-sw2 eth3 hq-atm1 (30), eth4 hq-guest1 (40), eth5 hq-voice1 (50).
+! A desk phone with a PC behind it would use, on IOS:  switchport access vlan 10 / switchport voice vlan 50
+!
+! ---------------------------------------------------------------- Trunks (hq-sw1 eth1 to hq-rtr, bond0 to hq-sw2)
+! bridge vlan add dev eth1 vid 10 (… 20 30 40 50 60)  | interface GigabitEthernet1/0/1
+!   tagged: no "untagged" flag                        |  switchport mode trunk
+! bridge vlan add dev eth1 vid 999 pvid untagged      |  switchport trunk native vlan 999
+!   (untagged frames land in 999, which goes nowhere) |  switchport trunk allowed vlan 10,20,30,40,50,60,999
+! bridge vlan del dev eth1 vid 1                      |  switchport nonegotiate
+!
+! ---------------------------------------------------------------- Spanning tree
+! ip link set br0 type bridge stp_state 1             | spanning-tree mode rapid-pvst
+!   (the kernel bridge runs 802.1D; Rapid STP on      |
+!    Linux needs mstpd)                               |
+! hq-sw1: ... priority 4096                           | hq-sw1(config)# spanning-tree vlan 10,20,30,40,50,60 priority 4096
+! hq-sw2: ... priority 8192                           | hq-sw2(config)# spanning-tree vlan 10,20,30,40,50,60 priority 8192
+!                                                     |   (or: spanning-tree vlan … root primary / root secondary)
+! bridge link set dev eth3 cost 100                   | spanning-tree cost 100 (on an interface)
+! Check: bridge link show; cat .../brport/state       | show spanning-tree vlan 10
+!
+! ---------------------------------------------------------------- BPDU guard recovery (a rogue switch on eth3)
+! (port goes to "disabled")                           | %SPANTREE-2-BLOCK_BPDUGUARD ... err-disabled
+! unplug the rogue switch, then:                      | unplug the rogue switch, then:
+! ip link set eth3 down; ip link set eth3 up          | interface Gi1/0/3
+!                                                     |  shutdown
+!                                                     |  no shutdown
+!                                                     | (or: errdisable recovery cause bpduguard)
+!
+! ---------------------------------------------------------------- LACP bundle (hq-sw1 eth20+eth21, hq-sw2 eth1+eth2)
+! ip link add bond0 type bond mode 802.3ad \          | interface range Gi1/0/20 - 21
+!   lacp_rate fast miimon 100                         |  channel-group 1 mode active
+! ip link set eth20 master bond0                      | interface Port-channel1
+! ip link set eth21 master bond0                      |  switchport mode trunk
+! (bond0 then made a trunk, as above)                 |  switchport trunk native vlan 999
+!                                                     |  switchport trunk allowed vlan 10,20,30,40,50,60,999
+! Check: cat /proc/net/bonding/bond0                  | show etherchannel summary
+!
+! ---------------------------------------------------------------- Checking it
+! bridge vlan show                                    | show vlan brief / show interfaces trunk
+! bridge link show                                    | show spanning-tree
+! bridge fdb show br br0                              | show mac address-table
