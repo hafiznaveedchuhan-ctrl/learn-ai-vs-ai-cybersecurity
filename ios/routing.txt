@@ -1,0 +1,153 @@
+! Valmora Bank: routing between sites (step 5), the IOS form of lab/configs/<router>/frr.conf.
+! Interface names: Gi0/1 = eth1 (HQ: trunk to hq-sw1), Gi0/2..Gi0/4 = eth2..eth4, Gi0/5 = eth5.
+
+! ===================== 1. Static routes first (HQ and branch 1 only) =====================
+! hq-rtr
+ip route 10.66.1.0 255.255.255.0 10.66.250.2        ! branch 1's block, next hop br1-rtr's WAN address
+! br1-rtr
+ip route 10.66.0.0 255.255.255.0 10.66.250.1        ! HQ's block, next hop hq-rtr's WAN address
+!
+! Reading a line of "show ip route":
+!   S    10.66.1.0/24 [1/0] via 10.66.250.2, GigabitEthernet0/2
+!   S = static, 10.66.1.0/24 = the destination prefix, [1/0] = [administrative distance / metric]
+!   (AD 1 for a static, 110 for OSPF; a lower AD wins between sources), via = next hop, then the exit interface.
+!   A static route needs a route back: with only these two lines, branch 2 can't reach HQ.
+
+! ===================== 2. OSPF, single area 0 =====================
+! Design call: each branch's own link to HQ costs 10 (main path); branch-to-branch links cost 100 (backup);
+! hq-rtr2's link to br1 costs 50. No two paths to a site have the same cost, so OSPF never splits traffic.
+! Every router: passive-interface default (no hellos toward hosts), WAN links turned back on, point-to-point.
+! Each site sends its whole /24 as one summary: a static to Null0, redistributed into OSPF (metric-type 1).
+! (In one area OSPF can't summarise inside the area; "area range" only works on an ABR between areas.)
+
+! ----- hq-rtr -----
+interface GigabitEthernet0/1.10
+ description staff VLAN 10
+ encapsulation dot1Q 10
+ ip address 10.66.0.2 255.255.255.224
+ ip ospf 1 area 0
+ vrrp 10 ip 10.66.0.1
+ vrrp 10 priority 120
+ vrrp 10 preempt
+ vrrp 10 timers advertise msec 100
+interface GigabitEthernet0/1.20
+ description servers VLAN 20
+ encapsulation dot1Q 20
+ ip address 10.66.0.33 255.255.255.224
+ ip ospf 1 area 0
+interface GigabitEthernet0/1.60
+ description management VLAN 60
+ encapsulation dot1Q 60
+ ip address 10.66.0.161 255.255.255.224
+ ip ospf 1 area 0
+interface GigabitEthernet0/2
+ description WAN to br1-rtr (main path)
+ ip address 10.66.250.1 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 10
+ ip ospf hello-interval 1
+ ip ospf dead-interval 4
+interface GigabitEthernet0/3
+ description WAN to br2-rtr (main path)
+ ip address 10.66.250.5 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 10
+ ip ospf hello-interval 1
+ ip ospf dead-interval 4
+interface GigabitEthernet0/4
+ description WAN to br3-rtr (main path)
+ ip address 10.66.250.9 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 10
+ ip ospf hello-interval 1
+ ip ospf dead-interval 4
+!
+router ospf 1
+ router-id 10.66.255.1
+ passive-interface default
+ no passive-interface GigabitEthernet0/2
+ no passive-interface GigabitEthernet0/3
+ no passive-interface GigabitEthernet0/4
+ redistribute static subnets metric 1 metric-type 1
+ip route 10.66.0.0 255.255.255.0 Null0
+
+! ----- hq-rtr2 (second HQ router, VRRP backup) -----
+interface GigabitEthernet0/1
+ description staff VLAN 10 (access port on hq-sw1)
+ ip address 10.66.0.3 255.255.255.224
+ ip ospf 1 area 0
+ vrrp 10 ip 10.66.0.1
+ vrrp 10 priority 100
+ vrrp 10 timers advertise msec 100
+interface GigabitEthernet0/2
+ description WAN to br1-rtr (used only when hq-rtr fails)
+ ip address 10.66.250.237 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 50
+router ospf 1
+ router-id 10.66.255.2
+ passive-interface default
+ no passive-interface GigabitEthernet0/2
+
+! ----- br1-rtr (br2 and br3 are the same pattern: 10.66.2.0/24 and 10.66.3.0/24) -----
+interface GigabitEthernet0/1
+ description WAN to hq-rtr (main path)
+ ip address 10.66.250.2 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 10
+interface GigabitEthernet0/2
+ description branch 1 staff LAN
+ ip address 10.66.1.1 255.255.255.224
+interface GigabitEthernet0/4
+ description backup link to br2-rtr
+ ip address 10.66.250.241 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 100
+interface GigabitEthernet0/5
+ description link to hq-rtr2
+ ip address 10.66.250.238 255.255.255.252
+ ip ospf 1 area 0
+ ip ospf network point-to-point
+ ip ospf cost 50
+router ospf 1
+ router-id 10.66.255.11
+ passive-interface default
+ no passive-interface GigabitEthernet0/1
+ no passive-interface GigabitEthernet0/4
+ no passive-interface GigabitEthernet0/5
+ redistribute static subnets metric 1 metric-type 1
+ip route 10.66.1.0 255.255.255.0 Null0
+!
+! Backup links: br1-rtr Gi0/4 10.66.250.241/30 <-> br2-rtr Gi0/3 10.66.250.242/30
+!               br2-rtr Gi0/4 10.66.250.245/30 <-> br3-rtr Gi0/3 10.66.250.246/30
+!
+! DR and BDR: every WAN link is point-to-point, so no DR or BDR is elected there. The only shared segment is
+! HQ's staff VLAN (hq-rtr and hq-rtr2), and it is passive, so no hellos and no election. If it were active,
+! the highest OSPF priority would win DR, then the highest router ID (10.66.255.2 = hq-rtr2) on a tie.
+
+! ===================== 3. Floating static backup on br1-rtr =====================
+! AD 250 is higher than OSPF's 110, so this route stays out of the table while OSPF knows HQ.
+ip route 10.66.0.0 255.255.255.0 10.66.250.242 250
+! and on br2-rtr, the way back to branch 1, also floating (and redistributed, so HQ learns it):
+ip route 10.66.1.0 255.255.255.0 10.66.250.241 250
+
+! ===================== 4. Gateway redundancy =====================
+! VRRP (standard, RFC 5798): one master answers for the virtual IP 10.66.0.1 with MAC 0000.5e00.010a;
+!   the backup takes over when adverts stop (here after about 3 x 100 ms). The master can own the address.
+! HSRP (Cisco): same idea, active/standby, virtual MAC 0000.0c07.acXX; the virtual IP must not be a real
+!   interface address; hello 3 s / hold 10 s by default.
+!   interface Gi0/1.10
+!    standby 10 ip 10.66.0.1
+!    standby 10 priority 120
+!    standby 10 preempt
+! GLBP (Cisco): one virtual IP, but several routers forward at once (load sharing by handing out
+!   different virtual MACs to different hosts).
+!
+! Check: show ip ospf neighbor · show ip ospf interface brief · show ip route ospf · show ip route static
+!        show vrrp brief · show standby brief
