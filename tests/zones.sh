@@ -2,7 +2,7 @@
 # Step 3: from one host in each HQ zone, try to reach one host in every other zone, and print a matrix.
 # With no router between the VLANs yet, every cross-zone cell must say "blocked" (same-zone cells are "-").
 # From step 6, once the router routes and filters between zones, each cell must match the zone policy instead.
-# Usage: tests/zones.sh [file]   (also writes the matrix to the file, e.g. step-03-switching/evidence/zones.txt)
+# Usage: bash tests/zones.sh [file]   (also writes the matrix to the file, e.g. step-03-switching/evidence/zones.txt)
 set -uo pipefail
 # zone  host        address
 ZONES=(
