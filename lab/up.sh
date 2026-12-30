@@ -49,7 +49,28 @@ for sw in hq-sw2 hq-sw1; do
   docker exec "clab-valmora-$sw" sh /etc/switch/apply.sh >/dev/null 2>&1 || echo "  $sw: switch configuration failed"
 done
 # Each host's address from the step 2 plan (until DHCP takes over in step 6):
-configs/hosts.sh || echo "  host addressing failed"
+bash configs/hosts.sh || echo "  host addressing failed"
+# Network access (step 4): the RADIUS server's shared secret and the synthetic staff accounts' passwords are
+# generated once into lab/secrets/ (git-ignored) and piped in, never written in lab/configs/.
+if [ ! -s secrets/radius-secret ]; then
+  (umask 077; openssl rand -base64 24 | tr -d '\n/+=' > secrets/radius-secret)
+fi
+if [ ! -s secrets/radius-users.txt ]; then
+  (umask 077; grep -v '^#' configs/radius/staff.txt | while read -r u; do
+     [ -n "$u" ] && echo "$u $(openssl rand -base64 18 | tr -d '\n/+=')"; done > secrets/radius-users.txt)
+fi
+{ cat secrets/radius-secret; echo; cat secrets/radius-users.txt; } \
+  | docker exec -i clab-valmora-radius sh /etc/valmora-radius/start.sh >/dev/null || echo "  radius: start failed"
+# 802.1X on the HQ staff port (hq-sw1 eth3), and hq-staff1 signs in with the first synthetic account.
+docker exec clab-valmora-radius cat /etc/ssl/certs/ssl-cert-snakeoil.pem > secrets/radius-ca.pem
+docker exec -i clab-valmora-hq-sw1 sh /etc/switch/dot1x.sh eth3 < secrets/radius-secret >/dev/null || echo "  hq-sw1: 802.1X failed"
+docker exec -i clab-valmora-hq-staff1 sh -c 'cat > /usr/local/share/valmora-radius-ca.pem' < secrets/radius-ca.pem
+docker cp configs/desktops/dot1x-supplicant.sh clab-valmora-hq-staff1:/usr/local/bin/dot1x-supplicant.sh
+head -1 secrets/radius-users.txt | docker exec -i clab-valmora-hq-staff1 sh /usr/local/bin/dot1x-supplicant.sh >/dev/null \
+  || echo "  hq-staff1: 802.1X sign-in failed"
+# Port security on the ATM port (hq-sw2 eth3): the ATM speaks once, so its address is the one pinned (sticky).
+docker exec clab-valmora-hq-atm1 ping -c1 -W1 10.66.0.65 >/dev/null 2>&1 || true
+docker exec clab-valmora-hq-sw2 sh /etc/switch/portsec.sh eth3 >/dev/null || echo "  hq-sw2: port security failed"
 # Router management (step 1): one local admin per router, SSH only. Each password is generated once into
 # lab/secrets/<router>-admin.pw (git-ignored) and piped in, so it never appears in a config, a log or the chat.
 for r in hq-rtr br1-rtr br2-rtr br3-rtr; do

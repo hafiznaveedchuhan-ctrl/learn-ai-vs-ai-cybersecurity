@@ -59,6 +59,7 @@ topology:
       image: valmora/radius:2027.03   # FreeRADIUS for 802.1X (step 4), on the management VLAN
       labels: { group: network, role: server }
       network-mode: none
+      binds: [ configs/radius:/etc/valmora-radius ]   # start.sh and the synthetic staff list; secrets are piped in by up.sh
     # ---------- branches ----------
     br1-rtr:
       image: valmora/router:2027.03
