@@ -34,10 +34,25 @@ topology:
       labels: { group: network, role: switch }
       network-mode: none
       binds: [ configs/hq-sw1:/etc/switch ]
+    hq-sw2:
+      image: valmora/switch:2027.03   # step 3: the second HQ switch, two cables to hq-sw1 (bundled with LACP)
+      labels: { group: network, role: switch }
+      network-mode: none
+      binds: [ configs/hq-sw2:/etc/switch ]
     hq-admin:
       labels: { group: network, role: desktop }
       network-mode: none
     hq-staff1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    # step 3: one host in each zone that has none yet, so tests/zones.sh can test every pair of zones
+    hq-atm1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    hq-guest1:
+      labels: { group: network, role: desktop }
+      network-mode: none
+    hq-voice1:
       labels: { group: network, role: desktop }
       network-mode: none
     radius:
@@ -113,6 +128,12 @@ topology:
     - endpoints: ["hq-sw1:eth12", "web:eth1"]
     - endpoints: ["hq-sw1:eth13", "mail:eth1"]
     - endpoints: ["hq-sw1:eth14", "juice:eth1"]
+    # step 3: two cables between the HQ switches (one LACP bundle), and the hosts on hq-sw2
+    - endpoints: ["hq-sw1:eth20", "hq-sw2:eth1"]
+    - endpoints: ["hq-sw1:eth21", "hq-sw2:eth2"]
+    - endpoints: ["hq-sw2:eth3", "hq-atm1:eth1"]
+    - endpoints: ["hq-sw2:eth4", "hq-guest1:eth1"]
+    - endpoints: ["hq-sw2:eth5", "hq-voice1:eth1"]
     # WAN: head office to each branch
     - endpoints: ["hq-rtr:eth2", "br1-rtr:eth1"]
     - endpoints: ["hq-rtr:eth3", "br2-rtr:eth1"]

@@ -39,12 +39,17 @@ fi
 docker network inspect valmora-soc >/dev/null 2>&1 || \
   docker network create --internal --subnet 10.67.0.0/24 valmora-soc >/dev/null
 mkdir -p ../evidence-kali secrets
-FILTER="hq-rtr,hq-sw1,hq-admin,hq-staff1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,edge,kali"
+FILTER="hq-rtr,hq-sw1,hq-sw2,hq-admin,hq-staff1,hq-atm1,hq-guest1,hq-voice1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,edge,kali"
 [ "$SERVERS" = 1 ] && FILTER="$FILTER,dc1,files,web,mail,juice"
 clab deploy -t valmora.clab.yml --reconfigure --node-filter "$FILTER"
 # Each router reads its saved configuration (lab/configs/<router>/frr.conf, mounted as /etc/frr) when it starts,
-# and vtysh "write file" saves back to the same file. The switch's saved configuration is applied here:
-docker exec clab-valmora-hq-sw1 sh /etc/switch/apply.sh 2>/dev/null || true
+# and vtysh "write file" saves back to the same file. The switches' saved configurations are applied here
+# (hq-sw2 first, so the LACP bundle has both ends when hq-sw1 brings it up):
+for sw in hq-sw2 hq-sw1; do
+  docker exec "clab-valmora-$sw" sh /etc/switch/apply.sh >/dev/null 2>&1 || echo "  $sw: switch configuration failed"
+done
+# Each host's address from the step 2 plan (until DHCP takes over in step 6):
+configs/hosts.sh || echo "  host addressing failed"
 # Router management (step 1): one local admin per router, SSH only. Each password is generated once into
 # lab/secrets/<router>-admin.pw (git-ignored) and piped in, so it never appears in a config, a log or the chat.
 for r in hq-rtr br1-rtr br2-rtr br3-rtr; do
