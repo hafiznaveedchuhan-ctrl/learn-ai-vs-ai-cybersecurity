@@ -1,0 +1,155 @@
+# br1-rtr eth2 (the branch LAN)
+11:01:52.782218 IP (tos 0x0, ttl 64, id 59966, offset 0, flags [DF], proto UDP (17), length 328)
+    10.66.1.10.68 > 10.66.251.1.67: [bad udp cksum 0x11d5 -> 0x7584!] BOOTP/DHCP, Request from 1e:dc:2b:93:dd:51, length 300, xid 0x45d90508, Flags [none] (0x0000)
+	  Client-IP 10.66.1.10
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Release
+	    Server-ID (54), length 4: 10.66.251.1
+	    Hostname (12), length 10: "br1-staff1"
+11:01:52.844856 IP (tos 0x10, ttl 128, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 1e:dc:2b:93:dd:51, length 300, xid 0x46b34929, Flags [none] (0x0000)
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 10: "br1-staff1"
+	    Parameter-Request (55), length 13: 
+	      Subnet-Mask (1), BR (28), Time-Zone (2), Default-Gateway (3)
+	      Domain-Name (15), Domain-Name-Server (6), Unknown (119), Hostname (12)
+	      Netbios-Name-Server (44), Netbios-Scope (47), MTU (26), Classless-Static-Route (121)
+	      NTP (42)
+11:01:52.846170 IP (tos 0xc0, ttl 64, id 26669, offset 0, flags [none], proto UDP (17), length 339)
+    10.66.1.1.67 > 10.66.1.10.68: [bad udp cksum 0x17df -> 0xeb75!] BOOTP/DHCP, Reply, length 311, hops 1, xid 0x46b34929, Flags [none] (0x0000)
+	  Your-IP 10.66.1.10
+	  Server-IP 10.66.251.1
+	  Gateway-IP 10.66.1.1
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.66.251.1
+	    Lease-Time (51), length 4: 28800
+	    RN (58), length 4: 14400
+	    RB (59), length 4: 25200
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.66.1.31
+	    NTP (42), length 4: 10.66.0.33
+	    Domain-Name (15), length 11: "valmora.lab"
+	    Domain-Name-Server (6), length 4: 10.66.0.33
+	    Default-Gateway (3), length 4: 10.66.1.1
+11:01:52.846327 IP (tos 0x10, ttl 128, id 0, offset 0, flags [none], proto UDP (17), length 328)
+    0.0.0.0.68 > 255.255.255.255.67: [udp sum ok] BOOTP/DHCP, Request from 1e:dc:2b:93:dd:51, length 300, xid 0x46b34929, Flags [none] (0x0000)
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Server-ID (54), length 4: 10.66.251.1
+	    Requested-IP (50), length 4: 10.66.1.10
+	    Hostname (12), length 10: "br1-staff1"
+	    Parameter-Request (55), length 13: 
+	      Subnet-Mask (1), BR (28), Time-Zone (2), Default-Gateway (3)
+	      Domain-Name (15), Domain-Name-Server (6), Unknown (119), Hostname (12)
+	      Netbios-Name-Server (44), Netbios-Scope (47), MTU (26), Classless-Static-Route (121)
+	      NTP (42)
+11:01:52.847642 IP (tos 0xc0, ttl 64, id 26670, offset 0, flags [none], proto UDP (17), length 351)
+    10.66.1.1.67 > 10.66.1.10.68: [bad udp cksum 0x17eb -> 0x3283!] BOOTP/DHCP, Reply, length 323, hops 1, xid 0x46b34929, Flags [none] (0x0000)
+	  Your-IP 10.66.1.10
+	  Server-IP 10.66.251.1
+	  Gateway-IP 10.66.1.1
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.66.251.1
+	    Lease-Time (51), length 4: 28800
+	    RN (58), length 4: 14400
+	    RB (59), length 4: 25200
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.66.1.31
+	    Hostname (12), length 10: "br1-staff1"
+	    NTP (42), length 4: 10.66.0.33
+	    Domain-Name (15), length 11: "valmora.lab"
+	    Domain-Name-Server (6), length 4: 10.66.0.33
+	    Default-Gateway (3), length 4: 10.66.1.1
+
+
+# hq-rtr wg1 (relayed, inside the tunnel)
+11:01:52.782629 IP (tos 0x0, ttl 63, id 59966, offset 0, flags [DF], proto UDP (17), length 328)
+    10.66.1.10.68 > 10.66.251.1.67: [udp sum ok] BOOTP/DHCP, Request from 1e:dc:2b:93:dd:51, length 300, xid 0x45d90508, Flags [none] (0x0000)
+	  Client-IP 10.66.1.10
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Release
+	    Server-ID (54), length 4: 10.66.251.1
+	    Hostname (12), length 10: "br1-staff1"
+11:01:52.845489 IP (tos 0xc0, ttl 64, id 36974, offset 0, flags [none], proto UDP (17), length 328)
+    10.66.1.1.67 > 10.66.0.33.67: [udp sum ok] BOOTP/DHCP, Request from 1e:dc:2b:93:dd:51, length 300, hops 1, xid 0x46b34929, Flags [none] (0x0000)
+	  Gateway-IP 10.66.1.1
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Discover
+	    Hostname (12), length 10: "br1-staff1"
+	    Parameter-Request (55), length 13: 
+	      Subnet-Mask (1), BR (28), Time-Zone (2), Default-Gateway (3)
+	      Domain-Name (15), Domain-Name-Server (6), Unknown (119), Hostname (12)
+	      Netbios-Name-Server (44), Netbios-Scope (47), MTU (26), Classless-Static-Route (121)
+	      NTP (42)
+11:01:52.845767 IP (tos 0xc0, ttl 64, id 22144, offset 0, flags [none], proto UDP (17), length 339)
+    10.66.251.1.67 > 10.66.1.1.67: [udp sum ok] BOOTP/DHCP, Reply, length 311, hops 1, xid 0x46b34929, Flags [none] (0x0000)
+	  Your-IP 10.66.1.10
+	  Server-IP 10.66.251.1
+	  Gateway-IP 10.66.1.1
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Offer
+	    Server-ID (54), length 4: 10.66.251.1
+	    Lease-Time (51), length 4: 28800
+	    RN (58), length 4: 14400
+	    RB (59), length 4: 25200
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.66.1.31
+	    NTP (42), length 4: 10.66.0.33
+	    Domain-Name (15), length 11: "valmora.lab"
+	    Domain-Name-Server (6), length 4: 10.66.0.33
+	    Default-Gateway (3), length 4: 10.66.1.1
+11:01:52.846571 IP (tos 0xc0, ttl 64, id 36975, offset 0, flags [none], proto UDP (17), length 328)
+    10.66.1.1.67 > 10.66.0.33.67: [udp sum ok] BOOTP/DHCP, Request from 1e:dc:2b:93:dd:51, length 300, hops 1, xid 0x46b34929, Flags [none] (0x0000)
+	  Gateway-IP 10.66.1.1
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: Request
+	    Server-ID (54), length 4: 10.66.251.1
+	    Requested-IP (50), length 4: 10.66.1.10
+	    Hostname (12), length 10: "br1-staff1"
+	    Parameter-Request (55), length 13: 
+	      Subnet-Mask (1), BR (28), Time-Zone (2), Default-Gateway (3)
+	      Domain-Name (15), Domain-Name-Server (6), Unknown (119), Hostname (12)
+	      Netbios-Name-Server (44), Netbios-Scope (47), MTU (26), Classless-Static-Route (121)
+	      NTP (42)
+11:01:52.847388 IP (tos 0xc0, ttl 64, id 22145, offset 0, flags [none], proto UDP (17), length 351)
+    10.66.251.1.67 > 10.66.1.1.67: [udp sum ok] BOOTP/DHCP, Reply, length 323, hops 1, xid 0x46b34929, Flags [none] (0x0000)
+	  Your-IP 10.66.1.10
+	  Server-IP 10.66.251.1
+	  Gateway-IP 10.66.1.1
+	  Client-Ethernet-Address 1e:dc:2b:93:dd:51
+	  Vendor-rfc1048 Extensions
+	    Magic Cookie 0x63825363
+	    DHCP-Message (53), length 1: ACK
+	    Server-ID (54), length 4: 10.66.251.1
+	    Lease-Time (51), length 4: 28800
+	    RN (58), length 4: 14400
+	    RB (59), length 4: 25200
+	    Subnet-Mask (1), length 4: 255.255.255.224
+	    BR (28), length 4: 10.66.1.31
+	    Hostname (12), length 10: "br1-staff1"
+	    NTP (42), length 4: 10.66.0.33
+	    Domain-Name (15), length 11: "valmora.lab"
+	    Domain-Name-Server (6), length 4: 10.66.0.33
+	    Default-Gateway (3), length 4: 10.66.1.1
+

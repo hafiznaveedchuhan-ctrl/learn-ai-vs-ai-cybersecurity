@@ -1,0 +1,38 @@
+PASS  DHCP: hq-staff1 has 10.66.0.10 from a lease
+PASS  DHCP: hq-guest1 has 10.66.0.100 from a lease
+PASS  DHCP: hq-voice1 has 10.66.0.140 from a lease
+PASS  DHCP: br1-staff1 has 10.66.1.10 from a lease
+PASS  DHCP: br2-staff1 has 10.66.2.10 from a lease
+PASS  DHCP: br3-staff1 has 10.66.3.10 from a lease
+PASS  DHCP: DORA seen on br1's LAN (Discover, Offer, Request, ACK)
+PASS  DHCP: br1-rtr relays to 10.66.0.33 (giaddr 10.66.1.1)
+PASS  DNS: web, files and br1-staff1 resolve from branch 1
+PASS  DNS: names outside valmora.lab are not resolved (sealed lab)
+PASS  PAT: 10.66.0.10 leaves as 203.0.113.2
+PASS  PAT: the guest 10.66.0.100 shares the same address, told apart by port
+PASS  NTP: hq-rtr2 follows 10.66.0.33, offset 0.000073198s
+PASS  NTP: br1-rtr follows 10.66.0.33, offset 0.000076626s
+PASS  NTP: br2-rtr follows 10.66.0.33, offset 0.000143100s
+PASS  NTP: br3-rtr follows 10.66.0.33, offset 0.000168645s
+PASS  syslog: hq-rtr's message arrived
+PASS  syslog: hq-rtr2's message arrived
+PASS  syslog: br1-rtr's message arrived
+PASS  syslog: br2-rtr's message arrived
+PASS  syslog: br3-rtr's message arrived
+PASS  SNMPv3: 10.66.0.33 answers the admin desktop (STRING: "hq-rtr")
+PASS  SNMPv3: 10.66.0.3 answers the admin desktop (STRING: "hq-rtr2")
+PASS  SNMPv3: 10.66.1.1 answers the admin desktop (STRING: "br1-rtr")
+PASS  SNMPv3: 10.66.2.1 answers the admin desktop (STRING: "br2-rtr")
+PASS  SNMPv3: 10.66.3.1 answers the admin desktop (STRING: "br3-rtr")
+PASS  SNMPv3: v2c with community 'public' gets no answer
+PASS  SNMPv3: a staff desktop gets no answer, even with the right user
+PASS  QoS: branch 1's RTP arrives marked EF (tos 0xb8 = DSCP 46)
+PASS  QoS: the banking app (HTTPS to web) is marked AF31 (tos 0x68 = DSCP 26)
+PASS  VPN: tunnel wg1 has a recent handshake
+PASS  VPN: tunnel wg2 has a recent handshake
+PASS  VPN: tunnel wg3 has a recent handshake
+PASS  VPN: HQ reaches branch 1 through the tunnel
+PASS  VPN: without the tunnel, a WAN packet's contents are readable (the 'before' capture)
+PASS  VPN: the WAN carried 26 packets, all WireGuard UDP (no plain packets)
+
+pass 36, fail 0

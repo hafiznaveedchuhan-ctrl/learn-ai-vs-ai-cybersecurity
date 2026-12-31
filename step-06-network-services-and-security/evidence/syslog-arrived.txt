@@ -1,0 +1,5 @@
+2026-12-31T11:02:21.036911+00:00 br1-rtr notice root:  valmora-test-1798714941 from br1-rtr
+2026-12-31T11:02:21.048895+00:00 br2-rtr notice root:  valmora-test-1798714941 from br2-rtr
+2026-12-31T11:02:21.061006+00:00 br3-rtr notice root:  valmora-test-1798714941 from br3-rtr
+2026-12-31T11:02:21.012389+00:00 hq-rtr notice root:  valmora-test-1798714941 from hq-rtr
+2026-12-31T11:02:21.025376+00:00 hq-rtr2 notice root:  valmora-test-1798714941 from hq-rtr2

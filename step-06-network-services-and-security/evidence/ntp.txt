@@ -1,0 +1,65 @@
+# hq-rtr (the source)
+Hostname                      NTP   Drop Int IntL Last     Cmd   Drop Int  Last
+===============================================================================
+501 Not authorised
+
+# hq-rtr2
+Reference ID    : 0A420021 (10.66.0.33)
+Stratum         : 9
+Ref time (UTC)  : Thu Dec 31 11:02:15 2026
+System time     : 0.000073198 seconds slow of NTP time
+Last offset     : -0.000035218 seconds
+RMS offset      : 0.000096915 seconds
+Frequency       : 0.661 ppm fast
+Residual freq   : -0.451 ppm
+Skew            : 9.715 ppm
+Root delay      : 0.000792028 seconds
+Root dispersion : 0.000124355 seconds
+Update interval : 16.2 seconds
+Leap status     : Normal
+
+# br1-rtr
+Reference ID    : 0A420021 (10.66.0.33)
+Stratum         : 9
+Ref time (UTC)  : Thu Dec 31 11:02:12 2026
+System time     : 0.000076626 seconds slow of NTP time
+Last offset     : +0.000004952 seconds
+RMS offset      : 0.000154356 seconds
+Frequency       : 0.276 ppm fast
+Residual freq   : +0.015 ppm
+Skew            : 2.982 ppm
+Root delay      : 0.000767695 seconds
+Root dispersion : 0.000058145 seconds
+Update interval : 16.0 seconds
+Leap status     : Normal
+
+# br2-rtr
+Reference ID    : 0A420021 (10.66.0.33)
+Stratum         : 9
+Ref time (UTC)  : Thu Dec 31 11:02:09 2026
+System time     : 0.000143100 seconds slow of NTP time
+Last offset     : -0.000016614 seconds
+RMS offset      : 0.000067907 seconds
+Frequency       : 0.166 ppm slow
+Residual freq   : -0.116 ppm
+Skew            : 6.104 ppm
+Root delay      : 0.000624692 seconds
+Root dispersion : 0.000197457 seconds
+Update interval : 16.3 seconds
+Leap status     : Normal
+
+# br3-rtr
+Reference ID    : 0A420021 (10.66.0.33)
+Stratum         : 9
+Ref time (UTC)  : Thu Dec 31 11:02:06 2026
+System time     : 0.000168645 seconds slow of NTP time
+Last offset     : +0.000047481 seconds
+RMS offset      : 0.000113454 seconds
+Frequency       : 2.416 ppm slow
+Residual freq   : +0.035 ppm
+Skew            : 12.240 ppm
+Root delay      : 0.000681251 seconds
+Root dispersion : 0.000231019 seconds
+Update interval : 16.1 seconds
+Leap status     : Normal
+

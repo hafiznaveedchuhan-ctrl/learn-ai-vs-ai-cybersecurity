@@ -1,0 +1,15 @@
+# hq-rtr eth2, a ping sent on the WAN link itself, outside the tunnel: the payload (VALMORA) is readable
+11:02:33.708676 IP 10.66.250.1 > 10.66.250.2: ICMP echo request, id 295, seq 1, length 64
+	0x0000:  4500 0054 2c28 4000 4001 05f9 0a42 fa01  E..T,(@.@....B..
+	0x0010:  0a42 fa02 0800 a06b 0127 0001 4936 366b  .B.....k.'..I66k
+	0x0020:  0000 0000 e6cf 0a00 0000 0000 4c4d 4f52  ............LMOR
+	0x0030:  4156 414c 4d4f 5241 5641 4c4d 4f52 4156  AVALMORAVALMORAV
+	0x0040:  414c 4d4f 5241 5641 4c4d 4f52 4156 414c  ALMORAVALMORAVAL
+	0x0050:  4d4f 5241                                MORA
+11:02:33.708693 IP 10.66.250.2 > 10.66.250.1: ICMP echo reply, id 295, seq 1, length 64
+	0x0000:  4500 0054 bf34 0000 4001 b2ec 0a42 fa02  E..T.4..@....B..
+	0x0010:  0a42 fa01 0000 a86b 0127 0001 4936 366b  .B.....k.'..I66k
+	0x0020:  0000 0000 e6cf 0a00 0000 0000 4c4d 4f52  ............LMOR
+	0x0030:  4156 414c 4d4f 5241 5641 4c4d 4f52 4156  AVALMORAVALMORAV
+	0x0040:  414c 4d4f 5241 5641 4c4d 4f52 4156 414c  ALMORAVALMORAVAL
+	0x0050:  4d4f 5241                                MORA

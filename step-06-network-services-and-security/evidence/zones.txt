@@ -1,0 +1,38 @@
+== allow rules (each must be reached) ==
+PASS  A1   admin SSH to a branch router                                 reached
+PASS  A1   admin SSH to a server                                        reached
+PASS  A3   admin ping to a branch desktop                               reached
+PASS  S1   HQ staff to the banking app (HTTPS)                          reached
+PASS  S1   branch staff to the web server (HTTP)                        reached
+PASS  S2   branch staff to the file server (SMB)                        reached
+PASS  S3   staff to the internet, HTTPS (through PAT)                   reached
+PASS  S4   staff desktops ping each other across sites                  reached
+PASS  T1   ATM to the ATM controller                                    reached
+PASS  G1   guest to the internet (through PAT)                          reached
+PASS  R0   staff to the DNS server (router service)                     reached
+
+== deny rules (each must be blocked) ==
+PASS  S1   staff SSH to the web server (only 80/443 allowed)            blocked
+PASS  S2   staff to the file server's old NetBIOS port                  blocked
+PASS  S3   staff SSH out to the internet                                blocked
+PASS  D1   staff straight to the mail server                            blocked
+PASS  D1   staff to the ATM controller                                  blocked
+PASS  D1   staff into the management VLAN                               blocked
+PASS  D1   branch staff to the RADIUS server                            blocked
+PASS  D1   staff ping to a server (no rule allows it)                   blocked
+PASS  T1   ATM to the web server                                        blocked
+PASS  T1   ATM to the internet                                          blocked
+PASS  G1   guest to the banking app                                     blocked
+PASS  G1   guest to the file server                                     blocked
+PASS  G1   guest ping to a branch desktop                               blocked
+PASS  G1   guest into the management VLAN                               blocked
+PASS  D1   voice VLAN to the web server                                 blocked
+PASS  D1   voice VLAN to the internet                                   blocked
+PASS  D1   a server to the internet                                     blocked
+PASS  RT   staff SSH to the HQ router (admin only)                      blocked
+PASS  RT   staff SSH to a branch router (admin only)                    blocked
+PASS  RT   the internet to the HQ router's outside address              blocked
+PASS  B5   branch to branch directly (only pings)                       blocked
+
+tested 2026-12-31 11:05 UTC
+pass 32, fail 0, skip 0
