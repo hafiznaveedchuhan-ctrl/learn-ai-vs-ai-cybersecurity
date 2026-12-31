@@ -3,7 +3,7 @@
 # HQ desktops are answered by hq-rtr directly; branch desktops through their router's DHCP relay.
 # Run by lab/up.sh after services.sh. Usage: bash lab/configs/desktops/dhcp.sh [host...]
 set -uo pipefail
-HOSTS=("$@"); [ ${#HOSTS[@]} -eq 0 ] && HOSTS=(hq-staff1 hq-guest1 hq-voice1 br1-staff1 br2-staff1 br3-staff1)
+HOSTS=("$@"); [ ${#HOSTS[@]} -eq 0 ] && HOSTS=(hq-staff1 hq-guest1 hq-voice1 br1-staff1 br2-staff1 br3-staff1 br4-staff1)
 for h in "${HOSTS[@]}"; do
   c="clab-valmora-$h"
   docker inspect "$c" >/dev/null 2>&1 || continue
