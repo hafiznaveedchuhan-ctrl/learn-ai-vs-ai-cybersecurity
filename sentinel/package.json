@@ -5,10 +5,11 @@
 	"scripts": {
 		"dev": "cf dev",
 		"build": "cf build",
-		"test": "vitest run",
+		"test": "node scripts/check-architecture.ts && vitest run",
 		"typecheck": "cf workers types && tsc",
 		"deploy": "cf deploy",
-		"test-key": "node scripts/make-test-key.ts"
+		"check:architecture": "node scripts/check-architecture.ts",
+		"test-db": "bash scripts/test-db.sh"
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "2.2.3",
@@ -20,8 +21,11 @@
 		"vitest": "5.1.2"
 	},
 	"dependencies": {
+		"@better-auth/mcp": "1.7.32",
 		"@modelcontextprotocol/server": "2.6.0",
 		"agents": "0.39.0",
+		"better-auth": "1.7.32",
+		"postgres": "4.4.0",
 		"zod": "4.6.7"
 	},
 	"overrides": {
