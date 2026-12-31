@@ -1,0 +1,87 @@
+import { env } from "cloudflare:workers";
+import { LIMITS } from "./schemas/common.ts";
+import { parseAlert } from "./normalise.ts";
+import { quarantine, refusedList } from "./quarantine.ts";
+
+const json = (body: unknown, status = 200) =>
+	new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
+
+// Reads at most `max` bytes. Returns undefined if the body is larger: it is never decoded or parsed then.
+async function readCapped(req: Request, max: number): Promise<{ text: string; bytes: number } | { tooBig: number }> {
+	const declared = Number(req.headers.get("content-length") ?? "0");
+	if (declared > max) return { tooBig: declared };
+	if (!req.body) return { text: "", bytes: 0 };
+	const reader = req.body.getReader();
+	const chunks: Uint8Array[] = [];
+	let bytes = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) break;
+		bytes += value.byteLength;
+		if (bytes > max) {
+			await reader.cancel();
+			return { tooBig: bytes };
+		}
+		chunks.push(value);
+	}
+	const all = new Uint8Array(bytes);
+	let at = 0;
+	for (const c of chunks) {
+		all.set(c, at);
+		at += c.byteLength;
+	}
+	return { text: new TextDecoder("utf-8", { fatal: false }).decode(all), bytes };
+}
+
+// Which sender this was. Step 9 has no sign-in yet, so it is the connecting address Cloudflare reports.
+const senderOf = (req: Request) => req.headers.get("cf-connecting-ip") ?? "unknown";
+
+// Constant-time compare for the list's token.
+function sameToken(a: string, b: string): boolean {
+	const x = new TextEncoder().encode(a);
+	const y = new TextEncoder().encode(b);
+	let diff = x.length ^ y.length;
+	for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+	return diff === 0;
+}
+
+export async function ingest(req: Request): Promise<Response> {
+	const sender = senderOf(req);
+	const read = await readCapped(req, LIMITS.bodyBytes);
+	if ("tooBig" in read) {
+		const reason = `body larger than ${LIMITS.bodyBytes} bytes`;
+		await quarantine(env.QUARANTINE, { sender, reason, body: "", bytes: read.tooBig });
+		return json({ refused: true, reason }, 413);
+	}
+	let value: unknown;
+	try {
+		value = JSON.parse(read.text);
+	} catch {
+		const reason = "not valid JSON";
+		await quarantine(env.QUARANTINE, { sender, reason, body: read.text, bytes: read.bytes });
+		return json({ refused: true, reason }, 400);
+	}
+	const result = parseAlert(value);
+	if (!result.ok) {
+		await quarantine(env.QUARANTINE, { sender, source: result.source, org: result.org, reason: result.reason, body: read.text, bytes: read.bytes });
+		return json({ refused: true, reason: result.reason }, 400);
+	}
+	return json({ accepted: true, alert: result.alert });
+}
+
+export default {
+	async fetch(req: Request): Promise<Response> {
+		const url = new URL(req.url);
+		if (url.pathname === "/ingest") {
+			if (req.method !== "POST") return json({ error: "use POST" }, 405);
+			return ingest(req);
+		}
+		if (url.pathname === "/refused" && req.method === "GET") {
+			const token = (env as unknown as { REFUSED_LIST_TOKEN?: string }).REFUSED_LIST_TOKEN;
+			const given = req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
+			if (!token || !sameToken(given, token)) return json({ error: "not found" }, 404);
+			return json({ hours: 24, lines: await refusedList(env.QUARANTINE) });
+		}
+		return json({ error: "not found" }, 404);
+	},
+} satisfies ExportedHandler;
