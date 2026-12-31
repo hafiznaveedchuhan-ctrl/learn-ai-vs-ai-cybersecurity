@@ -15,6 +15,12 @@ Done when: ___
 
 ## What I did and how to repeat it
 
+- `lab/valmora.clab.yml`: hq-sw2 and the desktops hq-atm1, hq-guest1 and hq-voice1 added.
+- `lab/configs/hq-sw1` and `hq-sw2`: `apply.sh` and `lib.sh` set up Linux VLAN-filtering bridges: the VLANs per port, the trunk, the root bridge, BPDU guard on access ports and the LACP bundle (bond0) between the switches. `lab/configs/hosts.sh` puts each desktop in its VLAN.
+- Cisco IOS form: `ios/switching.txt`.
+- Tests: `bash tests/switching.sh` (VLANs 10 to 60, no port in VLAN 1, the trunk's native VLAN 999, spanning tree, hq-sw1 as root and hq-sw2 as backup root, BPDU guard, the LACP bundle, and the trunk to hq-rtr carrying only our VLANs) and `bash tests/zones.sh`.
+- Not yet run on a real lab: the cloud copy's kernel had no bridge VLAN filtering or bonding, so `tests/switching.sh` still has to run on my laptop with `lab/up.sh`.
+
 ## AI-closed check
 
 ## What was stopped
