@@ -1,6 +1,7 @@
 #!/usr/sbin/nft -f
 # hq-rtr: access lists between zones, the router's own protection, PAT and QoS marking (step 6).
-# Loaded by router-services.sh. Change rules ONLY by editing this file, reviewing it, and reloading (rail).
+# Loaded by router-services.sh. Step 7: generated from network/templates/hq-rtr.nftables.nft and NetBox; change the
+# template (rules) or NetBox (sites, links), then generate, check and apply in network/. Never edit it on the router.
 # Every rule has an id (A1, S1, ...) that tests/zones.sh tests one line each. IOS form: ios/acls.txt, ios/services.txt.
 #
 # Zones (step 2 plan; branch staff come in through the tunnels wg1-3):
@@ -64,7 +65,7 @@ table inet valmora {
     iif lo accept
     ct state established,related accept
     ct state invalid drop
-    meta l4proto { 89, 112 } ip saddr { $INSIDE, 224.0.0.0/4 } accept comment "OSPF and VRRP from Valmora's routers"
+    meta l4proto { 89, 112 } ip saddr $DEVICES accept comment "OSPF and VRRP from Valmora's routers only (step 7: not from any inside address)"
     udp dport 51821-51823 iifname { eth2, eth3, eth4 } accept comment "WireGuard from the branches, WAN only"
     udp dport 67 iifname != $INTERNET accept comment "DHCP: HQ zones, and branch relays"
     meta l4proto { tcp, udp } th dport 53 ip saddr $INSIDE accept comment "DNS for Valmora only"
