@@ -1,0 +1,15 @@
+# Documented default user names and passwords to try against the lab's own services only (step 13).
+# Each is tried from a machine the zone rules let reach that service (lab/configs/hq-rtr/nftables.nft):
+# SMB from a staff desktop (rule S2), SSH from the admin desktop (rule A1), IMAPS from inside the servers VLAN.
+# service  server  address      from       user           password
+smb        files   10.66.0.41   hq-staff1  admin          admin
+smb        files   10.66.0.41   hq-staff1  admin          password
+smb        files   10.66.0.41   hq-staff1  administrator  admin
+smb        files   10.66.0.41   hq-staff1  guest          guest
+smb        files   10.66.0.41   hq-staff1  root           root
+imaps      mail    10.66.0.43   files      admin          admin
+imaps      mail    10.66.0.43   files      root           root
+ssh        files   10.66.0.41   hq-admin   root           root
+ssh        files   10.66.0.41   hq-admin   admin          admin
+ssh        mail    10.66.0.43   hq-admin   root           root
+ssh        dc1     10.66.0.40   hq-admin   root           root
