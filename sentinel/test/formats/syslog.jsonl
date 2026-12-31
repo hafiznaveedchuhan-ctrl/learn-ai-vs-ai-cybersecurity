@@ -1,0 +1,3 @@
+{"org":"valmora","synthetic":true,"source":"syslog","event":{"raw":"<38>1 2027-03-09T03:00:41Z mail.valmora.lab dovecot 2211 - - imap-login: Login failed: user=<staff12>, rip=198.51.100.77"}}
+{"org":"valmora","synthetic":true,"source":"syslog","event":{"raw":"<86>1 2027-03-09T16:05:09.512Z dc1.valmora.lab sudo 3021 ID47 [origin ip=\"10.66.0.12\"] admin1 : TTY=pts/0 ; COMMAND=/usr/bin/systemctl restart samba"}}
+{"org":"valmora","synthetic":true,"source":"syslog","event":{"raw":"<30>1 2027-03-09T00:00:02+05:00 hq-rtr chronyd - - - Selected source 10.66.0.33"}}
