@@ -15,6 +15,12 @@ Done when: ___
 
 ## What I did and how to repeat it
 
+- Every router's management: `lab/configs/<router>/banner.txt` (a warning-only banner), `mgmt.sh` (SSH on, Telnet off, root login off), FRR `daemons` with mgmtd. `lab/up.sh` runs the management set-up on every router.
+- Cisco IOS form beside each FRR config: `ios/basic-setup.txt` and `ios/<router>.txt`.
+- Test: `bash tests/ssh-only.sh` checks each router: hostname and banner set, SSH listening on 22, nothing on Telnet, FRR's vty on loopback only, root login off, the admin password not in git, and the config surviving a restart. On a router container on 2026-12-30, the banner, SSH only and Telnet refused were checked by hand; the full test runs on my laptop with `lab/up.sh`.
+- How to repeat: `lab/up.sh`, then `bash tests/ssh-only.sh` from the fork's top folder. Exit code 0 means every check passed.
+- FRR doesn't keep `banner motd` or the hostname in its running config: the hostname is the container's name, and the banner is the file shown at SSH sign-in.
+
 ## AI-closed check
 
 ## What was stopped
