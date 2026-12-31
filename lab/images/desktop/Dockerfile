@@ -4,7 +4,7 @@ FROM debian:13-slim
 # Lynis (step 13) and Atomic Red Team's test definitions (step 20; Claude reads a test's YAML and runs its shell command).
 ARG WAZUH_AGENT_VERSION=5.0.0
 RUN apt-get update && apt-get install -y --no-install-recommends iproute2 iputils-ping curl dnsutils openssh-client \
-    isc-dhcp-client snmp smbclient ca-certificates wpasupplicant tcpdump tshark auditd lynis gnupg git \
+    isc-dhcp-client snmp smbclient sshpass oathtool ca-certificates wpasupplicant tcpdump tshark auditd lynis gnupg git \
  && curl -fsSL https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --dearmor -o /usr/share/keyrings/wazuh.gpg \
  && echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/production/5.x/apt/ stable main" > /etc/apt/sources.list.d/wazuh.list \
  && apt-get update && WAZUH_MANAGER=placeholder apt-get install -y --no-install-recommends wazuh-agent=${WAZUH_AGENT_VERSION}-1 \
