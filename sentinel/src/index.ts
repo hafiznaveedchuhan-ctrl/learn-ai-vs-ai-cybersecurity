@@ -1,10 +1,28 @@
-import { env } from "cloudflare:workers";
+import { env, exports } from "cloudflare:workers";
 import { LIMITS } from "./schemas/common.ts";
 import { parseAlert } from "./normalise.ts";
 import { quarantine, refusedList } from "./quarantine.ts";
 import { auth } from "./auth/auth.ts";
 import { consentPage, selectCompanyPage, signInPage } from "./auth/pages.ts";
 import { mcpGate } from "./mcp/gate.ts";
+import { keyFrom, ownerOf } from "./ingest/keys.ts";
+import { alertKey, type AlertMessage } from "./queue/message.ts";
+import { consume } from "./queue/consumer.ts";
+import { sweepAll } from "./sweep.ts";
+import type { WatchDesk } from "./watch/desk.ts";
+
+export { WatchDesk } from "./watch/desk.ts";
+
+// The company's watch desk. Its name comes from the verified company id only.
+export function deskFor(orgId: string): DurableObjectStub<WatchDesk> {
+	const ns = (exports as unknown as { WatchDesk: DurableObjectNamespace<WatchDesk> }).WatchDesk;
+	return ns.get(ns.idFromName(`org:${orgId}`));
+}
+
+type QueueEnv = { ALERTS: Queue<AlertMessage> };
+
+// Where /ingest sends each alert: the ALERTS queue. Tests point it at a list instead, then feed the consumer.
+export const outbox = { send: (m: AlertMessage): Promise<unknown> => (env as unknown as QueueEnv).ALERTS.send(m) };
 
 // A browser page may only call /mcp from a local test tool (MCP Inspector) or this Worker's own host.
 function originAllowed(req: Request): boolean {
@@ -67,6 +85,13 @@ function sameToken(a: string, b: string): boolean {
 
 export async function ingest(req: Request): Promise<Response> {
 	const sender = senderOf(req);
+	// Who is sending, and for which company: the ingest key decides, before the body is read at all.
+	const key = keyFrom(req);
+	const owner = key ? await ownerOf(env.AUTH_DB, key) : undefined;
+	if (!owner) {
+		await quarantine(env.QUARANTINE, { sender, reason: "no valid ingest key", body: "", bytes: 0 });
+		return json({ refused: true, reason: "no valid ingest key" }, 401);
+	}
 	const read = await readCapped(req, LIMITS.bodyBytes);
 	if ("tooBig" in read) {
 		const reason = `body larger than ${LIMITS.bodyBytes} bytes`;
@@ -86,7 +111,22 @@ export async function ingest(req: Request): Promise<Response> {
 		await quarantine(env.QUARANTINE, { sender, source: result.source, org: result.org, reason: result.reason, body: read.text, bytes: read.bytes });
 		return json({ refused: true, reason: result.reason }, 400);
 	}
-	return json({ accepted: true, alert: result.alert });
+	// The key's company is the company. An alert that names another one is refused, never filed under either.
+	if (result.alert.org !== owner.orgSlug) {
+		const reason = "alert names another company than its key";
+		await quarantine(env.QUARANTINE, { sender, source: result.alert.source, org: result.alert.org, reason, body: read.text, bytes: read.bytes });
+		return json({ refused: true, reason }, 403);
+	}
+	const message: AlertMessage = {
+		v: 1,
+		orgId: owner.orgId,
+		requestId: crypto.randomUUID(),
+		alertKey: await alertKey(owner.orgId, result.alert),
+		receivedAt: new Date().toISOString(),
+		alert: result.alert,
+	};
+	await outbox.send(message);
+	return json({ accepted: true, alertKey: message.alertKey, alert: result.alert }, 202);
 }
 
 export default {
@@ -109,5 +149,13 @@ export default {
 			return json({ hours: 24, lines: await refusedList(env.QUARANTINE) });
 		}
 		return json({ error: "not found" }, 404);
+	},
+	async queue(batch: MessageBatch<unknown>): Promise<void> {
+		const report = await consume(batch, env, deskFor);
+		console.log(JSON.stringify({ queue: batch.queue, ...report }));
+	},
+	async scheduled(): Promise<void> {
+		const out = await sweepAll(env, deskFor);
+		console.log(JSON.stringify({ sweep: out.map((o) => ({ company: o.company, patterns: o.patterns.length, error: o.error })) }));
 	},
 } satisfies ExportedHandler;
