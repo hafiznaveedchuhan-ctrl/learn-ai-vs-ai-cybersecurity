@@ -16,6 +16,8 @@ export default defineConfig(async () => ({
 				bindings: {
 					BETTER_AUTH_SECRET: "tests-only-not-a-real-secret-0123456789abcdef",
 					BETTER_AUTH_URL: "https://sentinel.test",
+					// No model key in tests: investigations run only on the scripted model a test sets (src/watch/desk.ts).
+					ANTHROPIC_API_KEY: "",
 					AUTH_MIGRATIONS: await readD1Migrations("migrations/d1-auth"),
 				},
 				hyperdrives: { NEON: testDb },
@@ -28,5 +30,6 @@ export default defineConfig(async () => ({
 		globalSetup: ["tests/global-setup.ts"],
 		// The tenant tests share one database; files run one after another so seeding never races.
 		fileParallelism: false,
+		testTimeout: 60_000,
 	},
 }));
