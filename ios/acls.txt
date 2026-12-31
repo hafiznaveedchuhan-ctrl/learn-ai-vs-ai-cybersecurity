@@ -1,3 +1,5 @@
+! Step 7: the IOS form of every router is now generated from NetBox: network/generated/ios/ (this file is the step-6 reading).
+! Since step 7, DHCP is allowed only to the router (not "any"), and OSPF only from the routers, as network/src/policy.ts says.
 ! Valmora Bank, access lists between zones (step 6): the Cisco IOS form of lab/configs/hq-rtr/nftables.nft and
 ! lab/configs/br*-rtr/nftables.nft. Each rule keeps the id that tests/zones.sh tests (A1, S1, ...).
 !
