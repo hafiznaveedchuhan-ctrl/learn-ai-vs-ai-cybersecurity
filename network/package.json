@@ -1,0 +1,27 @@
+{
+  "name": "valmora-network",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Valmora's network as code (step 7): NetBox is the source of truth; configs are generated, checked by Batfish, then applied with a health check and rollback.",
+  "scripts": {
+    "seed": "tsx src/seed.ts",
+    "policy": "tsx src/policy-push.ts",
+    "generate": "tsx src/generate.ts",
+    "compare": "tsx src/compare.ts",
+    "check": "tsx checks/run.ts",
+    "apply": "tsx apply.ts",
+    "typecheck": "tsc --noEmit",
+    "mcp-token": "tsx src/mcp-token.ts",
+    "add-branch": "tsx src/add-branch.ts",
+    "load": "cd ../tools/netbox-load && npm run load"
+  },
+  "dependencies": {
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
