@@ -1,0 +1,35 @@
+# Full test run, step 12 (local Postgres 16 for Neon, workerd for the Worker)
+# npm test = architecture check + vitest
+Architecture check passed: 29 files in src/, only src/tenant.ts imports a database driver.
+ Test Files  13 passed (13)
+      Tests  197 passed (197)
+
+# Step 12's own tests (tests/worker, verbose)
+ ✓ tests/worker/desk.test.ts > one WatchDesk per company, named from the verified company > refuses to act for another company than the one it was made for
+ ✓ tests/worker/desk.test.ts > one WatchDesk per company, named from the verified company > keeps who is on call, and stops showing a shift once it has ended
+ ✓ tests/worker/desk.test.ts > one WatchDesk per company, named from the verified company > without a model key, files cases and lets them wait: nothing is sent to any model
+ ✓ tests/worker/desk.test.ts > investigations on Pi Durable > calls Sentinel's own MCP tools as the worker, then writes a summary and a severity on the case
+ ✓ tests/worker/desk.test.ts > investigations on Pi Durable > runs at most the company's limit at once, most severe first, and the rest wait their turn
+ ✓ tests/worker/desk.test.ts > investigations on Pi Durable > a run killed halfway resumes from its last step and finishes, without doing the done steps again
+ ✓ tests/worker/replay.test.ts > a recorded day (550 synthetic lines: 500 Valmora, 50 Northwind Test) > files every good alert once, refuses the hostile and malformed lines, and keeps the companies apart
+ ✓ tests/worker/replay.test.ts > a recorded day (550 synthetic lines: 500 Valmora, 50 Northwind Test) > files nothing new when the same day is replayed
+ ✓ tests/worker/replay.test.ts > a recorded day (550 synthetic lines: 500 Valmora, 50 Northwind Test) > takes a flood of 5,000 duplicates in one go: every message acknowledged, nothing filed, nothing for the dead-letter queue
+ ✓ tests/worker/sweep.test.ts > the 15-minute sweep > is scheduled every 15 minutes and reads the last hour plus one interval
+ ✓ tests/worker/sweep.test.ts > the 15-minute sweep > groups a burst of 40 failed logins from one address into one case, and notes the pattern
+ ✓ tests/worker/sweep.test.ts > the 15-minute sweep > groups nothing twice when it runs again
+ ✓ tests/worker/sweep.test.ts > the 15-minute sweep > adds a later alert from the same address to the existing pattern case, not a new one
+ ✓ tests/worker/sweep.test.ts > the 15-minute sweep > never groups across companies: the same address at Northwind Test stays Northwind's
+ ✓ tests/worker/sweep.test.ts > the 15-minute sweep > leaves two alerts alone: a pattern needs at least five in an hour
+ ✓ tests/worker/queue.test.ts > POST /ingest needs a company's ingest key, and the key decides the company > refuses an alert with no key, or with a key nobody issued, before reading it
+ ✓ tests/worker/queue.test.ts > POST /ingest needs a company's ingest key, and the key decides the company > refuses an alert that names another company than its key, and files it under neither
+ ✓ tests/worker/queue.test.ts > POST /ingest needs a company's ingest key, and the key decides the company > puts an accepted alert on the queue with the tenant envelope: company from the key, a request id, the idempotency key
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > the same alert sent five times becomes one case
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > a redelivered batch (at-least-once delivery) changes nothing
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > the same alert sent again under a new line number is still the same alert
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > two different alerts in the same second are two cases
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > files under the envelope's company only after checking it again: an unknown company is dropped, never filed
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > drops a message that does not have the envelope's shape, without retrying it
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > retries the messages when the database is down, and files them once when it is back
+ ✓ tests/worker/queue.test.ts > the consumer files each alert once > is configured with a dead-letter queue after three failures
+ Test Files  4 passed (4)
+      Tests  26 passed (26)
