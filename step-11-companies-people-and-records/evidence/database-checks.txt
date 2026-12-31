@@ -1,0 +1,52 @@
+# Database checks, run against the test database after migrations/neon (scripts/test-db.sh).
+# 1. Row-level security on every business table
+     table     | enabled | forced 
+---------------+---------+--------
+ audit_log     | t       | t
+ case_comments | t       | t
+ cases         | t       | t
+ evidence      | t       | t
+ policies      | t       | t
+ proposals     | t       | t
+(6 rows)
+
+   tablename   |    policyname    |                          qual                           |                       with_check                        
+---------------+------------------+---------------------------------------------------------+---------------------------------------------------------
+ audit_log     | tenant_isolation | (org_id = current_setting('app.tenant_id'::text, true)) | (org_id = current_setting('app.tenant_id'::text, true))
+ case_comments | tenant_isolation | (org_id = current_setting('app.tenant_id'::text, true)) | (org_id = current_setting('app.tenant_id'::text, true))
+ cases         | tenant_isolation | (org_id = current_setting('app.tenant_id'::text, true)) | (org_id = current_setting('app.tenant_id'::text, true))
+ evidence      | tenant_isolation | (org_id = current_setting('app.tenant_id'::text, true)) | (org_id = current_setting('app.tenant_id'::text, true))
+ policies      | tenant_isolation | (org_id = current_setting('app.tenant_id'::text, true)) | (org_id = current_setting('app.tenant_id'::text, true))
+ proposals     | tenant_isolation | (org_id = current_setting('app.tenant_id'::text, true)) | (org_id = current_setting('app.tenant_id'::text, true))
+(6 rows)
+
+# 2. The Worker's roles
+     rolname     | rolcanlogin | rolsuper | rolbypassrls 
+-----------------+-------------+----------+--------------
+ sentinel_app    | f           | f        | f
+ sentinel_worker | t           | f        | f
+(2 rows)
+
+# 3. As the Worker's login (sentinel_worker), set to one company: try to change or delete the audit trail
+BEGIN
+ set_config  
+-------------
+ any-company
+(1 row)
+
+ERROR:  permission denied for table audit_log
+ROLLBACK
+ERROR:  permission denied for table audit_log
+ERROR:  permission denied for table audit_log
+# 4. Even the owner can't change a row (the append-only trigger)
+ERROR:  audit_log is append-only
+CONTEXT:  PL/pgSQL function audit_log_is_append_only() line 3 at RAISE
+# 5. As the Worker's login with no company set: every table is empty to it
+cases|0
+evidence|0
+case_comments|0
+proposals|0
+policies|0
+audit_log|0
+# (as the superuser, who bypasses row-level security, for comparison)
+cases|24|6

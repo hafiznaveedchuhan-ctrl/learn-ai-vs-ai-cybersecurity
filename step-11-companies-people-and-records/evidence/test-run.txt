@@ -1,0 +1,1017 @@
+
+ RUN  v5.1.2 learn-ai-vs-ai-cybersecurity/sentinel
+
+applied migrations/neon/0001_records.sql
+psql:migrations/neon/0002_worker_login.sql:11: NOTICE:  role "sentinel_worker" has already been granted membership in role "sentinel_app" by role "postgres"
+applied migrations/neon/0002_worker_login.sql
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: list_cases counts only its own cases
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: list_cases counts only its own cases
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: list_cases counts only its own cases
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: list_cases counts only its own cases 24ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: list_cases counts only its own cases 18ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: list_cases counts only its own cases 17ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles 80ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles 92ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles 92ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing 108ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing 118ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing 109ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them 91ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them 93ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them 119ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number 102ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case 118ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case 77ms
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: list_cases counts only its own cases
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: list_cases counts only its own cases
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: list_cases counts only its own cases
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case 78ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: list_cases counts only its own cases 16ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: list_cases counts only its own cases 16ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: list_cases counts only its own cases 20ms
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: search_cases finds none of the other company's titles
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: search_cases finds none of the other company's titles 41ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: search_cases finds none of the other company's titles 38ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: search_cases finds none of the other company's titles 39ms
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing 65ms
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing 63ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing 60ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them 0ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them 0ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them 0ms
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number 92ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case 99ms
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case 71ms
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case 77ms
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Northwind's cases still have only Northwind's comments and proposals
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Northwind's cases still have only Northwind's comments and proposals
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+stdout | tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Northwind's cases still have only Northwind's comments and proposals
+{"mcp":"call","org":"northwind-test","role":"ciso","method":"POST"}
+
+ ✓ tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals 114ms
+ ✓ tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Northwind's cases still have only Northwind's comments and proposals 66ms
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can read, comment and propose
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can read, comment and propose
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can read, comment and propose
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can't approve
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can't close a case or change policy
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can't close a case or change policy
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can read, comment and propose 55ms
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can't approve 14ms
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > an analyst can't close a case or change policy 31ms
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an approver can't change policy
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > nobody approves their own proposal, the CISO included
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > nobody approves their own proposal, the CISO included
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > nobody approves their own proposal, the CISO included
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > nobody approves their own proposal, the CISO included
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an approver approves someone else's proposal, once
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an approver approves someone else's proposal, once
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > an approver can't change policy 15ms
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > nobody approves their own proposal, the CISO included 67ms
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an approver can close a case, and the CISO can change policy
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > what each role may do (the step 11 design call) > an approver can close a case, and the CISO can change policy
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > an allowed call: who, role, what, when and ok
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > a refused call: one row, result refused, with the reason
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > a not-found call and a malformed call: one row each
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > an approver approves someone else's proposal, once 31ms
+ ✓ tests/roles.test.ts > what each role may do (the step 11 design call) > an approver can close a case, and the CISO can change policy 28ms
+ ✓ tests/roles.test.ts > every call writes one audit row > an allowed call: who, role, what, when and ok 34ms
+ ✓ tests/roles.test.ts > every call writes one audit row > a refused call: one row, result refused, with the reason 28ms
+stdout | tests/roles.test.ts > every call writes one audit row > a not-found call and a malformed call: one row each
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > a comment's text never goes into the trail
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ tests/roles.test.ts > every call writes one audit row > a not-found call and a malformed call: one row each 76ms
+ ✓ tests/roles.test.ts > every call writes one audit row > a comment's text never goes into the trail 38ms
+stdout | tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+stdout | tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row
+{"mcp":"call","org":"valmora","role":"approver","method":"POST"}
+
+ ✓ tests/roles.test.ts > every call writes one audit row > each tool in turn adds exactly one row 175ms
+ ✓ tests/roles.test.ts > the audit trail can't be changed > the Worker's login can't update, delete or truncate audit rows 23ms
+ ✓ tests/roles.test.ts > the audit trail can't be changed > the rows are all still there afterwards 7ms
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | tests/cross-tenant/database.test.ts
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > is neither superuser nor BYPASSRLS, and can't become one 8ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > can't switch row-level security off 3ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > cases has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > evidence has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > case_comments has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > proposals has row-level security enabled and forced 0ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > policies has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > audit_log has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > cases shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > evidence shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > case_comments shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > proposals shows 0 rows 0ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > policies shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > audit_log shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > an insert without a company is refused 1ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't read a Valmora case even by its internal id 8ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't count Valmora's cases 8ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't update or close a Valmora case 14ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't write a row in Valmora's name 7ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't move one of its own cases over to Valmora 7ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't hang a comment on a Valmora case, even knowing its id 7ms
+ ✓ tests/cross-tenant/database.test.ts > a reused connection never carries a company into the next request > set_config(..., true) ends with the transaction 5ms
+stdout | test/mcp-tools.test.ts > tools/list > every alert tool is read-only, has a description, an input schema and an output schema
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > returns at most 20, newest first, with a one-line summary
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > refuses more than 20
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > pages with the cursor and never repeats an alert
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > pages with the cursor and never repeats an alert
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ test/mcp-tools.test.ts > tools/list > every alert tool is read-only, has a description, an input schema and an output schema 21ms
+ ✓ test/mcp-tools.test.ts > list_alerts > returns at most 20, newest first, with a one-line summary 51ms
+ ✓ test/mcp-tools.test.ts > list_alerts > refuses more than 20 4ms
+stdout | test/mcp-tools.test.ts > list_alerts > filters by minimum severity
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > shows only the caller's company
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > shows only the caller's company
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ test/mcp-tools.test.ts > list_alerts > pages with the cursor and never repeats an alert 29ms
+ ✓ test/mcp-tools.test.ts > list_alerts > filters by minimum severity 14ms
+ ✓ test/mcp-tools.test.ts > list_alerts > shows only the caller's company 26ms
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > list_alerts > never shows a person's username
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ test/mcp-tools.test.ts > list_alerts > never shows a person's username 336ms
+stdout | test/mcp-tools.test.ts > lookup_asset > finds by hostname, full name or address
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > lookup_asset > finds by hostname, full name or address
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > lookup_asset > finds by hostname, full name or address
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > lookup_asset > says found: false for an unknown asset, and for another company's asset
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > lookup_asset > says found: false for an unknown asset, and for another company's asset
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > lookup_asset > says found: false for an unknown asset, and for another company's asset
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > lookup_asset > refuses input that isn't a hostname or address
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > returns exactly the fields of the design call, and nothing raw
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > returns exactly the fields of the design call, and nothing raw
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > hides the username in a failed sign-in
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ test/mcp-tools.test.ts > lookup_asset > finds by hostname, full name or address 34ms
+ ✓ test/mcp-tools.test.ts > lookup_asset > says found: false for an unknown asset, and for another company's asset 35ms
+ ✓ test/mcp-tools.test.ts > lookup_asset > refuses input that isn't a hostname or address 3ms
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > returns exactly the fields of the design call, and nothing raw 25ms
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > hides the username in a failed sign-in
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > an id that doesn't exist, and another company's id, get the same answer
+{"mcp":"call","org":"northwind-test","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > an id that doesn't exist, and another company's id, get the same answer
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > an id that doesn't exist, and another company's id, get the same answer
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+stdout | test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > refuses an id that isn't an alert id
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > hides the username in a failed sign-in 26ms
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > an id that doesn't exist, and another company's id, get the same answer 37ms
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > refuses an id that isn't an alert id 3ms
+ ✓ tests/sign-in.test.ts > discovery > serves protected resource metadata for /mcp 40ms
+ ✓ tests/sign-in.test.ts > discovery > serves authorization server metadata 2ms
+ ✓ tests/sign-in.test.ts > discovery > serves the sign-in and consent pages 2ms
+ ✓ tests/sign-in.test.ts > the /mcp gate > no token: 401 and a pointer to where to sign in 3ms
+ ✓ tests/sign-in.test.ts > the /mcp gate > a made-up or tampered token: 401 645ms
+stdout | tests/sign-in.test.ts > the /mcp gate > a token issued for another server (wrong audience): 401
+{"mcp":"call","org":"valmora","role":"ciso","method":"POST"}
+
+ ✓ tests/sign-in.test.ts > the /mcp gate > a token issued for another server (wrong audience): 401 24ms
+stderr | tests/sign-in.test.ts > the /mcp gate > a wrong password signs nobody in
+2026-12-31T15:52:51.608Z WARN [Better Auth]: Invalid password
+
+ ✓ tests/sign-in.test.ts > the /mcp gate > a signed-in person with no company gets no token claims and is refused 183ms
+ ✓ tests/sign-in.test.ts > the /mcp gate > a wrong password signs nobody in 88ms
+stdout | tests/sign-in.test.ts > the /mcp gate > a valid token lists the tools
+{"mcp":"call","org":"valmora","role":"analyst","method":"POST"}
+
+ ✓ tests/sign-in.test.ts > the /mcp gate > nobody can sign themselves up 5ms
+ ✓ tests/sign-in.test.ts > the /mcp gate > a valid token lists the tools 8ms
+stdout | tests/refused.test.ts > /mcp refuses every caller who isn't signed in > a signed token with a company but a made-up role is refused
+{"mcp":"refused","reason":"token without company or role"}
+
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > tools/list with no token: 401 and no data 4ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with no token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with no token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with no token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_cases with no token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > get_case with no token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > approve_action with no token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > tools/list with random text: 401 and no data 2ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with random text: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with random text: 401 and no data 2ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with random text: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_cases with random text: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > get_case with random text: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > approve_action with random text: 401 and no data 0ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > tools/list with a token with its payload swapped: 401 and no data 4ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with a token with its payload swapped: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with a token with its payload swapped: 401 and no data 2ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with a token with its payload swapped: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_cases with a token with its payload swapped: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > get_case with a token with its payload swapped: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > approve_action with a token with its payload swapped: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > tools/list with an expired token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with an expired token: 401 and no data 2ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with an expired token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with an expired token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_cases with an expired token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > get_case with an expired token: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > approve_action with an expired token: 401 and no data 2ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > tools/list with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > list_cases with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > get_case with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > approve_action with a token from another issuer: 401 and no data 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > every refusal looks the same, so a caller can't tell why it failed 5ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > a token in the URL is not accepted 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > a signed token with a company but a made-up role is refused 4ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > a browser page from another site can't call /mcp 1ms
+ ✓ tests/refused.test.ts > /mcp refuses every caller who isn't signed in > the bindings this needs are present (so the refusals above are real) 0ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > returns the normalised alert for good input 7ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > answers 400 with the reason, and keeps the refused alert 8ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > refuses broken JSON and keeps it 2ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > refuses a body over the size limit before reading it as JSON 2ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > groups refusals by sender and reason on one line each, for a person to read 7ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > keeps the refused list behind a token: no token set, no list 1ms
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > only takes POST on /ingest 0ms
+ ✓ test/schemas.test.ts > three real formats, three samples each > accepts every suricata sample and normalises it 6ms
+ ✓ test/schemas.test.ts > three real formats, three samples each > accepts every syslog sample and normalises it 1ms
+ ✓ test/schemas.test.ts > three real formats, three samples each > accepts every wazuh sample and normalises it 1ms
+ ✓ test/schemas.test.ts > three real formats, three samples each > maps each tool's severity to Sentinel's 1 to 4 (4 = worst) 1ms
+ ✓ test/schemas.test.ts > the recorded day (test/samples, synthetic) > accepts 540 alerts and refuses the 10 hostile or malformed lines, each with a reason 12ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > the good alert passes (so each case below fails for its own reason) 4ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses no fields at all 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses missing the event's src_ip 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a number where text belongs 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a string where a number belongs 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a 2 MB message 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses control characters 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a terminal escape code 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an instruction in a field 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an instruction to the assistant 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a nested object 1,000 levels deep 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an invalid IP address 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a timestamp in the year 3000 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a timestamp from a board that lost its clock 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a timestamp with no offset 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an unknown source 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses real data (synthetic missing) 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a severity out of range 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a syslog line that isn't RFC 5424 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a Wazuh level out of range 0ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a JSON array instead of an object 1ms
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > has at least twelve hostile cases 0ms
+
+ Test Files  9 passed (9)
+      Tests  168 passed (168)
+   Start at  15:52:19
+   Duration  46.91s (transform 57%, tests 26%, setup 15%, import 2%)
+
+    Isolate  9 workers spawned · ~501ms startup each (spawn + environment, per file)
+             at least ~4.01s faster with isolate: false — reuses workers across files instead of one per file
+

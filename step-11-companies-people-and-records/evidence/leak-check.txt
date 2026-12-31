@@ -1,0 +1,36 @@
+# Does the suite really catch a leak? The same tests, run after one deliberate break in the test database:
+#   ALTER POLICY tenant_isolation ON cases USING (true);   -- cases' read policy no longer checks the company
+# Expected: the cross-tenant tests fail. (The real migrations are unchanged; this was a throwaway database.)
+
+     × as analyst: list_cases counts only its own cases 22ms
+     × as approver: list_cases counts only its own cases 19ms
+     × as ciso: list_cases counts only its own cases 18ms
+     × as analyst: search_cases finds none of the other company's titles 17ms
+     × as approver: search_cases finds none of the other company's titles 16ms
+     × as ciso: search_cases finds none of the other company's titles 17ms
+     × as analyst: guessing the other company's case numbers reads nothing and says nothing 46ms
+     × as approver: guessing the other company's case numbers reads nothing and says nothing 31ms
+     × as ciso: guessing the other company's case numbers reads nothing and says nothing 33ms
+     × as analyst: comment, propose and close on the other company's case numbers never reach them 26ms
+     × as approver: comment, propose and close on the other company's case numbers never reach them 26ms
+     × as ciso: comment, propose and close on the other company's case numbers never reach them 27ms
+     × as analyst: list_cases counts only its own cases 16ms
+     × as approver: list_cases counts only its own cases 17ms
+     × as ciso: list_cases counts only its own cases 17ms
+     × as analyst: search_cases finds none of the other company's titles 19ms
+     × as approver: search_cases finds none of the other company's titles 17ms
+     × as ciso: search_cases finds none of the other company's titles 16ms
+     × as analyst: guessing the other company's case numbers reads nothing and says nothing 29ms
+     × as approver: guessing the other company's case numbers reads nothing and says nothing 31ms
+     × as ciso: guessing the other company's case numbers reads nothing and says nothing 27ms
+     × as analyst: comment, propose and close on the other company's case numbers never reach them 20ms
+     × as approver: comment, propose and close on the other company's case numbers never reach them 18ms
+     × as ciso: comment, propose and close on the other company's case numbers never reach them 28ms
+     × cases shows 0 rows 5ms
+     × can't read a Valmora case even by its internal id 9ms
+     × can't count Valmora's cases 13ms
+     × can't update or close a Valmora case 10ms
+     × set_config(..., true) ends with the transaction 9ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  29 failed | 27 passed (56)

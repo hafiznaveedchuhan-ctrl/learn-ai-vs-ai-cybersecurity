@@ -1,0 +1,1 @@
+Architecture check passed: 21 files in src/, only src/tenant.ts imports a database driver.
