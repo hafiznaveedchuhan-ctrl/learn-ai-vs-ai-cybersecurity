@@ -1,0 +1,46 @@
+# Branch 4: applied to the lab with network/apply.ts, then tested (2026-12-31 UTC)
+
+# network/apply.ts  2026-12-31T12:59:41.848Z
+Gate: Batfish passed this generated/ (sha256 3a9c7641e040).
+- hq-rtr: applying frr.conf, nftables.nft, dnsmasq.conf (Full neighbours before: 10.66.255.11, 10.66.255.12, 10.66.255.13)
+  health ok: neighbours 10.66.255.11, 10.66.255.12, 10.66.255.13; every OSPF link answers (new: wg4, checked at the end)
+- br1-rtr: applying nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.12, 10.66.255.2)
+  health ok: neighbours 10.66.255.1, 10.66.255.12, 10.66.255.2; every OSPF link answers
+- br2-rtr: applying nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.11, 10.66.255.13)
+  health ok: neighbours 10.66.255.1, 10.66.255.11, 10.66.255.13; every OSPF link answers
+- br3-rtr: applying frr.conf, nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.12)
+  health ok: neighbours 10.66.255.1, 10.66.255.12; every OSPF link answers (new: eth4, checked at the end)
+- br4-rtr: applying frr.conf (Full neighbours before: none)
+  health ok: neighbours 10.66.255.1, 10.66.255.13; every OSPF link answers (new: eth3, wg0, checked at the end)
+- edge: already runs this config
+- hq-rtr2: already runs this config
+- final check: the new links answer (hq-rtr wg4, br3-rtr eth4, br4-rtr eth3, br4-rtr wg0)
+RESULT: 5 router(s) applied and healthy; lab/configs/ updated (hq-rtr, br1-rtr, br2-rtr, br3-rtr, br4-rtr).
+
+## br4-rtr OSPF neighbours
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.66.255.13      1 Full/-          2m36s              3.717s 10.66.250.249   eth3:10.66.250.250                   0     0     0
+10.66.255.1       1 Full/-          2m35s              3.971s 10.66.251.13    wg0:10.66.251.14                     0     0     0
+
+
+## br4-staff1 by DHCP (relay through br4-rtr to hq-rtr)
+10.66.4.10/27
+
+## hq-rtr route to branch 4
+  Known via "ospf", distance 110, metric 11, best
+  * 10.66.251.14, via wg4, weight 1
+
+## WireGuard wg0 on br4-rtr (handshake time only, no keys)
+1798722139
+
+## Backup path test: wg0 down on br4-rtr
+  Known via "ospf", distance 110, metric 111, best
+  * 10.66.251.10, via wg3, weight 1
+hq-staff1 -> br4-rtr 10.66.4.1: answers
+wg0 back up (about 18 seconds later, once WireGuard and OSPF came back):
+  Known via "ospf", distance 110, metric 11, best
+  * 10.66.251.14, via wg4, weight 1
+
+## Lab tests after the change
+tests/zones.sh: pass 32, fail 0. tests/services.sh: pass 36, fail 0.

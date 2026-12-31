@@ -7,8 +7,8 @@ flush ruleset
 
 define LAN        = "eth2"
 define BR_STAFF   = 10.66.3.0/27
-define BRANCHES   = { 10.66.1.0/24, 10.66.2.0/24, 10.66.3.0/24 }
-define STAFF      = { 10.66.0.0/27, 10.66.1.0/27, 10.66.2.0/27, 10.66.3.0/27 }
+define BRANCHES   = { 10.66.1.0/24, 10.66.2.0/24, 10.66.3.0/24, 10.66.4.0/24 }
+define STAFF      = { 10.66.0.0/27, 10.66.1.0/27, 10.66.2.0/27, 10.66.3.0/27, 10.66.4.0/27 }
 define INSIDE     = 10.66.0.0/16
 define ADMIN      = 10.66.0.170
 define WEB        = 10.66.0.42
@@ -38,7 +38,7 @@ table inet valmora {
     iif lo accept
     ct state established,related accept
     ct state invalid drop
-    meta l4proto 89 iifname { wg0, eth3 } ip saddr { 10.66.250.0/24, 10.66.251.0/24 } accept comment "OSPF from the routers' tunnel and backup-link addresses only (step 7)"
+    meta l4proto 89 iifname { wg0, eth3, eth4 } ip saddr { 10.66.250.0/24, 10.66.251.0/24 } accept comment "OSPF from the routers' tunnel and backup-link addresses only (step 7)"
     udp dport 51820 iifname "eth1" accept comment "WireGuard from HQ, WAN only"
     udp dport 67 iifname $LAN accept comment "DHCP from the LAN, for the relay"
     udp sport 67 udp dport 67 ip saddr $INSIDE accept comment "DHCP answers from HQ to the relay (they come from the tunnel address)"
