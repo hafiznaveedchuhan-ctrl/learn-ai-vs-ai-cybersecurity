@@ -15,6 +15,12 @@ Done when: ___
 
 ## What I did and how to repeat it
 
+- Wi-Fi design: `wifi-design.md`.
+- 802.1X on hq-sw1 eth3 (hq-staff1's port) with the RADIUS server (`lab/configs/radius`, `lab/configs/hq-sw1/dot1x.sh`, `dot1x-event.sh`). Test: `bash tests/dot1x.sh`, 7 passed, 0 failed (`evidence/test-dot1x.txt`): a signed-in desktop's frames pass, a wrong password is refused, the refused desktop gets no network, the switch logs blocked frames. Captures: `evidence/dot1x-eapol.pcap`, `dot1x-radius.pcap`, `radtest.txt`.
+- Port security on hq-sw2 eth3 (hq-atm1's port). Test: `bash tests/port-security.sh`, 4 passed, 0 failed (`evidence/test-port-security.txt`): a second MAC shuts the port, it stays down until cleared, the ATM is pinned again.
+- Cisco IOS form: `ios/access.txt`.
+- How to repeat: `lab/up.sh`, then the two tests from the fork's top folder.
+
 ## AI-closed check
 
 ## What was stopped
