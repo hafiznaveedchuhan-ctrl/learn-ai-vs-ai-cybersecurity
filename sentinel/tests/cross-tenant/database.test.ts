@@ -8,7 +8,7 @@ import { callerOf } from "../helpers.ts";
 import { twoCompanies } from "./fixture.ts";
 
 const neon = (env as unknown as { NEON: Hyperdrive }).NEON;
-const TABLES = ["cases", "evidence", "case_comments", "proposals", "policies", "audit_log"] as const;
+const TABLES = ["cases", "evidence", "case_comments", "proposals", "policies", "audit_log", "alerts"] as const;
 
 let raw: postgres.Sql;
 let valmora: Awaited<ReturnType<typeof callerOf>>;
@@ -73,6 +73,13 @@ describe("set to Northwind Test, Valmora's rows are out of reach", () => {
 	});
 	it("can't move one of its own cases over to Valmora", async () => {
 		await expect(withTenant(neon, northwind, (sql) => sql`UPDATE cases SET org_id = ${valmora.orgId} WHERE number = 1`)).rejects.toThrow(/row-level security/);
+	});
+	it("can't file an alert onto a Valmora case, even knowing its id (step 12)", async () => {
+		await expect(
+			withTenant(neon, northwind, (sql) => sql`
+				INSERT INTO alerts (org_id, alert_key, request_id, source, asset, title, severity, seen_at, case_id)
+				VALUES (${northwind.orgId}, ${"f".repeat(64)}, 'x', 'wazuh', 'files', 'x', 1, now(), ${valmoraCaseId})`),
+		).rejects.toThrow(/foreign key/);
 	});
 	it("can't hang a comment on a Valmora case, even knowing its id", async () => {
 		await expect(
