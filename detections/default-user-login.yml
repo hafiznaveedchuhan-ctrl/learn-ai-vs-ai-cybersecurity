@@ -1,0 +1,30 @@
+title: Sign-in attempt with a default user name
+id: 6a4f0b2e-13a1-4c1d-9b51-6d2f1e0a1301
+status: experimental
+description: >
+  Someone tried to sign in to a Valmora server with a user name that comes with software by default
+  (admin, administrator, root, guest, test, user). Step 13, finding F-13-01. Real admins sign in by name
+  (vadmin) with a key and a one-time code, so any attempt with these names is someone guessing.
+references:
+  - step-13-valmora-hq-start-map-harden/FINDINGS.md
+author: Valmora practice lab
+date: 2026-12-31
+tags:
+  - attack.credential_access
+  - attack.t1110.001
+  - attack.t1078.001
+logsource:
+  product: linux
+  service: auth
+  definition: Samba auth_audit (log level auth_audit:3), sshd and Dovecot sign-in lines from the lab's servers
+detection:
+  samba:
+    message|re: 'Auth: \[[^\]]*\] user \[[^\]]*\]\\\[(admin|administrator|root|guest|test|user)\] .*status \[NT_STATUS_'
+  sshd:
+    message|re: 'sshd\S*: (Invalid user|Failed \S+ for( invalid user)?|Connection closed by( invalid user| authenticating user)?) (admin|administrator|root|guest|test|user) '
+  dovecot:
+    message|re: 'auth.*(failed|unknown user).*user=<(admin|administrator|root|guest|test|user)>'
+  condition: 1 of them
+falsepositives:
+  - None expected: no Valmora person or service signs in with these names
+level: high
