@@ -63,8 +63,10 @@ async function caseId(sql: TenantSql, n: number): Promise<{ id: string; status: 
 }
 
 export async function getCase(sql: TenantSql, n: number) {
-	const [c] = await sql<{ id: string; number: number; title: string; severity: string; status: string; alert_id: string | null; opened_by: string; opened_at: Date; closed_by: string | null; closed_at: Date | null }[]>`
-		SELECT id, number, title, severity, status, alert_id, opened_by, opened_at, closed_by, closed_at FROM cases WHERE number = ${n}`;
+	const [c] = await sql<{ id: string; number: number; title: string; severity: string; status: string; alert_id: string | null; opened_by: string; opened_at: Date; closed_by: string | null; closed_at: Date | null; pattern: string | null; summary: string | null; summary_severity: string | null; grouped_number: number | null }[]>`
+		SELECT c.id, c.number, c.title, c.severity, c.status, c.alert_id, c.opened_by, c.opened_at, c.closed_by, c.closed_at,
+			c.pattern, c.summary, c.summary_severity, g.number AS grouped_number
+		FROM cases c LEFT JOIN cases g ON g.id = c.grouped_into WHERE c.number = ${n}`;
 	if (!c) return notFound(`case ${caseNo(n)}`);
 	const evidence = await sql<{ kind: string; summary: string; added_at: Date }[]>`
 		SELECT kind, summary, added_at FROM evidence WHERE case_id = ${c.id} ORDER BY added_at`;
@@ -78,10 +80,19 @@ export async function getCase(sql: TenantSql, n: number) {
 		openedBy: c.opened_by,
 		closedBy: c.closed_by,
 		closedAt: iso(c.closed_at),
+		groupedInto: c.grouped_number ? caseNo(c.grouped_number) : null,
+		pattern: c.pattern,
+		summary: c.summary,
+		summarySeverity: c.summary_severity,
 		evidence: evidence.map((e) => ({ kind: e.kind, summary: e.summary, addedAt: iso(e.added_at)! })),
 		comments: comments.map((x) => ({ author: x.author, body: x.body, at: iso(x.created_at)! })),
 		proposals: proposals.map((p) => ({ number: proposalNo(p.number), action: p.action, target: p.target, proposedBy: p.proposed_by, status: p.status, approvedBy: p.approved_by })),
 	});
+}
+
+// One lock per company for picking case numbers; the queue consumer and the sweep take the same one.
+export async function lockCaseNumbers(sql: TenantSql, orgId: string) {
+	await sql`SELECT pg_advisory_xact_lock(hashtext(${"sentinel:case-numbers:" + orgId}))`;
 }
 
 export async function fileCase(
@@ -89,7 +100,9 @@ export async function fileCase(
 	caller: Caller,
 	c: { title: string; severity: (typeof SEVERITIES)[number]; alertId?: string; evidence?: string },
 ) {
-	// Numbers count per company. Two people filing at the same instant: the unique key refuses one, and they retry.
+	// Numbers count per company. Filing waits for any other filing in the same company (a lock that ends with the
+	// transaction), so two filings at the same instant never pick the same number.
+	await lockCaseNumbers(sql, caller.orgId);
 	const [{ next }] = (await sql<{ next: number }[]>`SELECT coalesce(max(number), 0) + 1 AS next FROM cases`) as unknown as [{ next: number }];
 	const [row] = await sql<{ id: string }[]>`
 		INSERT INTO cases (org_id, number, title, severity, alert_id, opened_by)
