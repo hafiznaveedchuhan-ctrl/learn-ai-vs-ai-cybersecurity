@@ -15,6 +15,12 @@ Done when: ___
 
 ## What I did and how to repeat it
 
+- OSPF between HQ and the branches, each branch summarised as one /24 at HQ, a floating static route on br1 as the backup, VRRP between hq-rtr and hq-rtr2 for 10.66.0.1. Configs in `lab/configs/*/frr.conf`; Cisco IOS form in `ios/routing.txt`.
+- Test: `bash tests/routing.sh`, 20 passed, 0 failed (`evidence/test-routing.txt`).
+- Failover counts (`evidence/failover-counts.txt`), pings at 5 per second: br1's link down, 5 of 75 lost; OSPF down on br1 (the floating static takes over), 0 of 75 lost; hq-rtr down (VRRP moves to hq-rtr2), 5 of 75 lost.
+- Routing tables before and after each failure: `evidence/route-*.txt`, `ospf.txt`, `static-routes.txt`, `vrrp-hq-rtr2-after.txt`.
+- How to repeat: `lab/up.sh`, then `bash tests/routing.sh` (the link-failure part takes a few minutes).
+
 ## AI-closed check
 
 ## What was stopped
