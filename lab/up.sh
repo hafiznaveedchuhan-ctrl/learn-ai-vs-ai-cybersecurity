@@ -48,7 +48,7 @@ clab deploy -t valmora.clab.yml --reconfigure --node-filter "$FILTER"
 for sw in hq-sw2 hq-sw1; do
   docker exec "clab-valmora-$sw" sh /etc/switch/apply.sh >/dev/null 2>&1 || echo "  $sw: switch configuration failed"
 done
-# Each host's address from the step 2 plan (until DHCP takes over in step 6):
+# Fixed addresses from the step 2 plan (servers, the admin desktop, the ATM and Kali; the desktops use DHCP from step 6):
 bash configs/hosts.sh || echo "  host addressing failed"
 # Network access (step 4): the RADIUS server's shared secret and the synthetic staff accounts' passwords are
 # generated once into lab/secrets/ (git-ignored) and piped in, never written in lab/configs/.
@@ -84,6 +84,48 @@ for r in hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr; do
   fi
   docker exec -i "clab-valmora-$r" sh /etc/frr/mgmt.sh < "secrets/$r-admin.pw" || echo "  $r: management set-up failed"
 done
+# ---------- step 6: tunnels, services, access lists, QoS, then DHCP for the desktops ----------
+# Every router gets the shared service scripts (lab/configs/services/) in /usr/local/sbin.
+ROUTERS="hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr edge"
+for r in $ROUTERS; do
+  for f in router-services.sh wg.sh qos.sh; do docker cp "configs/services/$f" "clab-valmora-$r:/usr/local/sbin/$f" >/dev/null; done
+done
+# WireGuard keys: one key pair per router, generated once into lab/secrets/ (git-ignored). Only public keys leave it.
+for r in hq-rtr br1-rtr br2-rtr br3-rtr; do
+  if [ ! -s "secrets/wg-$r.key" ]; then
+    (umask 077; docker exec "clab-valmora-$r" wg genkey > "secrets/wg-$r.key")
+  fi
+  docker exec -i "clab-valmora-$r" wg pubkey < "secrets/wg-$r.key" > "secrets/wg-$r.pub"
+done
+#   tunnel   HQ end         HQ WAN address      branch WAN address
+for t in "1 br1-rtr 10.66.250.1 10.66.250.2" "2 br2-rtr 10.66.250.5 10.66.250.6" "3 br3-rtr 10.66.250.9 10.66.250.10"; do
+  set -- $t
+  docker exec -i clab-valmora-hq-rtr sh /usr/local/sbin/wg.sh "wg$1" "5182$1" "$(cat secrets/wg-$2.pub)" "$4:51820" \
+    < secrets/wg-hq-rtr.key >/dev/null || echo "  hq-rtr: tunnel wg$1 failed"
+  docker exec -i "clab-valmora-$2" sh /usr/local/sbin/wg.sh wg0 51820 "$(cat secrets/wg-hq-rtr.pub)" "$3:5182$1" \
+    < "secrets/wg-$2.key" >/dev/null || echo "  $2: tunnel wg0 failed"
+done
+# The syslog collector first, so the routers' first messages arrive.
+docker exec -i clab-valmora-radius sh -c 'mkdir -p /etc/valmora-syslog && cat > /etc/valmora-syslog/collector.sh' < configs/syslog/collector.sh
+docker exec clab-valmora-radius sh /etc/valmora-syslog/collector.sh >/dev/null || echo "  radius: syslog collector failed"
+# SNMPv3 passwords (auth and privacy), generated once into lab/secrets/ and piped in, like every other secret.
+for f in snmp-auth snmp-priv; do
+  [ -s "secrets/$f.pw" ] || (umask 077; openssl rand -base64 24 | tr -d '\n/+=' | cut -c1-20 > "secrets/$f.pw")
+done
+#   router   role     DHCP relay address (branches)
+while read -r r role relay; do
+  printf '%s\n%s\n' "$(cat secrets/snmp-auth.pw)" "$(cat secrets/snmp-priv.pw)" \
+    | docker exec -i "clab-valmora-$r" sh /usr/local/sbin/router-services.sh "$role" $relay >/dev/null || echo "  $r: services failed"
+done <<'ROLES'
+hq-rtr  hq
+hq-rtr2 hq2
+br1-rtr branch 10.66.1.1
+br2-rtr branch 10.66.2.1
+br3-rtr branch 10.66.3.1
+edge    edge
+ROLES
+# The desktops ask for their addresses (DORA), through the relays for the branches.
+bash configs/desktops/dhcp.sh || echo "  DHCP for the desktops failed"
 if [ "$SERVERS" = 1 ]; then
   echo "Server hardware (MAC) addresses, for your DHCP reservations (step 13):"
   for s in dc1 files web mail juice; do
