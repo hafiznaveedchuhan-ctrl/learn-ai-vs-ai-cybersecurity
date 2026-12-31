@@ -4,12 +4,12 @@
 # template (rules) or NetBox (sites, links), then generate, check and apply in network/. Never edit it on the router.
 # Every rule has an id (A1, S1, ...) that tests/zones.sh tests one line each. IOS form: ios/acls.txt, ios/services.txt.
 #
-# Zones (step 2 plan; branch staff come in through the tunnels wg1-3):
+# Zones (step 2 plan; branch staff come in through the tunnels wg1-4):
 #   staff   10.66.0.0/27 (HQ) and 10.66.N.0/27 (branch N)   servers 10.66.0.32/27   ATMs  10.66.0.64/27
 #   guests  10.66.0.96/27    voice 10.66.0.128/27    management 10.66.0.160/27 (admin desktop 10.66.0.170)
 flush ruleset
 
-define STAFF      = { 10.66.0.0/27, 10.66.1.0/27, 10.66.2.0/27, 10.66.3.0/27 }
+define STAFF      = { 10.66.0.0/27, 10.66.1.0/27, 10.66.2.0/27, 10.66.3.0/27, 10.66.4.0/27 }
 define ATMS       = 10.66.0.64/27
 define GUESTS     = 10.66.0.96/27
 define VOICE      = 10.66.0.128/27
@@ -21,7 +21,7 @@ define FILES      = 10.66.0.41
 define ATM_CTL    = 10.66.0.45
 define SYSLOG     = 10.66.0.171
 # The network devices' own addresses: router interfaces, WAN and tunnel links, and the switches' management.
-define DEVICES    = { 10.66.0.2, 10.66.0.3, 10.66.0.162, 10.66.0.163, 10.66.1.1, 10.66.2.1, 10.66.3.1, 10.66.250.0/24, 10.66.251.0/24 }
+define DEVICES    = { 10.66.0.2, 10.66.0.3, 10.66.0.162, 10.66.0.163, 10.66.1.1, 10.66.2.1, 10.66.3.1, 10.66.4.1, 10.66.250.0/24, 10.66.251.0/24 }
 define INTERNET   = "eth5"
 
 table inet valmora {
@@ -66,7 +66,7 @@ table inet valmora {
     ct state established,related accept
     ct state invalid drop
     meta l4proto { 89, 112 } ip saddr $DEVICES accept comment "OSPF and VRRP from Valmora's routers only (step 7: not from any inside address)"
-    udp dport 51821-51823 iifname { eth2, eth3, eth4 } accept comment "WireGuard from the branches, WAN only"
+    udp dport 51821-51824 iifname { eth2, eth3, eth4, eth6 } accept comment "WireGuard from the branches, WAN only"
     udp dport 67 iifname != $INTERNET accept comment "DHCP: HQ zones, and branch relays"
     meta l4proto { tcp, udp } th dport 53 ip saddr $INSIDE accept comment "DNS for Valmora only"
     udp dport 123 ip saddr $INSIDE ip saddr != $GUESTS accept comment "NTP for Valmora, not guests"
@@ -80,7 +80,7 @@ table inet valmora {
   # Marks are set here, never trusted from the desktops: everything is reset to 0 first, then marked by zone and port.
   chain qos {
     type filter hook prerouting priority mangle; policy accept;
-    iifname { eth1.10, eth1.30, eth1.40, eth1.50, vrrp4-10, wg1, wg2, wg3 } ip dscp set cs0
+    iifname { eth1.10, eth1.30, eth1.40, eth1.50, vrrp4-10, wg1, wg2, wg3, wg4 } ip dscp set cs0
     ip saddr $VOICE udp dport { 5060, 16384-32767 } ip dscp set ef comment "Q1 voice (SIP and RTP) EF 46"
     ip saddr $STAFF udp dport 16384-32767 ip dscp set ef comment "Q2 staff softphones' RTP EF 46"
     ip saddr $ATMS ip dscp set af41 comment "Q3 ATM transactions AF41 34"
