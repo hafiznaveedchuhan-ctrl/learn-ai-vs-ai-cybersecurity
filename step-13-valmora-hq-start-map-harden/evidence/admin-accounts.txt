@@ -1,0 +1,25 @@
+== dc1
+uid 0:            root 
+group valmora-admins: vadmin
+can sign in:      root vadmin 
+sudoers:          %valmora-admins ALL=(ALL:ALL) ALL
+directory Domain Admins: Administrator 
+directory Enterprise Admins: Administrator 
+directory Schema Admins: Administrator 
+directory Administrators: Enterprise Admins Administrator Domain Admins 
+== files
+uid 0:            root 
+group valmora-admins: vadmin
+can sign in:      root vadmin 
+sudoers:          %valmora-admins ALL=(ALL:ALL) ALL
+samba accounts:   admin 
+== mail
+uid 0:            root 
+group valmora-admins: vadmin
+can sign in:      root vadmin 
+sudoers:          %valmora-admins ALL=(ALL:ALL) ALL
+== web
+uid 0:            root 
+group wheel: root
+group adm: root,daemon
+can sign in:      root 

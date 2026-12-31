@@ -1,0 +1,16 @@
+ok    dc1: root with the admin key is refused
+ok    dc1: vadmin with a password only is refused
+ok    dc1: vadmin with the key but no code is refused
+ok    dc1: vadmin with the key and a wrong code is refused
+ok    dc1: vadmin with the key and the right code signs in
+ok    files: root with the admin key is refused
+ok    files: vadmin with a password only is refused
+ok    files: vadmin with the key but no code is refused
+ok    files: vadmin with the key and a wrong code is refused
+ok    files: vadmin with the key and the right code signs in
+ok    mail: root with the admin key is refused
+ok    mail: vadmin with a password only is refused
+ok    mail: vadmin with the key but no code is refused
+ok    mail: vadmin with the key and a wrong code is refused
+ok    mail: vadmin with the key and the right code signs in
+PASS: admin SSH needs a key and a second factor

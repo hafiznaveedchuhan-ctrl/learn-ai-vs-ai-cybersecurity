@@ -1,0 +1,8 @@
+files: admin password replaced
+dc1: hardened
+dc1: admin vadmin ready (key + one-time code)
+files: hardened
+files: admin vadmin ready (key + one-time code)
+mail: hardened
+mail: admin vadmin ready (key + one-time code)
+web: hardened

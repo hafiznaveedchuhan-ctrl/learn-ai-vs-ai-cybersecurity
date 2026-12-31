@@ -1,0 +1,5 @@
+ok    dc1: 60 -> 69
+ok    files: 60 -> 69
+ok    mail: 60 -> 69
+ok    web: 59 -> 61
+PASS: every server's Lynis score rose

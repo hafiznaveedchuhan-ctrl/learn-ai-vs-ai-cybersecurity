@@ -1,0 +1,12 @@
+ok    smb files: admin / admin refused (from hq-staff1)
+ok    smb files: admin / password refused (from hq-staff1)
+ok    smb files: administrator / admin refused (from hq-staff1)
+ok    smb files: guest / guest refused (from hq-staff1)
+ok    smb files: root / root refused (from hq-staff1)
+ok    imaps mail: admin / admin refused (from files)
+ok    imaps mail: root / root refused (from files)
+ok    ssh files: root / root refused (from hq-admin)
+ok    ssh files: admin / admin refused (from hq-admin)
+ok    ssh mail: root / root refused (from hq-admin)
+ok    ssh dc1: root / root refused (from hq-admin)
+PASS: no default password works

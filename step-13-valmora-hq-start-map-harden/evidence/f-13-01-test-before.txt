@@ -1,0 +1,12 @@
+FAIL  smb files: default admin / admin WORKS (from hq-staff1)
+ok    smb files: admin / password refused (from hq-staff1)
+FAIL  smb files: default administrator / admin WORKS (from hq-staff1)
+FAIL  smb files: default guest / guest WORKS (from hq-staff1)
+FAIL  smb files: default root / root WORKS (from hq-staff1)
+ok    imaps mail: admin / admin refused (from files)
+ok    imaps mail: root / root refused (from files)
+FAIL  ssh files: port 22 not reachable from hq-admin, so the password can't be tested
+FAIL  ssh files: port 22 not reachable from hq-admin, so the password can't be tested
+FAIL  ssh mail: port 22 not reachable from hq-admin, so the password can't be tested
+FAIL  ssh dc1: port 22 not reachable from hq-admin, so the password can't be tested
+FAILED

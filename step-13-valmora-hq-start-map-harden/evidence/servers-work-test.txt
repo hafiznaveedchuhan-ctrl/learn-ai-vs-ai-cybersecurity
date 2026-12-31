@@ -1,0 +1,7 @@
+ok    mail: staff01 reads mail over IMAPS
+ok    files: admin reaches the share with the generated password
+ok    web: the front page loads
+ok    mail: 5 failures recorded for staff40 (5)
+ok    mail: staff40's right password is refused while locked
+ok    mail: staff40 signs in again once the lock is lifted
+PASS: servers still do their jobs, and the lockout works

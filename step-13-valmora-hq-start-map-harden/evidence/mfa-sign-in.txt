@@ -1,0 +1,17 @@
+# Admin SSH sign-in to files (10.66.0.41) from hq-admin, 2026-12-31T18:03:01Z. The one-time code is never printed.
+
+$ ssh -i ~/.ssh/valmora-admin vadmin@10.66.0.41   (key, no code)
+vadmin@10.66.0.41: Permission denied (keyboard-interactive).
+exit 255
+
+$ ssh -o PubkeyAuthentication=no vadmin@10.66.0.41   (no key, a password)
+vadmin@10.66.0.41: Permission denied (publickey).
+exit 255
+
+$ ssh -i ~/.ssh/valmora-admin vadmin@10.66.0.41   (key, then the one-time code)
+signed in as vadmin on files
+exit 0
+
+$ ssh -i ~/.ssh/valmora-admin root@10.66.0.41
+root@10.66.0.41: Permission denied (publickey).
+exit 255

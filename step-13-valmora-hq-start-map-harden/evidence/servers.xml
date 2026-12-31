@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.95 scan initiated Thu Dec 31 17:50:36 2026 as: nmap -sV -Pn -T4 -&#45;open -p 1-10000 -oX /tmp/s.xml 10.66.0.40-44 -->
+<nmaprun scanner="nmap" args="nmap -sV -Pn -T4 -&#45;open -p 1-10000 -oX /tmp/s.xml 10.66.0.40-44" start="1798739436" startstr="Thu Dec 31 17:50:36 2026" version="7.95" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="10000" services="1-10000"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.41" addrtype="ipv4"/>
+<address addr="DE:61:D4:68:7F:00" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.42" addrtype="ipv4"/>
+<address addr="36:93:6A:D6:67:E4" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.43" addrtype="ipv4"/>
+<address addr="1E:BB:0D:F9:4D:09" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.44" addrtype="ipv4"/>
+<address addr="56:F8:2E:80:A2:F2" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.40" addrtype="ipv4"/>
+<address addr="06:AF:4B:EB:94:01" addrtype="mac"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1798739437" endtime="1798739459"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.40" addrtype="ipv4"/>
+<address addr="06:AF:4B:EB:94:01" addrtype="mac"/>
+<hostnames>
+<hostname name="t13-dc1.t13srv" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="9990">
+<extrareasons reason="reset" count="9990" proto="tcp" ports="1-52,54-87,89-134,136-138,140-388,390-444,446-463,465-635,637-3267,3270-10000"/>
+</extraports>
+<port protocol="tcp" portid="53"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="domain" extrainfo="generic dns response: NOTIMP" servicefp="SF-Port53-TCP:V=7.95%I=7%D=12/31%Time=6B3695FD%P=x86_64-pc-linux-gnu%r(DNSStatusRequestTCP,E,&quot;\0\x0c\0\0\x90\x04\0\0\0\0\0\0\0\0&quot;);" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="88"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="kerberos-sec" extrainfo="server time: 2026-12-31 17:50:43Z" servicefp="SF-Port88-TCP:V=7.95%I=7%D=12/31%Time=6B3695F8%P=x86_64-pc-linux-gnu%r(Kerberos,68,&quot;\0\0\0d~b0`\xa0\x03\x02\x01\x05\xa1\x03\x02\x01\x1e\xa4\x11\x18\x0f20261231175043Z\xa5\x05\x02\x03\x0c\x80O\xa6\x03\x02\x01\x06\xa9\x04\x1b\x02NM\xaa\x170\x15\xa0\x03\x02\x01\0\xa1\x0e0\x0c\x1b\x06krbtgt\x1b\x02NM\xab\x16\x1b\x14No\x20client\x20in\x20request&quot;);" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="135"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="139"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="netbios-ssn" product="Samba smbd" version="4" method="probed" conf="10"><cpe>cpe:/a:samba:samba:4</cpe></service></port>
+<port protocol="tcp" portid="389"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ldap" extrainfo="Anonymous bind OK" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="netbios-ssn" product="Samba smbd" version="4" method="probed" conf="10"><cpe>cpe:/a:samba:samba:4</cpe></service></port>
+<port protocol="tcp" portid="464"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="kpasswd5" method="table" conf="3"/></port>
+<port protocol="tcp" portid="636"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ldap" extrainfo="Anonymous bind OK" tunnel="ssl" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="3268"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ldap" extrainfo="Anonymous bind OK" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="3269"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ldap" extrainfo="Anonymous bind OK" tunnel="ssl" method="probed" conf="10"/></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798739437" endtime="1798739459"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.41" addrtype="ipv4"/>
+<address addr="DE:61:D4:68:7F:00" addrtype="mac"/>
+<hostnames>
+<hostname name="t13-files.t13srv" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="9998">
+<extrareasons reason="reset" count="9998" proto="tcp" ports="1-138,140-444,446-10000"/>
+</extraports>
+<port protocol="tcp" portid="139"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="netbios-ssn" product="Samba smbd" version="4" method="probed" conf="10"><cpe>cpe:/a:samba:samba:4</cpe></service></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="netbios-ssn" product="Samba smbd" version="4" method="probed" conf="10"><cpe>cpe:/a:samba:samba:4</cpe></service></port>
+</ports>
+<times srtt="5" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798739437" endtime="1798739459"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.42" addrtype="ipv4"/>
+<address addr="36:93:6A:D6:67:E4" addrtype="mac"/>
+<hostnames>
+<hostname name="t13-web.t13srv" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="9999">
+<extrareasons reason="reset" count="9999" proto="tcp" ports="1-79,81-10000"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" version="1.27.5" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx:1.27.5</cpe></service></port>
+</ports>
+<times srtt="5" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798739437" endtime="1798739459"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.43" addrtype="ipv4"/>
+<address addr="1E:BB:0D:F9:4D:09" addrtype="mac"/>
+<hostnames>
+<hostname name="t13-mail.t13srv" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="9997">
+<extrareasons reason="reset" count="9997" proto="tcp" ports="1-24,26-142,144-992,994-10000"/>
+</extraports>
+<port protocol="tcp" portid="25"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="smtp" product="Postfix smtpd" hostname=" mail.valmora.lab" method="probed" conf="10"><cpe>cpe:/a:postfix:postfix</cpe></service></port>
+<port protocol="tcp" portid="143"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="imap" product="Dovecot imapd" method="probed" conf="10"><cpe>cpe:/a:dovecot:dovecot</cpe></service></port>
+<port protocol="tcp" portid="993"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="imap" product="Dovecot imapd" tunnel="ssl" method="probed" conf="10"><cpe>cpe:/a:dovecot:dovecot</cpe></service></port>
+</ports>
+<times srtt="4" rttvar="0" to="100000"/>
+</host>
+<host starttime="1798739437" endtime="1798739459"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="10.66.0.44" addrtype="ipv4"/>
+<address addr="56:F8:2E:80:A2:F2" addrtype="mac"/>
+<hostnames>
+<hostname name="t13-juice.t13srv" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="9999">
+<extrareasons reason="reset" count="9999" proto="tcp" ports="1-2999,3001-10000"/>
+</extraports>
+<port protocol="tcp" portid="3000"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="ppp" servicefp="SF-Port3000-TCP:V=7.95%I=7%D=12/31%Time=6B3695F8%P=x86_64-pc-linux-gnu%r(GetRequest,3890,&quot;HTTP/1\.1\x20200\x20OK\r\nAccess-Control-Allow-Origin:\x20\*\r\nX-Content-Type-Options:\x20nosniff\r\nX-Frame-Options:\x20SAMEORIGIN\r\nFeature-Policy:\x20payment\x20&apos;self&apos;\r\nX-Recruiting:\x20/#/jobs\r\nAccept-Ranges:\x20bytes\r\nCache-Control:\x20public,\x20max-age=0\r\nLast-Modified:\x20Thu,\x2031\x20Dec\x202026\x2017:49:55\x20GMT\r\nETag:\x20W/\&quot;124fa-1a2cd39049b\&quot;\r\nContent-Type:\x20text/html;\x20charset=UTF-8\r\nContent-Length:\x2075002\r\nVary:\x20Accept-Encoding\r\nDate:\x20Thu,\x2031\x20Dec\x202026\x2017:50:48\x20GMT\r\nConnection:\x20close\r\n\r\n&lt;!-&#45;\n\x20\x20~\x20Copyright\x20\(c\)\x202014-2025\x20Bjoern\x20Kimminich\x20&amp;\x20the\x20OWASP\x20Juice\x20Shop\x20contributors\.\n\x20\x20~\x20SPDX-License-Identifier:\x20MIT\n\x20\x20-&#45;&gt;\n\n&lt;!doctype\x20html&gt;\n&lt;html\x20lang=\&quot;en\&quot;\x20data-beasties-container&gt;\n&lt;head&gt;\n\x20\x20&lt;meta\x20charset=\&quot;utf-8\&quot;&gt;\n\x20\x20&lt;title&gt;OWASP\x20Juice\x20Shop&lt;/title&gt;\n\x20\x20&lt;meta\x20name=\&quot;description\&quot;\x20content=\&quot;Probably\x20the\x20most\x20modern\x20and\x20sophisticated\x20insecure\x20web\x20application\&quot;&gt;\n\x20\x20&lt;meta\x20name=\&quot;viewport\&quot;\x20content=\&quot;width=device-width,\x20initial-scale=1\&quot;&gt;\n\x20\x20&lt;link\x20id=\&quot;favicon\&quot;\x20rel=\&quot;icon\&quot;\x20&quot;)%r(Help,2F,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n&quot;)%r(NCP,2F,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nConnection:\x20close\r\n\r\n&quot;)%r(HTTPOptions,EA,&quot;HTTP/1\.1\x20204\x20No\x20Content\r\nAccess-Control-Allow-Origin:\x20\*\r\nAccess-Control-Allow-Methods:\x20GET,HEAD,PUT,PATCH,POST,DELETE\r\nVary:\x20Access-Control-Request-Headers\r\nContent-Length:\x200\r\nDate:\x20Thu,\x2031\x20Dec\x202026\x2017:50:48\x20GMT\r\nConnection:\x20close\r\n\r\n&quot;)%r(RTSPRequest,EA,&quot;HTTP/1\.1\x20204\x20No\x20Content\r\nAccess-Control-Allow-Origin:\x20\*\r\nAccess-Control-Allow-Methods:\x20GET,HEAD,PUT,PATCH,POST,DELETE\r\nVary:\x20Access-Control-Request-Headers\r\nContent-Length:\x200\r\nDate:\x20Thu,\x2031\x20Dec\x202026\x2017:50:48\x20GMT\r\nConnection:\x20close\r\n\r\n&quot;);" method="table" conf="3"/></port>
+</ports>
+<times srtt="5" rttvar="0" to="100000"/>
+</host>
+<runstats><finished time="1798739460" timestr="Thu Dec 31 17:51:00 2026" summary="Nmap done at Thu Dec 31 17:51:00 2026; 5 IP addresses (5 hosts up) scanned in 23.04 seconds" elapsed="23.04" exit="success"/><hosts up="5" down="0" total="5"/>
+</runstats>
+</nmaprun>
