@@ -132,6 +132,10 @@ if [ "$SERVERS" = 1 ]; then
   for s in dc1 files web mail juice; do
     printf '  %-6s %s\n' "$s" "$(docker exec "clab-valmora-$s" cat /sys/class/net/eth1/address 2>/dev/null || echo '?')"
   done
+  # Step 13: a restarted server comes back with its default password and no hardening, so both are applied again
+  # once you have done them (their secrets in lab/secrets/ show that you have).
+  [ -s secrets/files-admin.pw ] && { bash configs/servers/apply.sh fix-default >/dev/null || echo "  files: default password fix failed"; }
+  [ -s secrets/server-admin.totp ] && { bash configs/servers/apply.sh harden >/dev/null || echo "  servers: hardening failed"; }
 fi
 if [ "$SOC" = 1 ]; then
   (cd soc && ./soc-up.sh)
