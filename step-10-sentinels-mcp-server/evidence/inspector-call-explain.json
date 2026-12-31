@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "A-373: Traffic broke a network policy rule, usually ordinary software updates. Worry: low. Next: Usually nothing; confirm the source is a server that updates itself."
+    }
+  ],
+  "structuredContent": {
+    "alertId": "A-373",
+    "time": "2027-03-09T12:53:24Z",
+    "source": "suricata",
+    "severity": "medium",
+    "name": "ET POLICY GNU/Linux APT User-Agent Outbound",
+    "asset": "hq-rtr (HQ core router and firewall)",
+    "whatItIs": "Traffic broke a network policy rule, usually ordinary software updates.",
+    "worry": "low",
+    "nextStep": "Usually nothing; confirm the source is a server that updates itself."
+  }
+}

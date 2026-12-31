@@ -1,0 +1,284 @@
+{
+  "tools": [
+    {
+      "name": "list_alerts",
+      "title": "List alerts",
+      "description": "Lists this company's security alerts, newest first, at most 20 at a time. Use it to see what happened recently or to find an alert id before calling explain_alert. Optionally filter by minimum severity. Pass nextCursor from the previous result to get the next page. Returns only short fields, never raw logs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "How many alerts to return, 1 to 20.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "minSeverity": {
+            "description": "Only alerts at or above this severity.",
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "cursor": {
+            "description": "nextCursor from an earlier list_alerts result.",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "alerts": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "alertId": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "suricata",
+                    "syslog",
+                    "wazuh"
+                  ]
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "critical"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "host": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "alertId",
+                "time",
+                "source",
+                "severity",
+                "name",
+                "host"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "nextCursor": {
+            "description": "Present when there are more alerts; pass it back as cursor.",
+            "type": "string"
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "alerts",
+          "total"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lookup_asset",
+      "title": "Look up an asset",
+      "description": "Finds one of this company's devices or servers by hostname (for example \"mail\" or \"mail.valmora.lab\") or by IPv4 address, and says what it is, how critical it is and which team owns it. Use it when an alert names a host and you need to know whether it matters. Returns found: false if the asset is not in the list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[A-Za-z0-9.-]+$",
+            "description": "A hostname or an IPv4 address."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "found": {
+            "type": "boolean"
+          },
+          "asset": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "hostname": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "zone": {
+                    "type": "string"
+                  },
+                  "criticality": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high",
+                      "critical"
+                    ]
+                  },
+                  "ownerTeam": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hostname",
+                  "address",
+                  "role",
+                  "zone",
+                  "criticality",
+                  "ownerTeam"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "found",
+          "asset"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "explain_alert",
+      "title": "Explain an alert",
+      "description": "Explains one of this company's alerts in plain words: what it is, which asset it hit, how worried to be (none, low, medium or high) and the next step. Pass an alertId such as \"A-123\" from list_alerts. Returns a short summary only, never the raw log, secrets or people's names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alertId": {
+            "type": "string",
+            "pattern": "^A-\\d{1,6}$",
+            "description": "The alert id, for example A-123."
+          }
+        },
+        "required": [
+          "alertId"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "alertId": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "suricata",
+              "syslog",
+              "wazuh"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 120
+          },
+          "asset": {
+            "type": "string"
+          },
+          "whatItIs": {
+            "type": "string"
+          },
+          "worry": {
+            "type": "string",
+            "enum": [
+              "none",
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "nextStep": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "alertId",
+          "time",
+          "source",
+          "severity",
+          "name",
+          "asset",
+          "whatItIs",
+          "worry",
+          "nextStep"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

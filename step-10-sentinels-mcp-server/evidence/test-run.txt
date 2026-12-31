@@ -1,0 +1,86 @@
+npm test, 2026-12-31 (Workers runtime)
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with no key: 401 and no data
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > returns the normalised alert for good input
+ ✓ test/mcp-tools.test.ts > tools/list > every tool is read-only, has a description, an input schema and an output schema
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > answers 400 with the reason, and keeps the refused alert
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > refuses broken JSON and keeps it
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > refuses a body over the size limit before reading it as JSON
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > groups refusals by sender and reason on one line each, for a person to read
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > keeps the refused list behind a token: no token set, no list
+ ✓ test/ingest.test.ts > POST /ingest in the Workers runtime > only takes POST on /ingest
+ ✓ test/mcp-tools.test.ts > list_alerts > returns at most 20, newest first, with a one-line summary
+ ✓ test/mcp-tools.test.ts > list_alerts > refuses more than 20
+ ✓ test/mcp-tools.test.ts > list_alerts > pages with the cursor and never repeats an alert
+ ✓ test/mcp-tools.test.ts > list_alerts > filters by minimum severity
+ ✓ test/mcp-tools.test.ts > list_alerts > shows only the caller's company
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with no key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with no key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with no key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with empty bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with empty bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with empty bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with empty bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with wrong key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with wrong key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with wrong key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with wrong key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with key signed with another secret: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with key signed with another secret: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with key signed with another secret: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with key signed with another secret: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with key changed to another company: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with key changed to another company: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with key changed to another company: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with key changed to another company: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with expired key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with expired key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with expired key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with expired key: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with random text: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with random text: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with random text: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with random text: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > tools/list with Basic instead of Bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > list_alerts with Basic instead of Bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > lookup_asset with Basic instead of Bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > explain_alert with Basic instead of Bearer: 401 and no data
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > every refusal looks the same, so a caller can't tell why it failed
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > a key in ?key= is checked the same way as the header
+ ✓ test/no-auth.test.ts > /mcp refuses every caller who isn't signed in > a signed-in caller does get the three tools (so the refusals above are real)
+ ✓ test/mcp-tools.test.ts > list_alerts > never shows a person's username
+ ✓ test/mcp-tools.test.ts > lookup_asset > finds by hostname, full name or address
+ ✓ test/mcp-tools.test.ts > lookup_asset > says found: false for an unknown asset, and for another company's asset
+ ✓ test/mcp-tools.test.ts > lookup_asset > refuses input that isn't a hostname or address
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > returns exactly the fields of the design call, and nothing raw
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > hides the username in a failed sign-in
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > an id that doesn't exist, and another company's id, get the same answer
+ ✓ test/mcp-tools.test.ts > explain_alert (design call: a short summary only) > refuses an id that isn't an alert id
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > the good alert passes (so each case below fails for its own reason)
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses no fields at all
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses missing the event's src_ip
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a number where text belongs
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a string where a number belongs
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a 2 MB message
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses control characters
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a terminal escape code
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an instruction in a field
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an instruction to the assistant
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a nested object 1,000 levels deep
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an invalid IP address
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a timestamp in the year 3000
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a timestamp from a board that lost its clock
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a timestamp with no offset
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses an unknown source
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses real data (synthetic missing)
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a severity out of range
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a syslog line that isn't RFC 5424
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a Wazuh level out of range
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > refuses a JSON array instead of an object
+ ✓ test/hostile.test.ts > hostile input is refused with a clear reason > has at least twelve hostile cases
+ ✓ test/schemas.test.ts > three real formats, three samples each > accepts every suricata sample and normalises it
+ ✓ test/schemas.test.ts > three real formats, three samples each > accepts every syslog sample and normalises it
+ ✓ test/schemas.test.ts > three real formats, three samples each > accepts every wazuh sample and normalises it
+ ✓ test/schemas.test.ts > three real formats, three samples each > maps each tool's severity to Sentinel's 1 to 4 (4 = worst)
+ ✓ test/schemas.test.ts > the recorded day (test/samples, synthetic) > accepts 540 alerts and refuses the 10 hostile or malformed lines, each with a reason
+ Test Files  5 passed (5)
+      Tests  83 passed (83)

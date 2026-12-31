@@ -1,0 +1,19 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "mail (10.66.10.20) is the Mail server, high criticality, owned by IT Operations."
+    }
+  ],
+  "structuredContent": {
+    "found": true,
+    "asset": {
+      "hostname": "mail",
+      "address": "10.66.10.20",
+      "role": "Mail server",
+      "zone": "servers",
+      "criticality": "high",
+      "ownerTeam": "IT Operations"
+    }
+  }
+}

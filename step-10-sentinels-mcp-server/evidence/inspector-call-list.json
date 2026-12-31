@@ -1,0 +1,38 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "3 of 490 alerts; newest is A-546 (low) at 2027-03-09T23:55:32Z on mail."
+    }
+  ],
+  "structuredContent": {
+    "alerts": [
+      {
+        "alertId": "A-546",
+        "time": "2027-03-09T23:55:32Z",
+        "source": "syslog",
+        "severity": "low",
+        "name": "sshd: Failed password for a user from 10.66.20.29 port 41404 ssh2",
+        "host": "mail"
+      },
+      {
+        "alertId": "A-545",
+        "time": "2027-03-09T23:53:31Z",
+        "source": "suricata",
+        "severity": "medium",
+        "name": "ET POLICY GNU/Linux APT User-Agent Outbound",
+        "host": "hq-rtr"
+      },
+      {
+        "alertId": "A-544",
+        "time": "2027-03-09T23:53:15Z",
+        "source": "wazuh",
+        "severity": "low",
+        "name": "PAM: Login session opened.",
+        "host": "files"
+      }
+    ],
+    "nextCursor": "bzoz",
+    "total": 490
+  }
+}
