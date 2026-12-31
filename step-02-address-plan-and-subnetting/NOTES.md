@@ -17,6 +17,13 @@ Done when: ___
 
 ## Drill log
 
+## What I did and how to repeat it
+
+- `tools/subnet`: a TypeScript subnet calculator and plan generator. 24 Vitest tests pass (`cd tools/subnet && npm ci && npx vitest run`, run again on 2026-12-31).
+- The plan: a /24 per site (third octet = site: HQ 0, branch N), /27 zones inside it, WAN links as /30s from 10.66.250.0/24, IPv6 `fd66:0:<site>::/48` with the zone in the fourth group. Generated into `plan-ipv4.md`, `plan-ipv6.md` and `plan.json` (`npm run plan`).
+- NetBox: `tools/netbox-load` loads `plan.json` into NetBox (token from `lab/secrets/netbox.env`); `evidence/netbox-prefixes.csv` is NetBox's export after loading.
+- How to repeat: `lab/up.sh --with netbox`, then the load in `tools/netbox-load`, then export the prefixes from NetBox and compare with `plan.json`.
+
 ## AI-closed check
 
 ## What was stopped
