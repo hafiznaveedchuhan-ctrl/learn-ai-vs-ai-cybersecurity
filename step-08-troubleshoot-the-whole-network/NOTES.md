@@ -16,6 +16,12 @@ Done when: ___
 
 ## What I did and how to repeat it
 
+- Fault tool in `lab/faults/`: `catalogue.sh` holds 15 faults, three for each CCNA domain (each with plant, undo and a check that it took effect). `plant.sh` plants one per domain at random and writes the sealed `evidence/planted.md`; `restore.sh` undoes every planted fault and proves each is gone; `named.sh` records each command I name, my reason, the output and the time in `evidence/timed-lab-log.md`; `selftest.sh` plants and undoes every fault.
+- `tests/milestone1.sh`: runs every test from steps 1 to 7, then checks that every OSPF neighbour is Full, every WireGuard tunnel had a handshake in the last 3 minutes, and no fault is left planted.
+- Self-test on the cloud copy of the lab, 2026-12-31: 11 faults planted, took effect and were undone cleanly. Each fault's symptom was checked too (for example the MTU fault leaves the OSPF neighbour stuck in ExStart). Not runnable there: the three switch faults (no VLAN-filtering switches) and the SSH fault (no sshd in the cloud copy). `bash lab/faults/selftest.sh` on my laptop covers them.
+- `tests/milestone1.sh --quick` on the cloud copy: services 36/36, zones 32/32, every OSPF neighbour Full on six routers, all four tunnels with a recent handshake.
+- How to repeat: `lab/up.sh`, `bash lab/faults/selftest.sh`, then for the timed lab `bash lab/faults/plant.sh` and `bash lab/faults/named.sh start`, and afterwards `bash lab/faults/restore.sh` and `bash tests/milestone1.sh`.
+
 ## AI-closed check
 
 ## What was stopped
