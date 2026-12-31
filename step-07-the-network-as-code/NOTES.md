@@ -15,6 +15,15 @@ Done when: ___
 
 ## What I did and how to repeat it
 
+- NetBox as the source of truth: `tools/netbox-load` plus `network/src/seed.ts` (a one-time import of today's routers). `npm run generate` writes FRRouting, Cisco IOS, nftables and hq-rtr's DHCP scopes from NetBox. `npm run compare`: no difference with `lab/configs/` (`evidence/generator-vs-lab.txt`), also after rebuilding NetBox from empty.
+- The check (`network/checks/batfish.ts`, Batfish): four blocking questions (Q1 to Q4) and four warnings (W1 to W4). First run: BLOCKED on Q1 and Q2 (`evidence/check-first-run.md`). Q2 found a real hole: any inside address could send OSPF and VRRP to the routers.
+- Change 1 (OSPF and VRRP only from the routers): `npm run policy` (`change-1-policy-diff.txt`), generate, check PASS (`check-today.md`), apply on six routers with a health check (`apply-change-1.txt`). After it: `tests/zones.sh` 32/32 and `tests/services.sh` 36/36 (`*-after-change-1.txt`).
+- Rollback drill: a bad change on br2-rtr failed the health check and was rolled back automatically (`evidence/rollback-drill.txt`).
+- A blocked proposal: "let guests print" is stopped by Q1 (`network/proposals/`).
+- Branch 4 (PR #1, merged 2026-12-31): added in NetBox, generated, checked (Q1 to Q4 pass, W4 warns about 11 expected new paths, `branch-4-batfish.md`), applied (`branch-4-apply.txt`). br4-staff1 got 10.66.4.10 by DHCP; with wg0 down, traffic moved to the backup path and came back in about 18 seconds. After the merge, compare showed no difference.
+- NetBox MCP server, read-only (`network/mcp/`, `.mcp.json`), token from `lab/secrets/`: `evidence/netbox-mcp.md`.
+- How to repeat: in `network/`, `npm ci`, then `npm run generate`, `npm run compare`, `npm run check` and `npm run apply`.
+
 ## AI-closed check
 
 ## What was stopped
