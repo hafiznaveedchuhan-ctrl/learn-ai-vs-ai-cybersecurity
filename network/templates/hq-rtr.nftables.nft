@@ -1,0 +1,99 @@
+# TEMPLATE for hq-rtr's nftables.nft: network/src/render-files.ts fills each {{NAME}} from NetBox.
+#!/usr/sbin/nft -f
+# hq-rtr: access lists between zones, the router's own protection, PAT and QoS marking (step 6).
+# Loaded by router-services.sh. Step 7: generated from network/templates/hq-rtr.nftables.nft and NetBox; change the
+# template (rules) or NetBox (sites, links), then generate, check and apply in network/. Never edit it on the router.
+# Every rule has an id (A1, S1, ...) that tests/zones.sh tests one line each. IOS form: ios/acls.txt, ios/services.txt.
+#
+# Zones (step 2 plan; branch staff come in through the tunnels {{TUNNEL_RANGE}}):
+#   staff   10.66.0.0/27 (HQ) and 10.66.N.0/27 (branch N)   servers 10.66.0.32/27   ATMs  10.66.0.64/27
+#   guests  10.66.0.96/27    voice 10.66.0.128/27    management 10.66.0.160/27 (admin desktop 10.66.0.170)
+flush ruleset
+
+define STAFF      = {{STAFF}}
+define ATMS       = 10.66.0.64/27
+define GUESTS     = 10.66.0.96/27
+define VOICE      = 10.66.0.128/27
+define MGMT       = 10.66.0.160/27
+define INSIDE     = 10.66.0.0/16
+define ADMIN      = 10.66.0.170
+define WEB        = 10.66.0.42
+define FILES      = 10.66.0.41
+define ATM_CTL    = 10.66.0.45
+define SYSLOG     = 10.66.0.171
+# The network devices' own addresses: router interfaces, WAN and tunnel links, and the switches' management.
+define DEVICES    = {{DEVICES}}
+define INTERNET   = "eth5"
+
+table inet valmora {
+
+  # ---------- between zones: what this router forwards ----------
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept comment "answers to a connection a rule below allowed"
+    ct state invalid drop comment "packets that belong to no connection"
+
+    # A1: the admin desktop may manage everything (SSH, SNMP) and ping it. The only way into management.
+    ip saddr $ADMIN tcp dport 22 accept comment "A1 admin SSH to devices"
+    ip saddr $ADMIN udp dport 161 accept comment "A2 admin SNMP to devices"
+    ip saddr $ADMIN icmp type echo-request accept comment "A3 admin ping"
+
+    # S: staff (HQ and branches) reach the web and file servers on their ports only, and the web outside.
+    ip saddr $STAFF ip daddr $WEB tcp dport { 80, 443 } accept comment "S1 staff to the web server (banking app)"
+    ip saddr $STAFF ip daddr $FILES tcp dport 445 accept comment "S2 staff to the file server (SMB)"
+    ip saddr $STAFF oifname $INTERNET tcp dport { 80, 443 } accept comment "S3 staff to the internet, web only"
+    ip saddr $STAFF ip daddr $STAFF icmp type echo-request accept comment "S4 staff desktops may ping each other (troubleshooting)"
+
+    # T1: ATMs reach only the ATM controller, on its one port.
+    ip saddr $ATMS ip daddr $ATM_CTL tcp dport 8443 accept comment "T1 ATMs to the ATM controller"
+
+    # G1: guests reach only the internet. Nothing inside, in any zone, at any port.
+    ip saddr $GUESTS oifname $INTERNET accept comment "G1 guests to the internet"
+
+    # R1: network devices send their logs to the collector (the only other way into management).
+    ip saddr $DEVICES ip daddr $SYSLOG udp dport 514 accept comment "R1 devices' syslog to the collector"
+
+    # Voice (10.66.0.128/27) has no rule yet: phones talk to each other inside their own VLAN, which this router
+    # doesn't see. A call server would get its own rule here.
+
+    # Everything else is denied and counted. (The implicit deny would drop it too, but silently and uncounted.)
+    log prefix "ACL-DENY " level info counter drop comment "D1 explicit deny, logged"
+  }
+
+  # ---------- to the router itself (hardening: only the services it offers) ----------
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iif lo accept
+    ct state established,related accept
+    ct state invalid drop
+    meta l4proto { 89, 112 } ip saddr $DEVICES accept comment "OSPF and VRRP from Valmora's routers only (step 7: not from any inside address)"
+    udp dport {{WG_PORTS}} iifname {{WAN_IFS}} accept comment "WireGuard from the branches, WAN only"
+    udp dport 67 iifname != $INTERNET accept comment "DHCP: HQ zones, and branch relays"
+    meta l4proto { tcp, udp } th dport 53 ip saddr $INSIDE accept comment "DNS for Valmora only"
+    udp dport 123 ip saddr $INSIDE ip saddr != $GUESTS accept comment "NTP for Valmora, not guests"
+    tcp dport 22 ip saddr $ADMIN accept comment "SSH from the admin desktop only"
+    udp dport 161 ip saddr $ADMIN accept comment "SNMPv3 from the admin desktop only"
+    icmp type echo-request ip saddr $INSIDE accept comment "ping from inside"
+    log prefix "ACL-DENY-RTR " level info counter drop
+  }
+
+  # ---------- QoS marking (design call: voice EF, then ATMs, then the banking app; guests dropped first) ----------
+  # Marks are set here, never trusted from the desktops: everything is reset to 0 first, then marked by zone and port.
+  chain qos {
+    type filter hook prerouting priority mangle; policy accept;
+    iifname { eth1.10, eth1.30, eth1.40, eth1.50, vrrp4-10, {{TUNNELS}} } ip dscp set cs0
+    ip saddr $VOICE udp dport { 5060, 16384-32767 } ip dscp set ef comment "Q1 voice (SIP and RTP) EF 46"
+    ip saddr $STAFF udp dport 16384-32767 ip dscp set ef comment "Q2 staff softphones' RTP EF 46"
+    ip saddr $ATMS ip dscp set af41 comment "Q3 ATM transactions AF41 34"
+    ip saddr $STAFF ip daddr $WEB tcp dport 443 ip dscp set af31 comment "Q4 core banking app AF31 26"
+    ip saddr $GUESTS ip dscp set cs1 comment "Q5 guest internet CS1 8, dropped first"
+  }
+}
+
+# ---------- PAT: every inside address shares the edge address 203.0.113.2, told apart by port ----------
+table ip nat {
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    oifname "eth5" ip saddr 10.66.0.0/16 snat to 203.0.113.2 comment "PAT (IOS: ip nat inside source list 10 interface Gi0/5 overload)"
+  }
+}
