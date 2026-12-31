@@ -1,6 +1,7 @@
 #!/usr/sbin/nft -f
 # br3-rtr: the branch's own access lists, the router's protection and QoS marking (step 6). Loaded by router-services.sh.
-# Change rules ONLY by editing this file. Most zone rules are enforced at HQ (hq-rtr/nftables.nft); these keep the
+# Step 7: generated from network/templates/branch.nftables.nft and NetBox; change those, then generate, check, apply.
+# Most zone rules are enforced at HQ (hq-rtr/nftables.nft); these keep the
 # branch safe even when its traffic takes a backup link that bypasses HQ. IOS form: ios/acls.txt.
 flush ruleset
 
@@ -37,8 +38,7 @@ table inet valmora {
     iif lo accept
     ct state established,related accept
     ct state invalid drop
-    meta l4proto 89 ip saddr { $INSIDE, 224.0.0.0/4 } accept comment "OSPF on the tunnel and the backup links"
-    meta l4proto 89 iifname { wg0, eth3 } accept comment "OSPF hellos to 224.0.0.5"
+    meta l4proto 89 iifname { wg0, eth3 } ip saddr { 10.66.250.0/24, 10.66.251.0/24 } accept comment "OSPF from the routers' tunnel and backup-link addresses only (step 7)"
     udp dport 51820 iifname "eth1" accept comment "WireGuard from HQ, WAN only"
     udp dport 67 iifname $LAN accept comment "DHCP from the LAN, for the relay"
     udp sport 67 udp dport 67 ip saddr $INSIDE accept comment "DHCP answers from HQ to the relay (they come from the tunnel address)"
