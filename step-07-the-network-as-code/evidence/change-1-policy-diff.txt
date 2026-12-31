@@ -1,0 +1,13 @@
+$ npm run policy -- --dry-run   (network/, before the change was written)
+- WAN-IN {"action":"permit","dst":"any","proto":"ospf","remark":"OSPF between the routers","src":"any"}
++ WAN-IN {"action":"permit","dst":"any","proto":"ospf","remark":"OSPF from the routers' tunnel addresses only (a desktop must not talk OSPF to hq-rtr)","src":"net:10.66.251.0/24"}
+- GUEST-IN {"action":"permit","dst":"any","dstPort":"bootps","proto":"udp","remark":"DHCP and DNS from the router, nothing else inside","src":"any","srcPort":"bootpc"}
++ GUEST-IN {"action":"permit","dst":"host:255.255.255.255","dstPort":"bootps","proto":"udp","remark":"DHCP (to the router only: broadcast, then its own address) and DNS from the router, nothing else inside","src":"any","srcPort":"bootpc"}
++ GUEST-IN {"action":"permit","dst":"host:10.66.0.97","dstPort":"bootps","proto":"udp","src":"any","srcPort":"bootpc"}
+- VOICE-IN {"action":"permit","dst":"any","dstPort":"bootps","proto":"udp","remark":"voice has no path out of its VLAN yet","src":"any","srcPort":"bootpc"}
++ VOICE-IN {"action":"permit","dst":"host:255.255.255.255","dstPort":"bootps","proto":"udp","remark":"voice has no path out of its VLAN yet: DHCP to the router, DNS and NTP","src":"any","srcPort":"bootpc"}
++ VOICE-IN {"action":"permit","dst":"host:10.66.0.129","dstPort":"bootps","proto":"udp","src":"any","srcPort":"bootpc"}
+- BR{n}-LAN-IN {"action":"permit","dst":"any","dstPort":"bootps","proto":"udp","remark":"DHCP Discover comes from 0.0.0.0, so it goes first","src":"any","srcPort":"bootpc"}
++ BR{n}-LAN-IN {"action":"permit","dst":"host:255.255.255.255","dstPort":"bootps","proto":"udp","remark":"DHCP to the relay (Discover comes from 0.0.0.0, so it goes first)","src":"any","srcPort":"bootpc"}
++ BR{n}-LAN-IN {"action":"permit","dst":"branch:gateway","dstPort":"bootps","proto":"udp","src":"any","srcPort":"bootpc"}
+11 change(s), not written (--dry-run).

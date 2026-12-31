@@ -1,0 +1,25 @@
+$ git diff network/templates/branch.nftables.nft   (the broken change: a typo, 251 became 252)
+--- a/network/templates/branch.nftables.nft	2026-12-31 12:21:10.448319157 +0000
++++ b/network/templates/branch.nftables.nft	2026-12-31 12:21:10.451058839 +0000
+@@ -38,7 +38,7 @@
+     iif lo accept
+     ct state established,related accept
+     ct state invalid drop
+-    meta l4proto 89 iifname {{OSPF_IFS}} ip saddr { 10.66.250.0/24, 10.66.251.0/24 } accept comment "OSPF from the routers' tunnel and backup-link addresses only (step 7)"
++    meta l4proto 89 iifname {{OSPF_IFS}} ip saddr { 10.66.250.0/24, 10.66.252.0/24 } accept comment "OSPF from the routers' tunnel and backup-link addresses only (step 7)"
+     udp dport 51820 iifname "eth1" accept comment "WireGuard from HQ, WAN only"
+     udp dport 67 iifname $LAN accept comment "DHCP from the LAN, for the relay"
+     udp sport 67 udp dport 67 ip saddr $INSIDE accept comment "DHCP answers from HQ to the relay (they come from the tunnel address)"
+
+$ npm run check   (Batfish reads the IOS form, which this change does not touch, so it passes)
+**PASS: no blocking question failed. The change may go to a person for approval.**
+
+$ npm run apply -- --routers br2-rtr
+# network/apply.ts  2026-12-31T12:22:06.254Z
+Gate: Batfish passed this generated/ (sha256 83c5150614b8).
+- br2-rtr: applying nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.11, 10.66.255.13)
+  HEALTH CHECK FAILED: OSPF neighbour 10.66.255.1 was Full and is not any more
+  ROLLBACK br2-rtr: restoring the config it ran before
+  rolled back: neighbours 10.66.255.1, 10.66.255.11, 10.66.255.13 Full again, every OSPF link answers
+RESULT: rolled back; lab/configs/ unchanged for the failed router.
+(exit code 1)

@@ -1,0 +1,14 @@
+$ npm run compare   (network/, 2026-12-31T12:35:43.996Z)
+br1-rtr: same (14 blocks, 46 statements)
+br2-rtr: same (14 blocks, 46 statements)
+br3-rtr: same (12 blocks, 36 statements)
+edge: same (8 blocks, 13 statements)
+hq-rtr: same (22 blocks, 81 statements)
+hq-rtr2: same (9 blocks, 27 statements)
+br1-rtr nftables.nft: same (60 lines)
+br2-rtr nftables.nft: same (60 lines)
+br3-rtr nftables.nft: same (60 lines)
+hq-rtr nftables.nft: same (99 lines)
+hq-rtr dnsmasq.conf: same (64 lines)
+
+No difference: the generated FRRouting configs match lab/configs/ statement for statement, and the nftables and DHCP files line for line.

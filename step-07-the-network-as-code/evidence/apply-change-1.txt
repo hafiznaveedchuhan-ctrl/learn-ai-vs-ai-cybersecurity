@@ -1,0 +1,15 @@
+# network/apply.ts  2026-12-31T12:05:33.035Z
+Gate: Batfish passed this generated/ (sha256 28b674ac4414).
+- hq-rtr: applying frr.conf, nftables.nft (Full neighbours before: 10.66.255.11, 10.66.255.12, 10.66.255.13)
+  health ok: neighbours 10.66.255.11, 10.66.255.12, 10.66.255.13; every OSPF link answers
+- br1-rtr: applying frr.conf, nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.12, 10.66.255.2)
+  health ok: neighbours 10.66.255.1, 10.66.255.12, 10.66.255.2; every OSPF link answers
+- br2-rtr: applying frr.conf, nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.11, 10.66.255.13)
+  health ok: neighbours 10.66.255.1, 10.66.255.11, 10.66.255.13; every OSPF link answers
+- br3-rtr: applying frr.conf, nftables.nft (Full neighbours before: 10.66.255.1, 10.66.255.12)
+  health ok: neighbours 10.66.255.1, 10.66.255.12; every OSPF link answers
+- edge: applying frr.conf (Full neighbours before: none)
+  health ok: neighbours none; every OSPF link answers
+- hq-rtr2: applying frr.conf (Full neighbours before: 10.66.255.11)
+  health ok: neighbours 10.66.255.11; every OSPF link answers
+RESULT: 6 router(s) applied and healthy; lab/configs/ updated (hq-rtr, br1-rtr, br2-rtr, br3-rtr, edge, hq-rtr2).
