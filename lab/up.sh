@@ -39,7 +39,7 @@ fi
 docker network inspect valmora-soc >/dev/null 2>&1 || \
   docker network create --internal --subnet 10.67.0.0/24 valmora-soc >/dev/null
 mkdir -p ../evidence-kali secrets
-FILTER="hq-rtr,hq-rtr2,hq-sw1,hq-sw2,hq-admin,hq-staff1,hq-atm1,hq-guest1,hq-voice1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,edge,kali"
+FILTER="hq-rtr,hq-rtr2,hq-sw1,hq-sw2,hq-admin,hq-staff1,hq-atm1,hq-guest1,hq-voice1,radius,br1-rtr,br1-staff1,br2-rtr,br2-staff1,br3-rtr,br3-staff1,br4-rtr,br4-staff1,edge,kali"
 [ "$SERVERS" = 1 ] && FILTER="$FILTER,dc1,files,web,mail,juice"
 clab deploy -t valmora.clab.yml --reconfigure --node-filter "$FILTER"
 # Each router reads its saved configuration (lab/configs/<router>/frr.conf, mounted as /etc/frr) when it starts,
@@ -77,7 +77,7 @@ for r in hq-rtr hq-rtr2; do
 done
 # Router management (step 1): one local admin per router, SSH only. Each password is generated once into
 # lab/secrets/<router>-admin.pw (git-ignored) and piped in, so it never appears in a config, a log or the chat.
-for r in hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr; do
+for r in hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr br4-rtr; do
   [ -f "configs/$r/mgmt.sh" ] || continue
   if [ ! -s "secrets/$r-admin.pw" ]; then
     (umask 077; openssl rand -base64 24 | tr -d '\n/+=' | cut -c1-24 > "secrets/$r-admin.pw")
@@ -86,19 +86,19 @@ for r in hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr; do
 done
 # ---------- step 6: tunnels, services, access lists, QoS, then DHCP for the desktops ----------
 # Every router gets the shared service scripts (lab/configs/services/) in /usr/local/sbin.
-ROUTERS="hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr edge"
+ROUTERS="hq-rtr hq-rtr2 br1-rtr br2-rtr br3-rtr br4-rtr edge"
 for r in $ROUTERS; do
   for f in router-services.sh wg.sh qos.sh; do docker cp "configs/services/$f" "clab-valmora-$r:/usr/local/sbin/$f" >/dev/null; done
 done
 # WireGuard keys: one key pair per router, generated once into lab/secrets/ (git-ignored). Only public keys leave it.
-for r in hq-rtr br1-rtr br2-rtr br3-rtr; do
+for r in hq-rtr br1-rtr br2-rtr br3-rtr br4-rtr; do
   if [ ! -s "secrets/wg-$r.key" ]; then
     (umask 077; docker exec "clab-valmora-$r" wg genkey > "secrets/wg-$r.key")
   fi
   docker exec -i "clab-valmora-$r" wg pubkey < "secrets/wg-$r.key" > "secrets/wg-$r.pub"
 done
 #   tunnel   HQ end         HQ WAN address      branch WAN address
-for t in "1 br1-rtr 10.66.250.1 10.66.250.2" "2 br2-rtr 10.66.250.5 10.66.250.6" "3 br3-rtr 10.66.250.9 10.66.250.10"; do
+for t in "1 br1-rtr 10.66.250.1 10.66.250.2" "2 br2-rtr 10.66.250.5 10.66.250.6" "3 br3-rtr 10.66.250.9 10.66.250.10" "4 br4-rtr 10.66.250.13 10.66.250.14"; do
   set -- $t
   docker exec -i clab-valmora-hq-rtr sh /usr/local/sbin/wg.sh "wg$1" "5182$1" "$(cat secrets/wg-$2.pub)" "$4:51820" \
     < secrets/wg-hq-rtr.key >/dev/null || echo "  hq-rtr: tunnel wg$1 failed"
@@ -122,6 +122,7 @@ hq-rtr2 hq2
 br1-rtr branch 10.66.1.1
 br2-rtr branch 10.66.2.1
 br3-rtr branch 10.66.3.1
+br4-rtr branch 10.66.4.1
 edge    edge
 ROLES
 # The desktops ask for their addresses (DORA), through the relays for the branches.
