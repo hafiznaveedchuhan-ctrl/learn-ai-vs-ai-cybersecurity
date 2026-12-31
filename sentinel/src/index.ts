@@ -2,17 +2,9 @@ import { env } from "cloudflare:workers";
 import { LIMITS } from "./schemas/common.ts";
 import { parseAlert } from "./normalise.ts";
 import { quarantine, refusedList } from "./quarantine.ts";
-import { createMcpHandler } from "agents/mcp/server";
-import { keyFrom, verifyKey } from "./mcp/auth.ts";
-import { createSentinelServer } from "./mcp/server.ts";
-
-// Created once, at module level. Each request gets a fresh server from the factory, built for the company
-// that the verified key names. The handler never sees a request that failed the gate below.
-const mcpHandler = createMcpHandler((ctx) => {
-	const org = ctx.authInfo?.extra?.["org"];
-	if (typeof org !== "string") throw new Error("no verified company");
-	return createSentinelServer(org);
-});
+import { auth } from "./auth/auth.ts";
+import { consentPage, selectCompanyPage, signInPage } from "./auth/pages.ts";
+import { mcpGate } from "./mcp/gate.ts";
 
 // A browser page may only call /mcp from a local test tool (MCP Inspector) or this Worker's own host.
 function originAllowed(req: Request): boolean {
@@ -26,25 +18,9 @@ function originAllowed(req: Request): boolean {
 	}
 }
 
-// Every refusal looks the same from outside: 401, no data, no hint which part was wrong.
-const unauthorized = () =>
-	new Response(JSON.stringify({ error: "unauthorized", message: "Sign in with a valid key." }), {
-		status: 401,
-		headers: { "content-type": "application/json; charset=utf-8", "www-authenticate": 'Bearer realm="sentinel"' },
-	});
-
 export async function mcp(req: Request): Promise<Response> {
 	if (!originAllowed(req)) return json({ error: "origin not allowed" }, 403);
-	const secret = (env as unknown as { MCP_TEST_KEY_SECRET?: string }).MCP_TEST_KEY_SECRET;
-	const caller = await verifyKey(keyFrom(req), secret);
-	if ("reason" in caller) {
-		console.log(JSON.stringify({ mcp: "refused", reason: caller.reason }));
-		return unauthorized();
-	}
-	console.log(JSON.stringify({ mcp: "call", org: caller.org, method: req.method }));
-	return mcpHandler.fetch(req, {
-		authInfo: { token: "test-key", clientId: "bootcamp-test-key", scopes: ["alerts:read", "assets:read"], expiresAt: caller.expiresAt, extra: { org: caller.org } },
-	});
+	return mcpGate(req);
 }
 
 const json = (body: unknown, status = 200) =>
@@ -121,6 +97,11 @@ export default {
 			return ingest(req);
 		}
 		if (url.pathname === "/mcp") return mcp(req);
+		// Sign-in, OAuth (authorize, token, register) and the discovery documents MCP clients look for.
+		if (url.pathname.startsWith("/api/auth/") || url.pathname.startsWith("/.well-known/")) return auth().handler(req);
+		if (req.method === "GET" && url.pathname === "/sign-in") return signInPage();
+		if (req.method === "GET" && url.pathname === "/select-company") return selectCompanyPage();
+		if (req.method === "GET" && url.pathname === "/consent") return consentPage();
 		if (url.pathname === "/refused" && req.method === "GET") {
 			const token = (env as unknown as { REFUSED_LIST_TOKEN?: string }).REFUSED_LIST_TOKEN;
 			const given = req.headers.get("authorization")?.replace(/^Bearer /, "") ?? "";
