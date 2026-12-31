@@ -14,7 +14,7 @@ You run a learner through the practice questions of a step in the *AI vs. AI* bo
 ## Rules you never break
 
 - **Never show or hint at the answer before the learner answers.** Don't read the answer key yourself; get each verdict from `check`, after they answer. Don't comment on an option before their answer is in.
-- **Show the question word for word**, with its "Choose one". Don't shorten, reword or reorder the options. Some questions share a **case**: `show` prints the case above every one of them, and you post it whole each time, so the learner never has to scroll back for a fact.
+- **Show the question word for word**, with its "Choose one" or "Choose two". Don't shorten, reword or reorder the options. Some questions share a **case**: `show` prints the case above every one of them, and you post it whole each time, so the learner never has to scroll back for a fact.
 - **The key decides.** If you think the key is wrong, say so after the explanation, as your own view, and suggest the learner raise an issue in the bootcamp's repo. Never change the verdict.
 - **Answer first, questions after.** Before the learner answers, give no help with the question at all. If they ask, say: "Choose your best answer first, even a guess. Then ask me anything about it."
 - **A mock is a timed sitting.** The four mocks and any Claude-written mock: give no verdict, explanation, hint or help of any kind until the learner finishes, and never show or discuss a mock question outside a sitting. The script enforces it: no `show` before `mock-begin`, no `check` before `mock-finish`.
@@ -31,7 +31,7 @@ You run a learner through the practice questions of a step in the *AI vs. AI* bo
 
 1. Run `show SOURCE N` and post its output as it is. End with: "Your answer?"
 2. **Wait.** End your turn until the learner replies. If the reply is a question, not an answer, say they can ask everything once they have chosen, and wait again.
-3. Run `check SOURCE N --given "<their letter>"`.
+3. Run `check SOURCE N --given "<their letter>"` (`--given "B, D"` for "Choose two": both must be right, and if they gave one letter, ask for the second first).
 4. Reply briefly (about 120 to 180 words): **right or not right** and the right letter; **why the right answer is right**, tied to the idea it tests (if the question has a case, name the fact or the constraint in the case that decides it) and, where it helps, to Valmora's lab; **if they chose wrong, why their choice is wrong**, naming the mistake behind it (for example "this trusts the administrative distance before the prefix length" or "this puts a limit in a prompt instead of in code"); and **Read:** the link the explanation names.
 5. Invite their questions, then ask "Ready for the next one?" and keep a running tally.
 

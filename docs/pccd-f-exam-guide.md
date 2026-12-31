@@ -17,11 +17,13 @@ Panaversity writes every PCCD-F question. None is copied from, or rebuilt out of
 | Mirrors | Cisco CCNA 200-301 v2.0 | CompTIA SecAI+ (CY0-001) |
 | Questions | 100 | 60 |
 | Time | 120 minutes | 60 minutes |
-| Question type | Scenario questions, four options, one right answer; several may share one case | Scenario questions, four options, one right answer; several may share one case |
+| Question type | Scenario questions; several may share one case. Most have four options and one right answer, a few ask you to choose two of five | Scenario questions; several may share one case. Most have four options and one right answer, a few ask you to choose two of five |
 | Pass | 75 percent (75 of 100), and no domain below 60 percent | 75 percent (45 of 60), and no domain below 60 percent |
 | Scored | out of 500 | out of 500 |
 
 **Questions on a shared case.** Several questions may share one longer case: an organisation, its network or its AI system, and a few numbered constraints. A fact in the case then decides which answer is best, so read the case first, and look for that fact in each question. The book explains [how to answer them](https://agentfactory.panaversity.org/appendices/exams/case-based-questions/). This is Panaversity's own choice for PCCD-F. It says nothing about the question types in the CCNA or SecAI+ exam: read those on Cisco's and CompTIA's own pages.
+
+**Other forms.** A few questions ask for more than one fact at a time. *Choose two* has five options and two right answers: you need both letters, and there are no part marks. A matching question shows two lists, and an ordering question shows steps in a mixed order: you choose the one option with the whole match or the whole order. Some questions show the output of a device, a log or a table, and you read the answer from it. The CCNA exam has hands-on labs too, and SecAI+ has performance-based questions. A written mock can't copy those, so practise them in your own lab.
 
 You may sit the papers on the same day or apart, in either order. Your PCCD-F score is the sum of the two papers, out of 1,000, and a passed score is added to your total in the [Official All Pakistan AI Talent Ranking](https://github.com/panaversity/learn-mcp/blob/main/RANKING.md). You hold PCCD-F once you have passed both papers.
 
@@ -29,22 +31,26 @@ You may sit the papers on the same day or apart, in either order. Your PCCD-F sc
 
 ## Paper N blueprint
 
-| Domain | Mirrors CCNA v2.0 domain | Questions | Minimum to pass (60%) | Main steps |
-| --- | --- | --- | --- | --- |
-| N1 | 1. Network infrastructure and connectivity | 25 | 15 | 1, 2, 8, 13 |
-| N2 | 2. Switching and network access | 25 | 15 | 3, 4, 8, 13 |
-| N3 | 3. IP routing | 20 | 12 | 5, 8 |
-| N4 | 4. Network services and security | 20 | 12 | 1, 6, 8, 13, 14, 17, 19 |
-| N5 | 5. AI, and network operations and management | 10 | 6 | 7 to 10 |
+| Domain | Mirrors CCNA v2.0 domain | Questions | Minimum to pass (60%) | Main steps | Book chapters |
+| --- | --- | --- | --- | --- | --- |
+| N1 | 1. Network infrastructure and connectivity | 25 | 15 | 1, 2, 8, 13 | 6, 7, 10, 13, 17 |
+| N2 | 2. Switching and network access | 25 | 15 | 3, 4, 8, 13 | 8, 9, 10, 17 |
+| N3 | 3. IP routing | 20 | 12 | 5, 8 | 11, 12 |
+| N4 | 4. Network services and security | 20 | 12 | 1, 6, 8, 13, 14, 17, 19 | 13, 14, 15 |
+| N5 | 5. AI, and network operations and management | 10 | 6 | 7 to 10 | 13, 16, 17 |
+
+## Read in the book
+
+The book, [AI vs. AI: Learn Cyber Security in the Age of AI Attackers](https://aicybersecurity.panaversity.org), explains the ideas behind both papers. The last column of each blueprint names its chapters. Chapters in *italics* aren't written yet, and the others are published one by one, after a person has checked them. Until a chapter is out, the step pages are enough. The book also has an exam map, which goes down to the single lesson, and a practice exam of 40 questions for Paper N. None of its questions is in the four mocks below.
 
 ## Paper S blueprint
 
-| Domain | Mirrors SecAI+ domain | Questions | Minimum to pass (60%) | Main steps |
-| --- | --- | --- | --- | --- |
-| S1 | 1. Basic AI concepts related to cybersecurity | 10 | 6 | 14, 23, 25 |
-| S2 | 2. Securing AI systems | 24 | 15 | 10, 11, 21, 23 to 27, 31 |
-| S3 | 3. AI-assisted security | 14 | 9 | 10, 12, 14 to 16, 18, 20 to 22, 27, 29, 31, 32 |
-| S4 | 4. AI governance, risk and compliance | 12 | 8 | 00, 7, 26, 30, 32 |
+| Domain | Mirrors SecAI+ domain | Questions | Minimum to pass (60%) | Main steps | Book chapters |
+| --- | --- | --- | --- | --- | --- |
+| S1 | 1. Basic AI concepts related to cybersecurity | 10 | 6 | 14, 23, 25 | 4, 22, 23, *36 to 38* |
+| S2 | 2. Securing AI systems | 24 | 15 | 10, 11, 21, 23 to 27, 31 | 18, 19, 21, *38 to 43* |
+| S3 | 3. AI-assisted security | 14 | 9 | 10, 12, 14 to 16, 18, 20 to 22, 27, 29, 31, 32 | 3 to 5, 21 to 23, *Parts 4 to 6* |
+| S4 | 4. AI governance, risk and compliance | 12 | 8 | 00, 7, 26, 30, 32 | *44, 45* |
 
 The question counts follow the outside exams' published weights: CCNA v2.0's five domains and SecAI+'s 17, 40, 24 and 19 percent. The step 33 capstone touches every domain. The [certification map](certification-map.md) shows every step's domains, and step 34 asks you to map each domain to the files in your own fork that show it. Step 28's bank-fraud work maps to neither outside exam; it is bootcamp only.
 
@@ -64,7 +70,7 @@ The question counts follow the outside exams' published weights: CCNA v2.0's fiv
 | Paper S, Mock A | `step-36-timed-practice-and-booking/mock-s-a/` | 60 | 60 minutes |
 | Paper S, Mock B | `step-36-timed-practice-and-booking/mock-s-b/` | 60 | 60 minutes |
 
-Each follows its paper's domain counts exactly, shares no question with another mock or with the practice questions, and ends `answers.md` with a domain table. Half of each mock is on shared cases: 50 questions on 14 cases in Paper N, 30 on 9 cases in Paper S. Sit each once, timed, before you have seen any of its questions: with the practice-questions skill (which shows nothing before the sitting starts and gives no verdict until it ends), on the mock's own page ([Paper N Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-a.html), [Paper N Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-b.html), [Paper S Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-a.html), [Paper S Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-b.html)) or on paper. Claude wrote the practice questions and the mocks, and wrote them anew on 30 December 2026 (the mocks are Version 2, so don't compare a score with one from a first version). AI readers answered them all without seeing the keys, and the questions they disagreed on or found faulty were repaired and answered again. No person has checked the keys yet; if a key looks wrong after your sitting, raise an issue in the bootcamp repo.
+Each follows its paper's domain counts exactly, shares no question with another mock or with the practice questions, and ends `answers.md` with a domain table. Half of each mock is on shared cases: 50 questions on 14 cases in Paper N, 30 on 9 cases in Paper S. Sit each once, timed, before you have seen any of its questions: with the practice-questions skill (which shows nothing before the sitting starts and gives no verdict until it ends), on the mock's own page ([Paper N Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-a.html), [Paper N Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-b.html), [Paper S Mock A](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-a.html), [Paper S Mock B](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-b.html)) or on paper. Claude wrote the practice questions and the mocks, and wrote them anew on 30 December 2026 (the mocks are Version 3: 32 of their questions were replaced the same day by "choose two", matching and ordering questions, so don't compare a score with one from an earlier version). AI readers answered them without seeing the keys, except those 32, and the questions they disagreed on or found faulty were repaired and answered again. No person has checked the keys yet; if a key looks wrong after your sitting, raise an issue in the bootcamp repo.
 
 ## The readiness gate
 

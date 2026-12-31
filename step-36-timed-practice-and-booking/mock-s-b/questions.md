@@ -1,10 +1,10 @@
-# PCCD-F Paper S, Mock B, Version 2: questions
+# PCCD-F Paper S, Mock B, Version 3: questions
 
-60 questions, 60 minutes, no notes, no searching the internet and no help from an AI. One right answer each. This paper mirrors the domains and weights of CompTIA SecAI+ (CY0-001); it is Panaversity's own practice, not the vendor's exam, and no question comes from a real exam. Sit it on [its own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-b.html), which keeps the time and shows no answer before the end, or on paper, or with the [practice-questions skill](../../docs/practice-questions.md). On paper, write your letters down, then type them into `work/mock-s-b/my-answers.md`, one line per question like `12. B` under a `Started:` and a `Finished:` line ([step 36](../README.md) shows the form), and score them with your scorer. Don't open `answers.md` until you've finished.
+60 questions, 60 minutes, no notes, no searching the internet and no help from an AI. Most questions have one right answer. Three have two and say *Choose two.*: you need both letters, and there are no part marks. This paper mirrors the domains and weights of CompTIA SecAI+ (CY0-001); it is Panaversity's own practice, not the vendor's exam, and no question comes from a real exam. Sit it on [its own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-s-b.html), which keeps the time and shows no answer before the end, or on paper, or with the [practice-questions skill](../../docs/practice-questions.md). On paper, write your letters down, then type them into `work/mock-s-b/my-answers.md`, one line per question like `12. B`, or `12. B, D` for two answers, under a `Started:` and a `Finished:` line ([step 36](../README.md) shows the form), and score them with your scorer. Don't open `answers.md` until you've finished.
 
 Half of the questions, 30, are on nine shared cases, three or four on each, and the others stand alone. A case holds for the questions under it, down to the next heading: look in it for the fact or the constraint that decides each question.
 
-> **Version 2, 30 December 2026.** All of the questions are new. If you sat the first version, don't compare the two scores.
+> **Version 3, 30 December 2026.** Questions 4, 5, 13, 31, 51 and 59 are new. They ask you to choose two answers, to match two lists or to put steps in order. If you sat an earlier version, don't compare the two scores.
 
 > 🤖 Claude-written for the bootcamp. No person has checked the keys yet: if one looks wrong after your sitting, check the source it names and raise an issue.
 
@@ -51,19 +51,59 @@ Which limit costs the company least? *Choose one.*
 
 #### Single questions
 
-**4.** A cannery in Tulcea loses its hosted model on 30 June. A new one needs four weeks of tests. Then come a review of one week and a notice to the staff of two weeks, side by side. When must the tests begin at the latest? *Choose one.*
+**4.** A clinic in Tulcea, Romania, chooses a hosted model. Its rules: patient data is stored and processed inside the EU only, the provider doesn't train on it, and the clinic can export the logs. Five offers came in:
 
-- **A.** 2 June
-- **B.** 26 May
-- **C.** 19 May
-- **D.** 12 May
+```text
+Offer 1  Stored in Frankfurt. Processed
+         there, at peaks in Virginia.
+         No training. Logs: export.
+Offer 2  Stored, processed in Warsaw.
+         No training if the contract says
+         so, and this one does.
+         Logs: export.
+Offer 3  Stored, processed in Paris.
+         No training. Logs: screen only.
+Offer 4  Stored, processed in Zurich.
+         No training. Logs: export.
+Offer 5  Stored, processed in Dublin.
+         No training. Logs: export.
+```
 
-**5.** A museum in Dunedin lets an agent run scripts on visitor data, in a sandbox without a network. The scripts need five public packages, which change twice a year. How should it get them? *Choose one.*
+Which two offers keep all the rules? *Choose two.*
 
-- **A.** Allow the sandbox to reach the public package site
-- **B.** Let the agent ask a person for each download
-- **C.** Run the scripts on a laptop that has them
-- **D.** Build them into the sandbox beforehand
+- **A.** Offer 4
+- **B.** Offer 1
+- **C.** Offer 3
+- **D.** Offer 2
+- **E.** Offer 5
+
+**5.** A museum in Dunedin tests its assistant and finds four faults:
+
+```text
+Faults
+1  A reply holds a script, and it runs
+   in the browser of a clerk.
+2  The assistant pays back 900 dollars.
+   The ticket cost 40.
+3  A visitor gets a text from a file
+   that only the staff may open.
+4  A reply repeats a card number that a
+   visitor typed by mistake.
+
+Controls
+P  check the asker's rights at the file
+   store
+Q  make replies safe for the web page
+R  check the values of each tool call
+S  mask private data in replies
+```
+
+Which control stops each fault best? *Choose one.*
+
+- **A.** 1-Q, 2-R, 3-P, 4-S
+- **B.** 1-S, 2-P, 3-R, 4-Q
+- **C.** 1-Q, 2-P, 3-R, 4-S
+- **D.** 1-S, 2-R, 3-P, 4-Q
 
 **6.** At 10:02, the assistant of a courier in Benin City shows a customer an access token that a tool returned. The token ran out at 10:10, unused. The team hears of it at 10:40. What should it do first? *Choose one.*
 
@@ -138,21 +178,26 @@ Which one should the analyst open first? *Choose one.*
 - **C.** The real names, with a contract about their use
 - **D.** "Person 1" and "Person 2", kept through the chat
 
-**13.** At a software firm in Timisoara, every query must use bound values. An AI reviewer reports "SQL injection, critical":
+**13.** A software firm in Timisoara had a break-in. An AI wrote five sentences about this log, which is complete:
 
 ```text
-37  id = toWholeNumber(request.id)   // stops with an error if it isn't one
-38
-39  sql = "SELECT name FROM customers WHERE id = " + id
-40  rows = db.run(sql)
+02:11  The web service on web01 writes
+       a new file, help.php
+02:14  help.php is opened
+       from 203.0.113.50
+02:20  web01 tries to reach db01,
+       refused by the firewall
+02:31  web01 sends 1.2 GB
+       to 203.0.113.50
 ```
 
-No other code sets `id`. What should the developer answer? *Choose one.*
+Which two sentences does the log support? *Choose two.*
 
-- **A.** An attack is possible: stop the release
-- **B.** False alarm: leave the code alone
-- **C.** An attack is possible: add a firewall rule first
-- **D.** No attack is possible now: repair it as normal work
+- **A.** The way from web01 to db01 was closed
+- **B.** The intruder sits near 203.0.113.50
+- **C.** The 1.2 GB came from the database
+- **D.** A file was placed on web01 and then used
+- **E.** The break-in began with a stolen password
 
 #### Case 3: Help for the service desk
 
@@ -358,21 +403,33 @@ Which risk of its AI agent must the board see today? *Choose one.*
 
 #### Single questions
 
-**31.** A hotel group in Tauranga lets a coding agent repair a slow booking page. Its proposal:
+**31.** A hotel group in Tauranga checks four nights of its AI alarm system:
 
 ```text
-bookings.ts        list is loaded in one query, not in 40
-bookings.test.ts   removed: "guests can't open others' bookings"
-tests              61 of 61 pass  (before: 62 of 62)
-agent's note       "Page is 9 times faster. All tests pass."
+What happened
+1  Alarm. Somebody tried 4,000 passwords
+   on the portal, and none was right.
+2  Alarm. 3 GB left the network. It was
+   the yearly backup, as planned.
+3  No alarm. A partner reports false
+   mails, sent from a stolen account of
+   the group.
+4  No alarm. An employee signed in from
+   abroad. They were there on a trip.
+
+Results
+P  true negative
+Q  false negative
+R  true positive
+S  false positive
 ```
 
-What should the developer do with it? *Choose one.*
+Which result fits each night? *Choose one.*
 
-- **A.** Accept it, as the page is faster and all tests pass
-- **B.** Accept it, and write a new test in the next week
-- **C.** Send it back, with the removed test in place again
-- **D.** Send it back, with the old and slower query
+- **A.** 1-R, 2-S, 3-P, 4-Q
+- **B.** 1-S, 2-R, 3-P, 4-Q
+- **C.** 1-S, 2-R, 3-Q, 4-P
+- **D.** 1-R, 2-S, 3-Q, 4-P
 
 **32.** A law office in Cluj deleted a client's file and its rows in the search index. Its assistant still quotes the file. The log says: "answer from cache, no search, no model call". Where must the office delete next? *Choose one.*
 
@@ -592,12 +649,28 @@ What should the winery change first? *Choose one.*
 - **C.** The news on the website
 - **D.** The maker's list
 
-**51.** A farm assistant in Taupo reads a public form with boxes to tick, a pump manual loaded weekly from an open wiki, soil sensors, and the manager's chat after sign-in. Which one could most easily carry hidden instructions? *Choose one.*
+**51.** A farm assistant in Taupo answers questions with the help of five sources:
 
-- **A.** The manager's chat
-- **B.** The public form
+```text
+Order form: written by any visitor.
+  The model gets the free text.
+Star ratings: given by any buyer.
+  The model gets a number from 1 to 5.
+Price list: written by two clerks.
+  The model gets the whole table.
+Suppliers' mails: from other companies.
+  The model gets text and attachments.
+Soil sensors: the farm's own devices.
+  The model gets numbers.
+```
+
+Through which two can an outsider give the model hidden instructions? *Choose two.*
+
+- **A.** The star ratings
+- **B.** The order form
 - **C.** The soil sensors
-- **D.** The pump manual
+- **D.** The suppliers' mails
+- **E.** The price list
 
 **52.** A call centre in Hamilton runs a chat for a bank. It keeps no chat longer than it has to.
 
@@ -689,12 +762,22 @@ Which pictures need the label? *Choose one.*
 - **C.** 2, 3 and 4
 - **D.** Only 3
 
-**59.** A radio station in Kaduna lets a model read 9,000 log lines each night, of 40 tokens each. One call holds 128,000 tokens, of which 10,000 go to instructions and the answer. How many calls does a night need? *Choose one.*
+**59.** A radio station in Kaduna makes its old reports searchable by meaning. The service that turns text into vectors belongs to another company, and no name of a person may reach it. The job has four parts:
 
-- **A.** 4
-- **B.** 9
-- **C.** 3
-- **D.** 2
+```text
+P  Send the text to the service and get
+   the vectors
+Q  Replace the names of people
+R  Store the vectors in the search index
+S  Cut the reports into short passages
+```
+
+Which order works and keeps the rule? *Choose one.*
+
+- **A.** Q, P, S, R
+- **B.** Q, S, P, R
+- **C.** S, P, R, Q
+- **D.** S, P, Q, R
 
 **60.** A dairy in Hamilton has an ordering agent. The log shows:
 

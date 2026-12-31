@@ -1,10 +1,10 @@
-# PCCD-F Paper N, Mock A, Version 2: questions
+# PCCD-F Paper N, Mock A, Version 3: questions
 
-100 questions, 120 minutes, no notes, no searching the internet and no help from an AI. One right answer each. This paper mirrors the domains and weights of CCNA 200-301 v2.0; it is Panaversity's own practice, not the vendor's exam, and no question comes from a real exam. Sit it on [its own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-a.html), which keeps the time and shows no answer before the end, or on paper, or with the [practice-questions skill](../../docs/practice-questions.md). On paper, write your letters down, then type them into `work/mock-n-a/my-answers.md`, one line per question like `12. B` under a `Started:` and a `Finished:` line ([step 36](../README.md) shows the form), and score them with your scorer. Don't open `answers.md` until you've finished.
+100 questions, 120 minutes, no notes, no searching the internet and no help from an AI. Most questions have one right answer. Four have two and say *Choose two.*: you need both letters, and there are no part marks. This paper mirrors the domains and weights of CCNA 200-301 v2.0; it is Panaversity's own practice, not the vendor's exam, and no question comes from a real exam. Sit it on [its own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-a.html), which keeps the time and shows no answer before the end, or on paper, or with the [practice-questions skill](../../docs/practice-questions.md). On paper, write your letters down, then type them into `work/mock-n-a/my-answers.md`, one line per question like `12. B`, or `12. B, D` for two answers, under a `Started:` and a `Finished:` line ([step 36](../README.md) shows the form), and score them with your scorer. Don't open `answers.md` until you've finished.
 
 Half of the questions, 50, are on fourteen shared cases, three or four on each, and the others stand alone. A case holds for the questions under it, down to the next heading: look in it for the fact or the constraint that decides each question.
 
-> **Version 2, 30 December 2026.** All of the questions are new. If you sat the first version, don't compare the two scores.
+> **Version 3, 30 December 2026.** Questions 7, 13, 35, 41, 42, 47, 48, 49, 62 and 87 are new. They ask you to choose two answers, to match two lists or to put steps in order. If you sat an earlier version, don't compare the two scores.
 
 > 🤖 Claude-written for the bootcamp. No person has checked the keys yet: if one looks wrong after your sitting, check the source it names and raise an issue.
 
@@ -82,12 +82,35 @@ What is the most likely cause? *Choose one.*
 - **C.** The server at 10.9.9.9 is switched off
 - **D.** The local switch has no route to 10.9.9.0/24
 
-**7.** A bus company in Dodoma splits 192.168.64.0/21 into equal subnets, one for each depot. A depot has up to 50 devices, and it needs one more address for its gateway. What is the largest number of depots? *Choose one.*
+**7.** A bus company in Dodoma plans four networks.
 
-- **A.** 64
-- **B.** 30
-- **C.** 32
-- **D.** 16
+```text
+Places
+1  A data centre. Every rack reaches
+   every other rack over the same number
+   of switches.
+2  One building with six access
+   switches. One pair of switches joins
+   them and does all the routing.
+3  A campus of 30 buildings. A pair of
+   switches routes in each one, and a
+   fast pair joins them.
+4  Forty depots. Each has one line, and
+   it goes to the head office.
+
+Designs
+P  three-tier
+Q  hub and spoke
+R  spine and leaf
+S  collapsed core
+```
+
+Which design fits each place? *Choose one.*
+
+- **A.** 1-Q, 2-P, 3-S, 4-R
+- **B.** 1-R, 2-S, 3-P, 4-Q
+- **C.** 1-Q, 2-S, 3-P, 4-R
+- **D.** 1-R, 2-P, 3-S, 4-Q
 
 #### Case 2: The road to the clinics
 
@@ -143,12 +166,12 @@ What is the most likely cause? *Choose one.*
 - **C.** A priority of 0 on both of the ends
 - **D.** The point-to-point type on both ends
 
-**13.** A concert hall in Verona moves its website to a new address on Saturday at 10:00. The old server is switched off at 10:05. The A record has a TTL of 86400 seconds now. The team will lower it to 300 first. Which of these is the latest time that is still early enough? *Choose one.*
+**13.** A concert hall in Verona has its own DNS server, which uses no forwarder. A PC asks it for www.teatro.example. In the server's cache there is only one thing: the addresses of the name servers of .example. Every name server out there answers for its own zone only. Which name servers does the hall's server ask, and in which order? *Choose one.*
 
-- **A.** Friday, 22:00
-- **B.** Saturday, 09:55
-- **C.** Friday, 10:00
-- **D.** Saturday, 10:00
+- **A.** The root, .example, then teatro.example
+- **B.** Those of teatro.example, and no others
+- **C.** Those of .example, and no others
+- **D.** Those of .example, then teatro.example
 
 **14.** In a school in Moshi, a teacher plugged a small switch into a socket at 10:02, and BPDU guard shut the port. At 10:20 the switch was taken away. At 10:40, a PC at this socket still has no link. Errdisable recovery for bpduguard is disabled, with a timer interval of 300 seconds. What should be done? *Choose one.*
 
@@ -405,22 +428,31 @@ Which setting of R5 keeps it out of the list? *Choose one.*
 - **C.** ip default-gateway 10.2.5.1
 - **D.** ip helper-address 10.2.5.1
 
-**35.** At an airport in Trieste, an engineer looks for a message of last night, %LINEPROTO-5-UPDOWN. The router hasn't restarted since then. It shows:
+**35.** At an airport in Trieste, a script manages VLANs through the REST API of a controller. It must do three things:
 
 ```text
-Console logging: level debugging, 512 messages logged
-Monitor logging: level debugging, 0 messages logged
-Buffer logging:  level warnings, 14 messages logged
-Trap logging:    level informational, 498 message lines logged
-    Logging to 10.6.9.40
+Jobs
+1  VLAN 30 gets a new name. The request
+   holds only the name, and all its
+   other settings stay.
+2  VLAN 40 gets a complete new record at
+   its known address, in place of the
+   old one.
+3  A VLAN is added. The controller
+   chooses its number and its address.
+
+Methods
+P  POST
+Q  PATCH
+R  PUT
 ```
 
-Where can the engineer still read it? *Choose one.*
+Which method fits each job? *Choose one.*
 
-- **A.** In the router's own buffer
-- **B.** Nowhere, as level 5 isn't kept
-- **C.** On the log server 10.6.9.40
-- **D.** In an SSH session, with `terminal monitor`
+- **A.** 1-P, 2-R, 3-Q
+- **B.** 1-R, 2-Q, 3-P
+- **C.** 1-Q, 2-P, 3-R
+- **D.** 1-Q, 2-R, 3-P
 
 **36.** A print shop in Zarqa starts a router. OSPF runs on it, and `router-id` was never set.
 
@@ -486,36 +518,41 @@ Under which ID do its neighbours list it? *Choose one.*
 - **C.** 2001:db8:7:1:52:56ff:feab:12cd
 - **D.** 2001:db8:7:1:50:56ff:feab:12cd
 
-**41.** A printing house in Morogoro finds two neighbours on one port. All its Cisco switches send CDP every 60 seconds, and each entry lives for 180 seconds. An hour later, both entries are still there, again with more than 120 seconds left.
+**41.** A switch in a printing house in Morogoro was restarted a minute ago. It shows:
 
 ```text
-Device ID   Local Intrfce   Holdtme   Port ID
-PRESS1      Gig 1/0/7       171       Gig 1/0/48
-PRESS2      Gig 1/0/7       158       Gig 1/0/48
+port   VLAN   MAC address learned
+1      10     0011.aa00.0001
+2      10     0011.aa00.0002
+3      20     0011.aa00.0003
+4      10     none
+5      20     none
 ```
 
-What is the best explanation? *Choose one.*
+The PC on port 1 sends a frame to the PC on port 4. Through which two ports does the switch send it? *Choose two.*
 
-- **A.** PRESS2 was taken out and PRESS1 put in
-- **B.** A switch without CDP joins all three
-- **C.** One switch got a new name, PRESS1
-- **D.** Port 7 is a bundle to PRESS1 and PRESS2
+- **A.** Port 2
+- **B.** Port 1
+- **C.** Port 4
+- **D.** Port 3
+- **E.** Port 5
 
-**42.** A film museum in Turin uses IPv6 on its main router. Part of the routing table is shown.
+**42.** A film museum in Turin has set up four routes on its main router. Each one uses a link of its own:
 
 ```text
-S   ::/0                  via 2001:db8:f::1
-O   2001:db8::/32         via FE80::A
-O   2001:db8:40::/44      via FE80::B
-O   2001:db8:48::/46      via FE80::C
+    network       learned by   distance
+P   10.8.0.0/16   static       1
+Q   10.8.5.0/24   OSPF         110
+R   0.0.0.0/0     static       1
+S   10.8.5.0/24   static       200
 ```
 
-Which next hop gets a packet for 2001:db8:4b:1::5? *Choose one.*
+Packets go to 10.8.5.9. Each time the link in use fails, another route takes over. In which order are the routes used? *Choose one.*
 
-- **A.** 2001:db8:f::1
-- **B.** FE80::A
-- **C.** FE80::C
-- **D.** FE80::B
+- **A.** S, Q, P, R
+- **B.** Q, S, P, R
+- **C.** P, Q, S, R
+- **D.** Q, P, S, R
 
 #### Case 7: Light on the quay
 
@@ -580,36 +617,59 @@ What should be done? *Choose one.*
 - **C.** Find out why port 2 runs at 100 Mb/s
 - **D.** Wait until port 1 fails, as port 2 is the spare
 
-**47.** A shipyard in Ancona has a router with six interfaces. Only 10.6.9.0/24 may open SSH sessions to the router itself. All other traffic through it must go on as before. Access list 12 permits only 10.6.9.0/24. Where does it belong? *Choose one.*
-
-- **A.** On every interface, outbound
-- **B.** On the vty lines, inbound
-- **C.** On every interface, inbound
-- **D.** On the console line, inbound
-
-**48.** A pharmacy group in Amman runs VRRP on four routers, and all are up. The virtual address is 10.2.2.9. Everything not shown has its default value. Router B tracks its internet line, which has been down since 09:00.
+**47.** A shipyard in Ancona wants no management traffic in clear text on its switch. SNMP is off, and SSH works. The switch has these lines:
 
 ```text
-router   address       VRRP priority                  started
-A        10.2.2.1/24   not set                        09:30
-B        10.2.2.2/24   200 (60 less if line is down)  07:00
-C        10.2.2.3/24   150                            08:00
-D        10.2.2.4/24   not set                        09:45
+ip http server
+ip http secure-server
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ password arsenale
+ login
+ transport input telnet ssh
 ```
 
-Which router forwards the hosts' traffic at 10:00? *Choose one.*
+Which two changes are needed? *Choose two.*
 
-- **A.** Router C
-- **B.** Router D
-- **C.** Router B
-- **D.** Router A
+- **A.** Enter no ip http server
+- **B.** Enter no ip http secure-server
+- **C.** Set transport input ssh on lines 5 to 15
+- **D.** Enter service password-encryption
+- **E.** Set login local on lines 5 to 15
 
-**49.** In a radio station in Arusha, the gateway is always the last usable address of a subnet. One laptop reaches its neighbours, but nothing else. It has 172.20.9.14, mask 255.255.252.0, gateway 172.20.7.254. Which gateway should it have? *Choose one.*
+**48.** A pharmacy group in Amman joins two offices through a router in the middle. PCs in 10.1.1.0/24 must reach a server in 10.3.3.0/24, and its answers must come back. All links are up.
 
-- **A.** 172.20.11.254
-- **B.** 172.20.15.254
-- **C.** 172.20.9.254
-- **D.** 172.20.11.255
+```text
+R1   10.1.1.1/24, office with the PCs
+     10.9.12.1/30, link to R2
+     static: 0.0.0.0/0 via 10.9.12.2
+
+R2   10.9.12.2/30, link to R1
+     10.9.23.1/30, link to R3
+     static: 10.1.1.0/24 via 10.9.12.1
+
+R3   10.9.23.2/30, link to R2
+     10.3.3.1/24, office with the server
+     static: none
+```
+
+Which two routes are missing? *Choose two.*
+
+- **A.** On R2: 10.3.3.0/24 via 10.9.23.2
+- **B.** On R3: 10.1.1.0/24 via 10.9.23.1
+- **C.** On R2: 10.3.3.0/24 via 10.9.12.1
+- **D.** On R3: 10.1.1.0/24 via 10.9.12.1
+- **E.** On R1: 10.3.3.0/24 via 10.9.12.2
+
+**49.** A radio station in Arusha uses the subnet 172.16.8.0/22 for its office. The gateway has the last usable address. Which two addresses can a PC there get? *Choose two.*
+
+- **A.** 172.16.12.1
+- **B.** 172.16.10.0
+- **C.** 172.16.11.255
+- **D.** 172.16.11.254
+- **E.** 172.16.9.255
 
 #### Case 8: A list for the laboratory
 
@@ -763,12 +823,25 @@ What should be done on this router? *Choose one.*
 - **C.** Remove the static route for the server
 - **D.** Lower the OSPF cost towards 10.0.9.2
 
-**62.** In a bank branch in Tanga, all PCs got an address for eight hours at 08:00. The DHCP server goes down at 10:00 and comes back at 13:00. The timers have their standard values. What happens to the PCs that are on? *Choose one.*
+**62.** In a bank branch in Tanga, a PC gets its IPv6 address by SLAAC. It uses no address before it has tested it, and the router speaks only when it is asked. Somebody caught these four messages and lost their times:
 
-- **A.** They lose their addresses at 12:00
-- **B.** They lose their addresses at 16:00
-- **C.** They lose their addresses at 15:00
-- **D.** They go on with the same addresses
+```text
+P  From the router: the prefix is
+   2001:db8:62:4::/64
+Q  From the PC's address fe80::a4:19: is
+   a router here?
+R  From the PC, without an address: does
+   anybody use 2001:db8:62:4::a4:19?
+S  From the PC, without an address: does
+   anybody use fe80::a4:19?
+```
+
+In which order were they sent? *Choose one.*
+
+- **A.** S, Q, R, P
+- **B.** Q, S, P, R
+- **C.** Q, S, R, P
+- **D.** S, Q, P, R
 
 **63.** A travel agency in Petra has an IPsec tunnel from router A to router B. Both show the tunnel as up. After 480 pings from A's network to B's network, without any answer, the counters are:
 
@@ -1072,12 +1145,28 @@ Where should the search begin? *Choose one.*
 - **C.** AH in tunnel mode
 - **D.** AH in transport mode
 
-**87.** A sawmill in Caceres moved to Rapid PVST+. A broken uplink is now replaced in less than a second. But when a PC is switched on, its port needs 30 seconds, and starting from the network fails. The ports are full duplex. What should be set? *Choose one.*
+**87.** A sawmill in Caceres has four dead ports. Here are their states and four repairs:
 
-- **A.** Link type point-to-point on these ports
-- **B.** A shorter hello time on all switches
-- **C.** PortFast on the ports of the PCs
-- **D.** A lower priority on this switch
+```text
+Port       Status
+Gi1/0/3    notconnect
+Gi1/0/8    disabled
+Gi1/0/12   err-disabled
+Gi1/0/20   inactive
+
+Repairs
+P  create the VLAN of the port
+Q  end the cause, then restart the port
+R  check the cable and the device
+S  enter no shutdown
+```
+
+Which repair does each port need first? *Choose one.*
+
+- **A.** 3-R, 8-S, 12-Q, 20-P
+- **B.** 3-R, 8-Q, 12-S, 20-P
+- **C.** 3-P, 8-Q, 12-S, 20-R
+- **D.** 3-P, 8-S, 12-Q, 20-R
 
 #### Case 13: A new studio
 

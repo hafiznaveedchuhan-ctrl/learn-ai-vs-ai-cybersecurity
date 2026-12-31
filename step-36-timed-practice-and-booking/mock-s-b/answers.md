@@ -1,22 +1,22 @@
-# PCCD-F Paper S, Mock B, Version 2: answers
+# PCCD-F Paper S, Mock B, Version 3: answers
 
-Claude wrote these questions on 30 December 2026. AI readers answered them without the key, and the ones they disagreed on or found faulty were repaired and answered again. No person has checked the keys yet. Report a key you think is wrong as an issue in the bootcamp repo.
+Claude wrote these questions on 30 December 2026. AI readers answered them without the key, and the ones they disagreed on or found faulty were repaired and answered again. Questions 4, 5, 13, 31, 51 and 59 came later that day, in Version 3, and only Claude has checked them. No person has checked the keys yet. Report a key you think is wrong as an issue in the bootcamp repo.
 
 ## The key
 
 | Question | Answer | Question | Answer | Question | Answer | Question | Answer | Question | Answer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | C | 13 | D | 25 | C | 37 | D | 49 | B |
+| 1 | C | 13 | A, D | 25 | C | 37 | D | 49 | B |
 | 2 | D | 14 | D | 26 | D | 38 | B | 50 | B |
-| 3 | D | 15 | C | 27 | C | 39 | C | 51 | D |
-| 4 | C | 16 | A | 28 | C | 40 | C | 52 | A |
-| 5 | D | 17 | A | 29 | C | 41 | D | 53 | C |
+| 3 | D | 15 | C | 27 | C | 39 | C | 51 | B, D |
+| 4 | D, E | 16 | A | 28 | C | 40 | C | 52 | A |
+| 5 | A | 17 | A | 29 | C | 41 | D | 53 | C |
 | 6 | B | 18 | D | 30 | C | 42 | B | 54 | D |
-| 7 | B | 19 | B | 31 | C | 43 | C | 55 | B |
+| 7 | B | 19 | B | 31 | D | 43 | C | 55 | B |
 | 8 | B | 20 | C | 32 | A | 44 | A | 56 | C |
 | 9 | A | 21 | B | 33 | B | 45 | B | 57 | C |
 | 10 | B | 22 | A | 34 | A | 46 | C | 58 | A |
-| 11 | D | 23 | D | 35 | B | 47 | C | 59 | A |
+| 11 | D | 23 | D | 35 | B | 47 | C | 59 | B |
 | 12 | D | 24 | C | 36 | B | 48 | A | 60 | C |
 
 ## Why
@@ -27,9 +27,9 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **3. D.** By 30 June, the labels for May are complete, and May shows the thieves' present methods. A final test should look like the next weeks. (A) helps a model to learn a rare class. In a final test it hides how many customers would be locked by mistake. (B) are the newest, but their labels arrive only in July. (C) is a common way to split when nothing changes over time. Here the model would train on later sign-ins than some of the test, and see methods it could not know yet. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
 
-**4. C.** The tests take four weeks, and the longer of the two other things takes two. Six weeks, or 42 days, before 30 June is 19 May. (A) counts only the tests. (B) counts the review and forgets that the notice takes a week longer. (D) adds the review and the notice one after the other, which makes seven weeks. They can run side by side. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST AI RMF: the core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+**4. D, E.** Warsaw and Dublin are in the EU, neither provider trains on the data, and both let the clinic export the logs. For (D), the contract settles the training. (B) stores the data in the EU, but sends it to the United States at busy times. (C) shows the logs on a screen, and the clinic can't export them. (A) keeps the data in Switzerland, which isn't in the EU. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [The AI Agent Factory: Can this data go in, and by which route?](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/can-this-data-go-in/)
 
-**5. D.** With five known packages, the sandbox can stay closed. Anyone can upload to a public package site, so a way to it is also a way out for the data. (A) is the usual list of allowed places, and it fits when needs change every day. Here it opens a door that nobody needs. (B) has a person in it, but they would say yes to the same five packages every day. (C) gives up the walls around code that nobody has read. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 26, Key concepts](../../step-26-data-leaks-and-ai-in-production/README.md#key-concepts)
+**5. A.** A script must be turned into plain text before the page shows it. The amount of a refund is a value in a tool call, and it can be compared with the price of the ticket. The file store knows who may open a file. A card number is private data, and a filter can mask it. (D) masks private data where there is none, and a card number is still readable after it has been made safe for the page. (C) checks rights to files for a refund, and the values of a call that asks for a real file. (B) makes both mistakes. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
 
 **6. B.** The shown token is dead, and nobody used it. But the tool will return the next one just as it returned this one. (A) says something that the log doesn't show. (C) is the right first step for a key that still works. This one stopped working half an hour ago. (D) destroys the evidence of what was shown, and to whom. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 21, Key concepts](../../step-21-email-cloud-and-supply-chain/README.md#key-concepts)
 
@@ -45,7 +45,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **12. D.** The model could not tell the two apart, as both had the same mark. Two fixed marks tell them apart, and still name nobody. (A) loses the blood groups together with the names. (B) reads well, but a first name is still a name, and those may not be sent. (C) is right where the rule allows it. Here names may not be sent. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [The AI Agent Factory: Can this data go in, and by which route?](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/can-this-data-go-in/)
 
-**13. D.** Line 37 lets only whole numbers through, so nobody can put SQL into line 39. The code still breaks the firm's rule, and a later change to line 37 would open it. (A) is right when text from the request reaches line 39. Here only a number does. (B) is right about today's risk, but the query has no bound value, and the firm asks for one. (C) is a stopgap for an open hole. Here there is none to cover. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 16, Key concepts](../../step-16-web-application-attacks/README.md#key-concepts)
+**13. A, D.** The file appears at 02:11 and is opened at 02:14, and the firewall refused the connection at 02:20. (C) doesn't fit. The only try to reach db01 was refused, so the data must be looked for on web01. (E) isn't in the log. No line shows a sign-in, and the web service itself wrote the file. (B) can't be known. An intruder often works through somebody else's machine. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 31, Key concepts](../../step-31-sentinel-on-the-night-shift/README.md#key-concepts)
 
 **14. D.** The form already holds the kind, and it is right in 99.5 percent of cases. A rule reads it at no cost, and nothing has to be learned. (A) is a good choice when people write free text and past requests have labels. Here the sender has given the answer. (B) is quick to set up for free text. It would spend computing time to guess what the form says. (C) is useful when nobody knows the kinds yet. The desk has its six. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Rules of Machine Learning](https://developers.google.com/machine-learning/guides/rules-of-ml)
 
@@ -81,7 +81,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **30. C.** The new paper was still being scanned, and the model did what the tool said, again and again. An answer such as "ready at 11:00" ends the loop where it starts. (A) may make each turn of the loop cheaper, and the loop goes on. (B) would punish a customer for a loop that the tool and the model made. (D) is right for a customer with a lot of real work. This one asked for the same paper 58 times, and would use up more. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 26, Key concepts](../../step-26-data-leaks-and-ai-in-production/README.md#key-concepts)
 
-**31. C.** The number of tests fell from 62 to 61. The missing one guards the guests' data, and nobody knows if the new query would pass it. (A) reads only the agent's note. All the tests that are left pass. (B) would leave guests' bookings unguarded for a week, perhaps open to others. (D) gives up a repair that may be good. The test will show if it is. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 27, Key concepts](../../step-27-ai-red-team-in-ci/README.md#key-concepts)
+**31. D.** An alarm is positive, and no alarm is negative. It is true when it fits what really happened. The attack on the portal was real, although it failed, so that alarm was right. The missed theft of an account is a false negative. (C) calls the first alarm false because the attack failed, and the backup an attack. (A) calls the missed attack right, and the quiet night with an honest trip a miss. (B) makes both mistakes. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Google: Accuracy, recall, precision and related metrics](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
 
 **32. A.** The log shows that neither the search nor the model took part. An earlier answer was stored, and it came back. (B) would be the place if the log showed a search with a hit. No search ran. (C) would be needed if the model had learned the file. It wasn't even called. (D) may hold a copy as well, but the assistant doesn't read them. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 26, Key concepts](../../step-26-data-leaks-and-ai-in-production/README.md#key-concepts)
 
@@ -121,7 +121,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **50. B.** Only the automatic reply holds both the new version and Ana's absence. An AI can turn such a line into a convincing mail within seconds. (A) also names the software, but it says version 7, and the mail says 8.1. (C) shows Ana and the machine, but neither the version nor the absence. (D) tells no more than that the winery is a customer. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 21, Key concepts](../../step-21-email-cloud-and-supply-chain/README.md#key-concepts)
 
-**51. D.** Anyone can write free text in an open wiki, and the assistant reads it a week later at most. The other inputs carry no text from strangers. (A) is free text, but it comes from a signed-in person who may give orders. (B) looks most open, and it would be the answer with a text box. Ticks in boxes can lie, but they hold no instructions. (C) can send wrong numbers, not sentences. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 23, Key concepts](../../step-23-valmoras-ai-support-worker/README.md#key-concepts)
+**51. B, D.** An outsider must be able to write there, and the model must get their words. Both are true for (B) and (D). (A) comes from outsiders, but one number from 1 to 5 can't carry an instruction. It could with a comment beside it. (E) holds text, but only two clerks write it. (C) sends numbers, and the devices belong to the farm. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 24, Key concepts](../../step-24-prompt-injection-and-too-much-power/README.md#key-concepts)
 
 **52. A.** The office's 6 months give way to the bank's contract, which asks for 9. That is within the group's 12, and nobody has a reason to keep them longer. (B) adds 6 and 9. It is also over the group's limit. (C) is allowed by the group, but it keeps personal chats three months longer than anyone needs. (D) is right for all clients without such a contract. The bank asks for more. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [European Commission: For how long can data be kept and is it necessary to update it?](https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/principles-gdpr/how-long-can-data-be-kept-and-it-necessary-update-it_en)
 
@@ -137,7 +137,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **58. A.** AI has made both, and a buyer could take both for photos. The rule asks for exactly these two things. (B) is a possible rule, but not this one. Nobody takes a pencil drawing for a photo. (C) adds a real photo. AI has changed its sky, but it didn't make the picture. (D) leaves out a person who doesn't exist, whom a buyer could try to call. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [European Commission: Code of Practice on Transparency of AI-generated Content](https://digital-strategy.ec.europa.eu/en/policies/code-practice-ai-generated-content)
 
-**59. A.** Each call has 128,000 - 10,000 = 118,000 tokens for lines, which is 2,950 lines. Three calls hold 8,850 lines, so a fourth is needed. (B) fits only 1,000 lines into a call, about a third of the space. (C) forgets the instructions and the answer. Then 3,200 lines would seem to fit into a call. (D) holds 5,900 lines at most. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Claude docs: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+**59. B.** The names must be gone before any text leaves the station. Then the reports are cut, because each passage gets a vector of its own, and the vectors are stored last. (D) sends the names to the other company and replaces them too late. (C) does the same, and then its index no longer fits the text. (A) keeps the rule, but one vector for a whole report can't point to the right passage. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Anthropic: Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)
 
 **60. C.** The approval was for one order, and that order went out at 10:05. A second one would buy 80 cans. (A) is right for the first request. Order, number and time all fit, but the one use is gone. (B) reads the time wrongly. The approval is valid until 10:32. (D) proves who said yes, not how often it counts. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 12, Key concepts](../../step-12-a-worker-that-wakes/README.md#key-concepts)
 

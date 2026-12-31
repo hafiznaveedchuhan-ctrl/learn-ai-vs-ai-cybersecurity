@@ -1,10 +1,10 @@
-# PCCD-F Paper N, Mock B, Version 2: questions
+# PCCD-F Paper N, Mock B, Version 3: questions
 
-100 questions, 120 minutes, no notes, no searching the internet and no help from an AI. One right answer each. This paper mirrors the domains and weights of CCNA 200-301 v2.0; it is Panaversity's own practice, not the vendor's exam, and no question comes from a real exam. Sit it on [its own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-b.html), which keeps the time and shows no answer before the end, or on paper, or with the [practice-questions skill](../../docs/practice-questions.md). On paper, write your letters down, then type them into `work/mock-n-b/my-answers.md`, one line per question like `12. B` under a `Started:` and a `Finished:` line ([step 36](../README.md) shows the form), and score them with your scorer. Don't open `answers.md` until you've finished.
+100 questions, 120 minutes, no notes, no searching the internet and no help from an AI. Most questions have one right answer. Four have two and say *Choose two.*: you need both letters, and there are no part marks. This paper mirrors the domains and weights of CCNA 200-301 v2.0; it is Panaversity's own practice, not the vendor's exam, and no question comes from a real exam. Sit it on [its own page](https://panaversity.github.io/learn-ai-vs-ai-cybersecurity/practice/mock-n-b.html), which keeps the time and shows no answer before the end, or on paper, or with the [practice-questions skill](../../docs/practice-questions.md). On paper, write your letters down, then type them into `work/mock-n-b/my-answers.md`, one line per question like `12. B`, or `12. B, D` for two answers, under a `Started:` and a `Finished:` line ([step 36](../README.md) shows the form), and score them with your scorer. Don't open `answers.md` until you've finished.
 
 Half of the questions, 50, are on fourteen shared cases, three or four on each, and the others stand alone. A case holds for the questions under it, down to the next heading: look in it for the fact or the constraint that decides each question.
 
-> **Version 2, 30 December 2026.** All of the questions are new. If you sat the first version, don't compare the two scores.
+> **Version 3, 30 December 2026.** Questions 6, 29, 35, 41, 43, 57, 72, 92, 99 and 100 are new. They ask you to choose two answers, to match two lists or to put steps in order. If you sat an earlier version, don't compare the two scores.
 
 > 🤖 Claude-written for the bootcamp. No person has checked the keys yet: if one looks wrong after your sitting, check the source it names and raise an issue.
 
@@ -90,21 +90,21 @@ Which change is needed first? *Choose one.*
 - **C.** No preempt on R1, with the same addresses
 - **D.** A virtual address that neither router has
 
-**6.** On all PCs of a travel office in Osijek, no web page opens by name. The office's own DNS server has the address 10.8.0.53. On one PC:
+**6.** A PC in a travel office in Osijek has just started, and its tables are empty. It has the address 10.8.0.21/24, the gateway 10.8.0.1 and the DNS server 10.8.0.53. The user opens intranet.example, which has the address 10.9.3.7. The PC sends:
 
 ```text
-DNS server (by DHCP)       10.8.0.53
-ping 10.8.0.53             replies, 1 ms
-nslookup www.example.com   request to 10.8.0.53 timed out
-http://203.0.113.10        page opens
+P  a DNS query for intranet.example
+Q  an ARP request for 10.8.0.1
+R  a TCP SYN to 10.9.3.7
+S  an ARP request for 10.8.0.53
 ```
 
-Where should the team look next? *Choose one.*
+In which order does it send them? *Choose one.*
 
-- **A.** At the DNS address that DHCP gives
-- **B.** At the DNS service on 10.8.0.53
-- **C.** At the default gateway of the PCs
-- **D.** At the cable of the DNS server
+- **A.** S, P, Q, R
+- **B.** Q, S, P, R
+- **C.** S, P, R, Q
+- **D.** Q, P, S, R
 
 **7.** A film studio in Guadalajara reaches 10.3.7.0/24 by OSPF. Only the traffic for the render server 10.3.7.20 must now go over a second link, 10.9.9.2. The editor's computer has 10.3.7.21. Which static route is right? *Choose one.*
 
@@ -414,23 +414,29 @@ What should be added to the task? *Choose one.*
 - **C.** save_when: modified
 - **D.** diff_ignore_lines: ntp
 
-**29.** In a cannery in Ensenada, a port has storm control for broadcasts with the default action. It rises at 20 percent and falls at 10 percent. The arriving broadcasts are measured each second:
+**29.** In a cannery in Ensenada, new PCs in VLAN 30 get no address. The DHCP server is 10.2.9.10 in VLAN 9, and it has a pool for VLAN 30. The switches show:
 
 ```text
-10:00:01   14 percent
-10:00:02   26 percent
-10:00:03   18 percent
-10:00:04   12 percent
-10:00:05    8 percent
-10:00:06   15 percent
+Layer 3 switch
+  Vlan30   10.2.30.1/24
+  Vlan9    10.2.9.1/24
+  no helper address on any interface
+
+Access switch
+  Gi1/0/1 to 24   PCs of VLAN 30
+  Gi1/0/48        to the Layer 3 switch
+  DHCP snooping   on for VLAN 30
+  Option 82       off
+  Trusted ports   none
 ```
 
-After which reading does the port forward broadcasts again? *Choose one.*
+Which two lines are needed? *Choose two.*
 
-- **A.** 10:00:03
-- **B.** 10:00:05
-- **C.** None of these
-- **D.** 10:00:04
+- **A.** On Gi1/0/48: ip dhcp snooping trust
+- **B.** On Vlan30: ip helper-address 10.2.9.1
+- **C.** On Gi1/0/1 to 24: ip dhcp snooping trust
+- **D.** On Vlan9: ip helper-address 10.2.30.1
+- **E.** On Vlan30: ip helper-address 10.2.9.10
 
 **30.** A newspaper in Rajshahi has label printers on two floors, with a router between the floors. PCs on both floors hold the printers' IPv6 addresses, typed in by hand. The provider's prefix changes every year. The printers never need the internet. From which prefix should they get their addresses? *Choose one.*
 
@@ -502,12 +508,32 @@ What should the team do next? *Choose one.*
 
 #### Single questions
 
-**35.** A bakery chain in Queretaro has 300 shops with internet and no IT staff there. All get the same Wi-Fi rules and are watched on one screen. By its own policy, no management data may be held by another company. Which approach fits? *Choose one.*
+**35.** A bakery chain in Queretaro wants help with four jobs in its network team:
 
-- **A.** A management service in the cloud of the maker
-- **B.** A controller in the chain's own data centre
-- **C.** A standalone setup on each shop's devices
-- **D.** A script that sends commands to each shop
+```text
+Jobs
+1  Say in which month each link will be
+   full, from two years of counters.
+2  Turn an engineer's notes into the
+   first draft of a change plan.
+3  Set the same time server on 300
+   switches, the same way each night.
+4  After an alarm, choose each next
+   check by what the last one has shown.
+
+Helpers
+P  an AI agent with read-only tools
+Q  a playbook
+R  a predictive model
+S  a generative model
+```
+
+Which helper fits each job best? *Choose one.*
+
+- **A.** 1-R, 2-S, 3-Q, 4-P
+- **B.** 1-S, 2-R, 3-P, 4-Q
+- **C.** 1-S, 2-R, 3-Q, 4-P
+- **D.** 1-R, 2-S, 3-P, 4-Q
 
 **36.** A new camera at a stadium in Bogura stays dark. The switch has 180 W of its power budget left. It shows for the port:
 
@@ -587,12 +613,13 @@ What should the team do? *Choose one.*
 
 #### Single questions
 
-**41.** A chain of bakeries in Croatia has 70 shops. Each shop will get an IPv6 /60 of its own, for its subnets. The provider asks how large a block the chain needs, and wants the smallest one that is enough. What should the team ask for? *Choose one.*
+**41.** A bakery in Rijeka has the block 2001:db8:a:40::/62. In each subnet, the PCs make their addresses by SLAAC. Which two prefixes can the bakery use for its subnets? *Choose two.*
 
-- **A.** A /54
-- **B.** A /56
-- **C.** A /53
-- **D.** A /48
+- **A.** 2001:db8:a:43::/64
+- **B.** 2001:db8:a:4::/64
+- **C.** 2001:db8:a:42::/63
+- **D.** 2001:db8:a:44::/64
+- **E.** 2001:db8:a:41::/64
 
 **42.** A bank's branch in Nukus opens tickets.example slowly. Partners reach the same site over IPv6 only. The team tests:
 
@@ -613,23 +640,25 @@ What should be changed? *Choose one.*
 - **C.** The AAAA record, by deleting it
 - **D.** The value of the AAAA record
 
-**43.** A copper mine near Almalyk tests its backup. The main link, Se0/1/0, is down:
+**43.** A copper mine near Almalyk has four routers, and each has a link to every other. The network 10.7.7.0/24 is connected to R2. The routing tables show:
 
 ```text
-ip route 172.31.10.0 255.255.255.0 10.10.10.2
-ip route 172.31.10.0 255.255.255.0 10.20.20.2 250
-ip route 10.0.0.0 255.0.0.0 192.168.10.2     ! to the offices, in use
-! Se0/1/0 has 10.10.10.1/30 when it is up
-
-show ip route:  S 172.31.10.0/24 [1/0] via 10.10.10.2
+R1   10.7.0.0/16   via R2
+     10.7.7.0/24   via R3
+     0.0.0.0/0     via R4
+R2   10.7.7.0/24   connected
+     0.0.0.0/0     via R1
+R3   10.7.0.0/16   via R4
+R4   10.7.7.0/24   via R2
+     0.0.0.0/0     via R1
 ```
 
-The mine's pumps at 172.31.10.0/24 can't be reached. What should be changed? *Choose one.*
+A packet for 10.7.7.7 arrives at R1. Which way does it take? *Choose one.*
 
-- **A.** Raise the main route's distance to 5
-- **B.** Lower the backup's distance to 1
-- **C.** Delete the route for 10.0.0.0/8
-- **D.** Name Se0/1/0 in the main route
+- **A.** R1, R3, R4, R1
+- **B.** R1, R3, R4, R2
+- **C.** R1, R2
+- **D.** R1, R4, R2
 
 #### Case 7: A new prefix on air
 
@@ -822,21 +851,34 @@ What is still to be done here? *Choose one.*
 - **C.** In a container built from the old system
 - **D.** On the server itself, beside the rest
 
-**57.** A printing firm in Cox's Bazar has three links in one LACP channel, and only two may be active. The link on port 1 of both switches runs through a wet duct, so it should be the reserve. All LACP port priorities are at their default:
+**57.** A printing firm in Cox's Bazar wants to protect its spanning tree. It has four wishes:
 
 ```text
-            SW-A     SW-B
-System      4096     32768
-Active now  ports 1 and 2 on both
-Standby     port 3 on both
+Wishes
+1  A PC that starts from the network
+   gets a link without the wait of 30
+   seconds.
+2  A desk port goes off when a switch is
+   plugged in.
+3  The port to a customer's switch stays
+   in use, but that switch never becomes
+   the root.
+4  A blocked port stays blocked when the
+   BPDUs of its neighbour stop.
+
+Features
+P  BPDU guard
+Q  root guard
+R  loop guard
+S  PortFast
 ```
 
-What should be changed? *Choose one.*
+Which feature fits each wish? *Choose one.*
 
-- **A.** A lower number as port 1's priority on SW-B
-- **B.** A higher number as port 1's priority on SW-A
-- **C.** A lower number as port 1's priority on SW-A
-- **D.** A higher number as port 1's priority on SW-B
+- **A.** 1-S, 2-Q, 3-P, 4-R
+- **B.** 1-S, 2-P, 3-R, 4-Q
+- **C.** 1-S, 2-R, 3-P, 4-Q
+- **D.** 1-S, 2-P, 3-Q, 4-R
 
 **58.** A flour mill in Kaolack joins two buildings with 2 km of single-mode fibre. The link stays down:
 
@@ -1058,12 +1100,24 @@ What should be changed? *Choose one.*
 - **C.** The VLAN of the server's switch port
 - **D.** The router's route back to the server
 
-**72.** A college in Fergana must keep its lab, 10.4.7.0/24, away from payroll, 10.4.50.0/24. The lab still needs the internet and the printers. One router joins all networks. The list is: deny 10.4.7.0 0.0.0.255, then permit any. Where should it be applied? *Choose one.*
+**72.** A college in Fergana has a server, 10.5.5.9. The PCs in 10.5.1.0/24 may use SSH to it, but not the PC 10.5.1.66. Nobody else may use SSH to it. All other traffic is allowed. An engineer has written the four lines of the access list in no order:
 
-- **A.** Outbound on the payroll interface
-- **B.** Outbound on the internet interface
-- **C.** Inbound on the payroll interface
-- **D.** Inbound on the lab interface
+```text
+P  permit ip any any
+Q  deny tcp any
+     host 10.5.5.9 eq 22
+R  permit tcp 10.5.1.0 0.0.0.255
+     host 10.5.5.9 eq 22
+S  deny tcp host 10.5.1.66
+     host 10.5.5.9 eq 22
+```
+
+Which order does what the college wants? *Choose one.*
+
+- **A.** S, Q, R, P
+- **B.** S, R, P, Q
+- **C.** S, R, Q, P
+- **D.** R, S, Q, P
 
 **73.** A tile factory in Gazipur routes between VLANs 10 and 20 on one router port. PCs in VLAN 10 reach their gateway, and PCs in VLAN 20 don't. The two ends of the link show:
 
@@ -1320,12 +1374,29 @@ What should the team do next? *Choose one.*
 - **C.** Shut down port Gi1/0/24 on SW-C
 - **D.** Shut down port Gi1/0/7 on SW-B
 
-**92.** A tea estate near Sylhet has a camera at its gate. The copper cable to the switch is new, tested, and 140 m long. The link drops several times a day. There is no power along the way, but there is power at the gate. What should replace the cable? *Choose one.*
+**92.** A tea estate near Sylhet has four bad ports. A technician reads their counters:
 
-- **A.** The same copper, with the speed set to 100 Mb/s
-- **B.** Fibre, with a converter at the gate
-- **C.** Two copper cables, with a switch halfway
-- **D.** Copper of a higher category on the same path
+```text
+Ports
+1  half duplex, late collisions. The
+   other end counts CRC errors.
+2  output drops, no other errors
+3  full duplex at both ends, CRC errors
+4  giants, no CRC errors
+
+Causes
+P  a damaged cable
+Q  frames above the port's MTU
+R  different duplex at the two ends
+S  more traffic than the port can send
+```
+
+Which cause fits each port best? *Choose one.*
+
+- **A.** 1-P, 2-Q, 3-R, 4-S
+- **B.** 1-R, 2-Q, 3-P, 4-S
+- **C.** 1-R, 2-S, 3-P, 4-Q
+- **D.** 1-P, 2-S, 3-R, 4-Q
 
 **93.** At a brewery in Vukovar, a switch routes between its VLANs 98 and 99. Admins in 10.6.50.0/24, behind the router 10.6.99.1, can't open SSH to it. Admins in VLAN 99 can. The switch shows:
 
@@ -1410,26 +1481,40 @@ What should the engineer do? *Choose one.*
 **99.** In a warehouse in Navoi, two routers on one Ethernet don't become OSPF neighbours:
 
 ```text
-                 R1               R2
-Address          10.7.0.1/30      10.7.0.2/29
-Process ID       1                20
-Area             0                0
-Hello / dead     10 / 40          10 / 40
-Network type     BROADCAST        BROADCAST
-Priority         1                0
-Cost             1                10
+               R1            R2
+Address        10.7.0.1/30   10.7.0.2/29
+Process ID     1             20
+Router ID      10.7.255.1    10.7.255.1
+Area           0             0
+Hello / dead   10 / 40       10 / 40
+Priority       1             0
+Cost           1             10
 ```
 
-What should be made the same on both? *Choose one.*
+Which two changes are needed? *Choose two.*
 
-- **A.** The cost
-- **B.** The mask
-- **C.** The priority
-- **D.** The process ID
+- **A.** Give both ends the same mask
+- **B.** Give both ends the same cost
+- **C.** Give both the same process ID
+- **D.** Give R2 a router ID of its own
+- **E.** Give R2 a priority above 0
 
-**100.** A hosting firm in Varazdin connects a virtualization host with two cables to one switch. The host bundles its two cards with LACP, but it only answers and never starts. Its virtual machines are in VLANs 10 and 20. How should the two switch ports be set? *Choose one.*
+**100.** A hosting firm in Varazdin joins two switches with two cables. They should be one bundle that carries VLANs 10 and 20, but no bundle comes up:
 
-- **A.** One channel in mode on, as a trunk
-- **B.** One channel in mode active, as a trunk
-- **C.** One channel in mode passive, as a trunk
-- **D.** Two separate trunks, with no channel
+```text
+SW1, both ports in group 1, mode passive
+     Gi1/0/1   trunk, VLANs 10 and 20
+     Gi1/0/2   trunk, VLANs 10 and 20
+
+SW2, both ports in group 4, mode passive
+     Gi1/0/7   trunk, VLANs 10 and 20
+     Gi1/0/8   access, VLAN 10
+```
+
+Which two changes are needed for both cables to work in the bundle? *Choose two.*
+
+- **A.** Make Gi1/0/8 a trunk for VLANs 10 and 20
+- **B.** Join ports that have the same number
+- **C.** Set the two ports of SW1 to mode on
+- **D.** Use the same group number on both switches
+- **E.** Set the two ports of SW1 to mode active

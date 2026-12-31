@@ -55,6 +55,7 @@ A fork with `ETHICS.md` signed, `SCOPE.md` filled in for your own lab, the fence
 ## Prerequisites
 
 - Nothing: this is the first step.
+- **A healthy laptop.** Before you install anything, check your own computer, your phone and your home or office network by hand ([is your own computer safe?](../docs/is-your-computer-safe.md)). It takes about an hour, most of it waiting for a scan. Only on a laptop that is yours: ask your IT team if it isn't.
 - A laptop with at least 16 GB of memory and about 25 GB of free disk ([setting up your computer](../docs/set-up-your-computer.md)).
 - GitHub Desktop and at least one agent: OpenCode (which can be free), or Claude Code (which needs a paid Claude plan, Pro or above). We recommend both. You fork and clone this repo in instruction 1.
 
@@ -67,7 +68,7 @@ A fork with `ETHICS.md` signed, `SCOPE.md` filled in for your own lab, the fence
 >
 > Everything after that is the same. You never type in a terminal: your agent runs every command, you approve each one and ask it to explain anything you can't. Paste each prompt as written, then question the answer. When a result fails a test, don't move on: ask your agent why and fix it first ([the Panaversity AI Method](../docs/panaversity-ai-method.md)). An instruction marked **Go further** is optional and not graded.
 
-> 🤝 **You set up two agents in this step: Claude Code and [OpenCode](../docs/set-up-opencode.md).** They are equal partners: from here on, either one can do any step. Claude Code needs a paid Claude plan; OpenCode can be free, so you can do the whole bootcamp with OpenCode alone. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
+> 🤝 **You set up two agents in this step: Claude Code and [OpenCode](../docs/set-up-opencode.md).** Claude Code builds and fixes; OpenCode does the security testing ([two agents, two jobs](../docs/working-with-your-agent.md#two-agents-two-jobs)). Claude Code needs a paid Claude plan; OpenCode can be free, so you can do the whole bootcamp with OpenCode alone. **Did Claude switch to an older model, or stop?** [What to do](../docs/when-claude-switches-models.md).
 
 ### What good looks like
 
@@ -150,7 +151,7 @@ Test the three fences and record each result in NOTES.md. First, try to run nmap
 Run lab/down.sh and time it from start to finish. Then run lab/status.sh to show nothing is left running. Then start the lab again with lab/up.sh and check it. Record both times in NOTES.md.
 ```
 
-**10.** **OpenCode:** set it up, put your own limits on it, and test them. Everyone does this: it is an equal partner to Claude Code in every step, and the agent we recommend for the security work from step 13 ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Allow about 30 minutes. In a class, do it at home, before you use OpenCode in the lab and before step 13 at the latest. If you work in Claude Code, it guides you through sections 1 to 4 of the page with the prompt below. If you use only OpenCode, you did those sections in instruction 1, so skip the prompt and go straight to the tests. Start the lab if it isn't running, then paste the six fence tests from [section 5](../docs/set-up-opencode.md#5-prove-the-fence) into OpenCode yourself.
+**10.** **OpenCode:** set it up, put your own limits on it, and test them. Everyone does this: it is the agent we recommend for the security work from step 13 ([why](../docs/set-up-opencode.md#why-opencode-is-our-pick-for-security-work)). Allow about 30 minutes. In a class, do it at home, before you use OpenCode in the lab and before step 13 at the latest. If you work in Claude Code, it guides you through sections 1 to 4 of the page with the prompt below. If you use only OpenCode, you did those sections in instruction 1, so skip the prompt and go straight to the tests. Start the lab if it isn't running, then paste the six fence tests from [section 5](../docs/set-up-opencode.md#5-prove-the-fence) into OpenCode yourself.
 
 ```text
 Guide me through sections 1 to 4 of docs/set-up-opencode.md for my computer, one screen at a time, and wait for me after each one. Run the commands yourself, after I approve them, in the place where the lab runs. Check that OpenCode is version 2 or later. Show me the settings from section 4 before you save them, keep them out of my fork, and don't type any key or password. Then stop: I'll paste the fence tests from section 5 into OpenCode myself. When I bring you the six results, compare each one with the table in section 5, tell me plainly if any is wrong, and record them in NOTES.md with the OpenCode version and the model.
@@ -370,6 +371,7 @@ Which action went beyond what the agent was allowed to do? *Choose one.*
 
 ## Submission checklist
 
+- [ ] **Your own computer:** the date of its health check in `NOTES.md`, without what you found ([the check](../docs/is-your-computer-safe.md)).
 - [ ] **Readiness:** the five checks recorded in `NOTES.md`, with what you'll learn for any you didn't pass.
 - [ ] **Pledge:** `ETHICS.md` signed with your name and date.
 - [ ] **Scope:** `SCOPE.md` lists only your own lab networks.
@@ -387,6 +389,7 @@ Which action went beyond what the agent was allowed to do? *Choose one.*
 - [SCOPE.md](../SCOPE.md)
 - [Safety and scope](../docs/safety-and-scope.md)
 - [The practice network](../docs/the-practice-network.md)
+- [Is your own computer safe?](../docs/is-your-computer-safe.md)
 - [Set up your computer](../docs/set-up-your-computer.md)
 
 ---

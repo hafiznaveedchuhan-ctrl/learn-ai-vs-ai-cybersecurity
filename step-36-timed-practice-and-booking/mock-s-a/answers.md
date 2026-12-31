@@ -1,22 +1,22 @@
-# PCCD-F Paper S, Mock A, Version 2: answers
+# PCCD-F Paper S, Mock A, Version 3: answers
 
-Claude wrote these questions on 30 December 2026. AI readers answered them without the key, and the ones they disagreed on or found faulty were repaired and answered again. No person has checked the keys yet. Report a key you think is wrong as an issue in the bootcamp repo.
+Claude wrote these questions on 30 December 2026. AI readers answered them without the key, and the ones they disagreed on or found faulty were repaired and answered again. Questions 5, 6, 14, 19, 47 and 58 came later that day, in Version 3, and only Claude has checked them. No person has checked the keys yet. Report a key you think is wrong as an issue in the bootcamp repo.
 
 ## The key
 
 | Question | Answer | Question | Answer | Question | Answer | Question | Answer | Question | Answer |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | D | 13 | D | 25 | B | 37 | C | 49 | B |
-| 2 | A | 14 | A | 26 | B | 38 | A | 50 | A |
+| 2 | A | 14 | A, B | 26 | B | 38 | A | 50 | A |
 | 3 | B | 15 | C | 27 | B | 39 | C | 51 | A |
 | 4 | A | 16 | C | 28 | C | 40 | A | 52 | C |
 | 5 | A | 17 | A | 29 | B | 41 | A | 53 | D |
-| 6 | A | 18 | A | 30 | A | 42 | B | 54 | B |
-| 7 | C | 19 | D | 31 | A | 43 | B | 55 | A |
+| 6 | B, D | 18 | A | 30 | A | 42 | B | 54 | B |
+| 7 | C | 19 | A | 31 | A | 43 | B | 55 | A |
 | 8 | D | 20 | C | 32 | C | 44 | B | 56 | D |
 | 9 | B | 21 | B | 33 | B | 45 | D | 57 | B |
 | 10 | C | 22 | B | 34 | B | 46 | B | 58 | A |
-| 11 | C | 23 | C | 35 | B | 47 | A | 59 | A |
+| 11 | C | 23 | C | 35 | B | 47 | D, E | 59 | A |
 | 12 | B | 24 | D | 36 | C | 48 | C | 60 | C |
 
 ## Why
@@ -29,9 +29,9 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **4. A.** The sign is in the picture, and the model reads only words. No new training can find what the model never sees. (B) is the usual cure when attackers change their words. Here there are no words to learn from. (C) sends many more normal mails to a desk that is almost full (constraint 1). And a mail without words may still score below 40. (D) adds older words. The new trick is not in them. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Monitoring production ML systems](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring)
 
-**5. A.** Many invented inputs, each a small step from the last, map how the score reacts. With enough pairs of input and score, another model can be trained to do the same. (B) needs a way into the training data. A request for a score is not training. (C) would use the records of real people, to see for which of them the model is unusually sure. These payments are invented. (D) would send as much as possible in a short time. These come at a steady pace, about 40 a minute. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [OWASP LLM10:2025 Unbounded Consumption](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)
+**5. A.** Many invented inputs in small steps show how the score reacts, and that is enough to copy the model. Records of real people test whether each one was in the training data. Wrong labels in the training data change the model itself. A text that gives orders to the helper attacks it while it works. (B) needs real people for the first attack, but those payments are invented. (D) puts orders into data that no model reads as text, and calls a note poisoning although nothing is trained on it. (C) makes both mistakes. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [NIST AI 100-2: Adversarial Machine Learning](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)
 
-**6. A.** The attack on PC 8 ended at the proxy, and the full check found nothing more. But the same mail may be waiting for other people. (B) is right for PC 8, but not for the mail. Outside the hotel, no proxy may stand between a laptop and that file. (C) is right while nobody knows whether the attack goes on. The full check has answered that. (D) is right when something was loaded and started. Here the harmful file never came. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 20, Key concepts](../../step-20-endpoints/README.md#key-concepts)
+**6. B, D.** At 08:14, the unknown PC passed both steps, and at 08:16 it used the account to make a rule. (A) shows that somebody knew the password. That is serious, but the second step still kept them out. (C) is Mina at her own PC. (E) comes from the office PC. It may be a typing mistake, and nobody got in. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 29, Key concepts](../../step-29-account-takeover-and-money-mules/README.md#key-concepts)
 
 **7. C.** Nobody can tell whether the port has agreed, so nothing may be booked. The tide table is public, and the pilots need it all the time. (A) is the usual rule, and right for private data. Here it takes a public table from pilots who are bringing in a ship. (B) stops the harmless part. And a booking that is sent later may no longer fit the tide. (D) lets bookings pass without the port's yes. An attacker only has to wait for such a time. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 24, Key concepts](../../step-24-prompt-injection-and-too-much-power/README.md#key-concepts)
 
@@ -47,7 +47,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **13. D.** The log calls a failed sign-in "auth.fail", and the rule looks for "login_failed". So it counted none of the nine lines. (A) is right when one address tries many users. Here a single user already has nine. (B) is right when an attacker stops after four or five tries. Here there were nine. (C) is right for slow attacks. These nine lines came within four minutes. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Sigma rules](https://sigmahq.io/docs/basics/rules.html)
 
-**14. A.** The staff member's browser sent the data out, when it loaded the picture. The page should load pictures only from the insurer's own site. (B) changes how often the picture is loaded. The first time is enough. (C) matters when somebody reads files that they shouldn't. Nothing here says so, and other staff would leak in the same way. (D) is the right control when the server makes the call. Here the log shows no call from the server. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 26, Key concepts](../../step-26-data-leaks-and-ai-in-production/README.md#key-concepts)
+**14. A, B.** The tool or a person must say no, whatever the model believes. The mail had 412 rows, so a person would have seen it first. The address was new, so the gateway would have refused it. (C) would have let it pass, because 412 is below 500. It works with a limit of 400. (E) helps, but a model may still follow the planted text, so it isn't certain. (D) shows afterwards what happened, and stops nothing. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 24, Key concepts](../../step-24-prompt-injection-and-too-much-power/README.md#key-concepts)
 
 **15. C.** The tag gives away the name and the code, but not the guest's mail address. A false sender doesn't help the stranger either, as the reply goes to that address (constraint 1). (A) is right against somebody who tries many codes. This stranger needs only one. (B) keeps old bookings closed. A bag with a tag is most likely on its way to a ship. (D) is right when a stranger can only guess codes. Here the tag shows the name as well. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 11, Key concepts](../../step-11-companies-people-and-records/README.md#key-concepts)
 
@@ -57,7 +57,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **18. A.** A few examples in the prompt show the model the layout that is wanted. For six reports a week, the longer prompt costs little. (B) is right when the examples don't fit. Three short reports do. (C) helps when facts are missing. Here the facts are right. (D) is right with hundreds of good examples and a great many reports. Three are too few to train on. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Fine-tuning, distillation, and prompt engineering](https://developers.google.com/machine-learning/crash-course/llm/tuning)
 
-**19. D.** AI models sometimes invent package names, and attackers then publish packages with these names. The maker's guide shows which one is real. (A) may show nothing odd, and the right package is already known. (B) is right for a package that is known to be the real one. It would only fix the wrong one in place. (C) asks too little. Such a scan knows only flaws that somebody has reported, and this package is six days old. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [OWASP LLM09:2025 Misinformation](https://genai.owasp.org/llmrisk/llm092025-misinformation/)
+**19. A.** Each step needs what the one before has won. The attachment gives PC 14, PC 14 gives the way to the backup server, that server gives the key, and the key opens the file server. (D) reads a key on a server that the intruder hasn't reached yet. (C) uses PC 14 before the script has started there. (B) uses the key before it is found. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 14, Key concepts](../../step-14-see-everything-think-like-an-attacker/README.md#key-concepts)
 
 **20. C.** The live value is 1,024 times as large, and nothing else has moved. That looks like megabytes in the tests and kilobytes in the live system. (A) would raise the mean too, but hardly by exactly 1,024 times with the sign-ins unchanged. (B) is right when the live data look like the test data, and too many accounts are still flagged. Here one value has jumped. (D) matters when the live days differ from the training days. Two of three values are the same. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Monitoring production ML systems](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring)
 
@@ -113,7 +113,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **46. B.** The repair is in the file server, and the model's refusal kept the old attack from reaching it. Only a direct call shows whether the server says no. (A) is right when the repair is a new line in the prompt. If the model refuses again, nobody has tried the server. (C) shows how steady the model's refusal is, and says nothing about the server. (D) is a good habit before a release. But an attack that the model refuses never gets to the new check. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 27, Key concepts](../../step-27-ai-red-team-in-ci/README.md#key-concepts)
 
-**47. A.** May had 4 wrong prices in 1,000 chats, and June had 2. The limit is 3. (B) repeats the figure for May, 40 in 10,000. June has its own figure. (C) would be right for bare numbers. The limit counts in 1,000 chats, so that months can be compared. (D) looks at the number alone. There were also four times as many chats. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [NIST AI RMF: the Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)
+**47. D, E.** Of the good applicants, the model refuses 80 of 800 in the city, which is 10 percent, and 45 of 150 from villages, which is 30 percent. So the rate is worse for villages, and the count is higher in the city. (B) may be the reason, but the table shows only results. (C) can't be seen here either. Other facts can stand in for an address. (A) is wrong. It is 80 percent in the city and 75 percent in the villages. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Google: Fairness, equality of opportunity](https://developers.google.com/machine-learning/crash-course/fairness/equality-of-opportunity)
 
 **48. C.** The rule asks whose pupils' data got out (constraint 1). That is the homework of 95 pupils at Hill and of 12 at Moon. (A) stops at the school that reported it. The log shows homework from Moon too. (B) counts the pupils who saw something. No homework from Lake was shown. (D) adds Lake. Mudeung may well tell this school too, but the rule covers only schools whose own pupils' data got out. *PCCD-F Paper S, Domain 4 (SecAI+ 4: AI governance, risk and compliance).* *Read:* [Step 32, Key concepts](../../step-32-incident-response-and-governance/README.md#key-concepts)
 
@@ -135,7 +135,7 @@ Claude wrote these questions on 30 December 2026. AI readers answered them witho
 
 **57. B.** The worker needs both tools, because it looks for medicine at the second supplier too (constraint 3). Two different names keep them apart. (A) is right when the worker has no use for that tool. Here it couldn't find missing medicine any more (constraint 3). (C) adds a check, but the pharmacist comes after the proposals are made. The wrong numbers would still be in them. (D) notices when the tool changes. It hasn't changed, and it is still mixed up with the other one. *PCCD-F Paper S, Domain 2 (SecAI+ 2: Securing AI systems).* *Read:* [Step 10, Key concepts](../../step-10-sentinels-mcp-server/README.md#key-concepts)
 
-**58. A.** The 40 frauds don't show what next month's will look like. The normal payments are plentiful, and a new kind of fraud will differ from them. (B) changes the form of the data. It doesn't say what the model should learn from it. (C) makes the numbers look better. But copies of 40 old frauds still teach only those old ones. (D) is right when there are many labelled frauds and they stay alike. Here it would learn only old tricks. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [scikit-learn: Novelty and Outlier Detection](https://scikit-learn.org/stable/modules/outlier_detection.html)
+**58. A.** Classification learns from many labelled examples of each group. Anomaly detection learns what is normal and flags the rest, so it needs hardly any frauds. Clustering finds groups without labels. Forecasting predicts numbers over time. (B) leaves 40,000 labels unused, and has too few frauds to learn from. (C) finds groups among the payments, but doesn't say which one is strange. (D) needs labels for the alarms, and there are none. *PCCD-F Paper S, Domain 1 (SecAI+ 1: Basic AI concepts related to cybersecurity).* *Read:* [Google: Machine Learning Glossary](https://developers.google.com/machine-learning/glossary)
 
 **59. A.** Only 50 address checks are left, and they take 100 minutes. Blocking senders takes 300 minutes a week. (B) saves 180 minutes at most. It is the longest task, but it comes once a week. (C) would save 1,800 minutes if people still did all 900. They do 50. (D) saves 80 minutes. Each case takes long, but there are only two a week. *PCCD-F Paper S, Domain 3 (SecAI+ 3: AI-assisted security).* *Read:* [Step 31, Key concepts](../../step-31-sentinel-on-the-night-shift/README.md#key-concepts)
 

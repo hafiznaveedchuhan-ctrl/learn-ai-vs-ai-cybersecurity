@@ -30,7 +30,7 @@ import argparse, datetime as dt, difflib, glob, html as htmlmod, json, os, re, s
 from collections import defaultdict
 
 Q_RE = re.compile(r"^\*\*(\d+)\.\*\* ", re.M)
-# A question from the book can have a fifth or sixth option, so letters run to F.
+# A "Choose two" question has five options, and one from the book can have six, so letters run to F.
 A_RE = re.compile(r"^\*\*(\d+)\. ([A-F](?:, [A-F])*)\.\*\*\s*(.*)$", re.M)
 CASE_RE = re.compile(r"^#### Case \d+\b.*$", re.M)
 
@@ -245,19 +245,20 @@ def validate(source, as_mock):
     longest = shortest = 0; spread = defaultdict(int); doms = defaultdict(int)
     for n in sorted(qs):
         b = qs[n]; opts = options_of(b); want, expl = key[n]
-        if sorted(opts) != ["A", "B", "C", "D"]: probs.append(f"question {n} needs exactly four options, A to D"); continue
         two = "Choose two" in b; one = "Choose one" in b
+        if sorted(opts) != list("ABCDE" if two else "ABCD"): probs.append(f"question {n} needs exactly {'five options, A to E' if two else 'four options, A to D'}"); continue
         if not (one or two): probs.append(f"question {n} must say *Choose one.* or *Choose two.*")
         if two != (len(want) == 2) or len(want) > 2: probs.append(f"question {n}: the key has {len(want)} letter(s) but the question says {'Choose two' if two else 'Choose one'}")
         for l in want: spread[l] += 1
         lens = {k: len(v) for k, v in opts.items()}
         if len(want) == 1:
             w = next(iter(want))
-            longest += lens[w] == max(lens.values()); shortest += lens[w] == min(lens.values())
+            rest = [v for k, v in lens.items() if k != w]
+            longest += lens[w] > max(rest); shortest += lens[w] < min(rest)  # a tie gives nothing away
         if not re.search(r"Paper (?:N, Domain [1-5]|S, Domain [1-4]) \(|Bootcamp only", expl): probs.append(f"answer {n} must name its PCCD-F paper and domain (*PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).*)")
         else: doms[domain_of(expl)] += 1
         if not re.search(r"(?:Re-read|Read):.*\]\(", expl): probs.append(f"answer {n} must end with a Read: link to the page, the lesson or the step section it was written from")
-        for l in "ABCD":
+        for l in sorted(opts):
             if l not in want and f"({l})" not in expl and f"{l} " not in expl and f"{l}," not in expl: probs.append(f"answer {n} must say why option {l} is wrong"); break
     singles = sum(1 for n in key if len(key[n][0]) == 1)
     if singles >= 8:
@@ -442,11 +443,11 @@ def selftest():
     def case(name, ok): results.append((name, bool(ok)))
     root = tempfile.mkdtemp(prefix="pq-selftest-")
     url = BOOK + "x/lesson-one/"
-    opts = lambda r: "\n".join(f"- **{l}.** {'Right option text here' if l == r else 'Wrong option text, plausible'}" for l in "ABCD")
+    opts = lambda r, two=False: "\n".join(f"- **{l}.** {'Right option text here' if l == r else 'Wrong option text, plausible'}" for l in ("ABCDE" if two else "ABCD"))
     def qset(k, word="Scenario"):
-        return "".join(f"**{n}.** {word} {n}: what should the worker do? *Choose {'two' if n == 4 else 'one'}.*\n\n{opts('ABCD'[n % 4])}\n\n" for n in range(1, k + 1))
+        return "".join(f"**{n}.** {word} {n}: what should the worker do? *Choose {'two' if n == 4 else 'one'}.*\n\n{opts('ABCD'[n % 4], n == 4)}\n\n" for n in range(1, k + 1))
     def aset(k, dom=lambda n: "Paper N, Domain 3 (CCNA 3", read="*Read:* [Lesson one](" + url + ")"):
-        return "".join(f"**{n}. {'A, C' if n == 4 else 'ABCD'[n % 4]}.** Because. (A) no. (B) no. (C) no. (D) no. *PCCD-F {dom(n)}: Test domain).* {read}\n\n" for n in range(1, k + 1))
+        return "".join(f"**{n}. {'A, C' if n == 4 else 'ABCD'[n % 4]}.** Because. (A) no. (B) no. (C) no. (D) no. (E) no. *PCCD-F {dom(n)}: Test domain).* {read}\n\n" for n in range(1, k + 1))
     qs, ans = qset(5), aset(5, read="*Read:* [Key concepts](#key-concepts)")
     step = os.path.join(root, "step-01-test"); os.makedirs(step)
     open(os.path.join(step, "README.md"), "w").write(f"# Step 01\n\n## Learn first\n\n- [Lesson one]({url})\n\n## Practice questions\n\n{qs}### Answers\n\n<details>\n\n{ans}</details>\n\n## Submission checklist\n")
@@ -538,6 +539,9 @@ def selftest():
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses a domain the paper doesn't have", c != 0 and "PCCD-F paper" in o)
         open(os.path.join(ext, "answers.md"), "w").write("# Answers\n\n" + aset(5))
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate passes a well-formed set", c == 0 and "READY" in o)
+        five = open(os.path.join(ext, "questions.md")).read(); open(os.path.join(ext, "questions.md"), "w").write(five.replace("- **E.** Wrong option text, plausible\n", ""))
+        c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses a choose-two question with four options", c != 0 and "question 4 needs exactly five options" in o)
+        open(os.path.join(ext, "questions.md"), "w").write(five)
         c, o = run("validate", "step-01-test/work/extra/set-1", "--mock"); case("validate --mock refuses a mock without its paper's question count", c != 0 and "not 5" in o)
         open(os.path.join(ext, "questions.md"), "w").write("# Extra\n\n> 🤖 Claude-written on today.\n\n#### Case 1: Too short\n\n> A shop.\n\n" + qs.replace("**2.**", "#### Single questions\n\n**2.**"))
         c, o = run("validate", "step-01-test/work/extra/set-1"); case("validate refuses a case with one question or too few facts", c != 0 and "has one question" in o and "keep a case between" in o)

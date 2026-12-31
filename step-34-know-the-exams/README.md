@@ -106,7 +106,7 @@ Read docs/pccd-f-exam-guide.md and the official CCNA 200-301 v2.0 exam topics an
 **4.** Build a scorer for your practice answers.
 
 ```text
-Create tools/scorer/ in TypeScript with Vitest. It reads a file of my answers (step and question number, my letter) and the answer sections of the step READMEs, parses each answer's PCCD-F tag (Paper N or S and the domain), and reports my score per paper and per domain, with "Bootcamp only" questions apart. An answer opens like **4. B.** and its tag looks like *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* The scorer also reads a mock's sitting: my-answers.md, with one line per question (12. B), against that mock's answers.md. It ignores any other line, such as a title, Started: and Finished:, and counts a question without a line as wrong. Write tests with a small made-up answer file of each kind, and don't open a real mock.
+Create tools/scorer/ in TypeScript with Vitest. It reads a file of my answers (step and question number, my letter) and the answer sections of the step READMEs, parses each answer's PCCD-F tag (Paper N or S and the domain), and reports my score per paper and per domain, with "Bootcamp only" questions apart. An answer opens like **4. B.** and its tag looks like *PCCD-F Paper N, Domain 3 (CCNA 3: IP routing).* The scorer also reads a mock's sitting: my-answers.md, with one line per question (12. B, or 12. B, D when a question has two right answers, and then both must be there), against that mock's answers.md. It ignores any other line, such as a title, Started: and Finished:, and counts a question without a line as wrong. Write tests with a small made-up answer file of each kind, and don't open a real mock.
 ```
 
 **5.** Sit a first timed practice set.
