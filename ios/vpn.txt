@@ -1,0 +1,122 @@
+! Valmora Bank, site-to-site VPN from each branch to HQ (step 6).
+! The lab uses WireGuard (lab/configs/services/wg.sh, wg0 on each branch, wg1-3 on hq-rtr). CCNA expects IPsec,
+! written below for the same three tunnels. Keys and pre-shared keys are never written here: <PSK-BR1> etc.
+!
+! ===================== What the lab builds (WireGuard) =====================
+!   tunnel  HQ end         branch end      HQ WAN : port        branch WAN : port
+!   wg1     10.66.251.1    10.66.251.2     10.66.250.1 : 51821  10.66.250.2  : 51820
+!   wg2     10.66.251.5    10.66.251.6     10.66.250.5 : 51822  10.66.250.6  : 51820
+!   wg3     10.66.251.9    10.66.251.10    10.66.250.9 : 51823  10.66.250.10 : 51820
+! Each router has one key pair (lab/secrets/wg-<router>.key, git-ignored); each end knows only the other's public key.
+! OSPF runs over the tunnels (cost 10), and the WAN interfaces are not in OSPF any more, so the WAN carries nothing
+! but WireGuard's encrypted UDP. Evidence: step-06-network-services-and-security/evidence/wan-before.txt and wan-after.txt.
+! WireGuard has no negotiation phases: the keys are fixed, and a handshake every 2 minutes makes new session keys.
+!
+! ===================== The same with IPsec on Cisco routers =====================
+! OSPF needs multicast, and a crypto map can't carry multicast, so the CCNA answer for "encrypted AND routing
+! protocol" is a tunnel interface protected by IPsec: GRE over IPsec, or a VTI (tunnel mode ipsec ipv4). VTI shown.
+!
+! ---------- IKE phase 1 (IKEv2): the two routers prove who they are and build a protected channel ----------
+crypto ikev2 proposal VALMORA-P1
+ encryption aes-cbc-256
+ integrity sha256
+ group 19
+crypto ikev2 policy VALMORA-POL
+ proposal VALMORA-P1
+!
+crypto ikev2 keyring VALMORA-KEYS
+ peer BR1
+  address 10.66.250.2
+  pre-shared-key <PSK-BR1>
+ peer BR2
+  address 10.66.250.6
+  pre-shared-key <PSK-BR2>
+ peer BR3
+  address 10.66.250.10
+  pre-shared-key <PSK-BR3>
+!
+crypto ikev2 profile VALMORA-IKE
+ match identity remote address 10.66.250.0 255.255.255.0
+ authentication remote pre-share
+ authentication local pre-share
+ keyring local VALMORA-KEYS
+ lifetime 86400
+!
+! ---------- IKE phase 2 (IPsec): the transform set says how the data itself is protected ----------
+crypto ipsec transform-set VALMORA-TS esp-gcm 256
+ mode tunnel
+!
+crypto ipsec profile VALMORA-IPSEC
+ set transform-set VALMORA-TS
+ set ikev2-profile VALMORA-IKE
+ set pfs group19
+ set security-association lifetime seconds 3600
+!
+! ---------- hq-rtr: one VTI per branch ----------
+interface Tunnel1
+ description IPsec VTI to br1-rtr (the lab's wg1)
+ ip address 10.66.251.1 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip ospf network point-to-point
+ ip ospf cost 10
+ ip ospf hello-interval 1
+ ip ospf dead-interval 4
+ tunnel source GigabitEthernet0/2
+ tunnel destination 10.66.250.2
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile VALMORA-IPSEC
+! (Tunnel2 to 10.66.250.6 and Tunnel3 to 10.66.250.10 the same, with their own addresses.)
+!
+router ospf 1
+ network 10.66.251.0 0.0.0.255 area 0
+ passive-interface default
+ no passive-interface Tunnel1
+ no passive-interface Tunnel2
+ no passive-interface Tunnel3
+!
+! ---------- br1-rtr ----------
+interface Tunnel0
+ description IPsec VTI to hq-rtr (the lab's wg0)
+ ip address 10.66.251.2 255.255.255.252
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip ospf network point-to-point
+ tunnel source GigabitEthernet0/1
+ tunnel destination 10.66.250.1
+ tunnel mode ipsec ipv4
+ tunnel protection ipsec profile VALMORA-IPSEC
+!
+! ---------- the WAN interface lets only the VPN in (ROUTER-WAN-IN) ----------
+ip access-list extended WAN-IN
+ remark IKE and NAT-T, and ESP: nothing else from the WAN
+ permit udp host 10.66.250.1 host 10.66.250.2 eq isakmp
+ permit udp host 10.66.250.1 host 10.66.250.2 eq non500-isakmp
+ permit esp host 10.66.250.1 host 10.66.250.2
+ deny   ip any any log
+interface GigabitEthernet0/1
+ ip access-group WAN-IN in
+!
+! ---------- the older form CCNA also shows: a crypto map (no multicast, so static routes instead of OSPF) ----------
+crypto isakmp policy 10
+ encryption aes 256
+ hash sha256
+ authentication pre-share
+ group 14
+crypto isakmp key <PSK-BR1> address 10.66.250.2
+crypto ipsec transform-set VALMORA-TS-OLD esp-aes 256 esp-sha256-hmac
+ mode tunnel
+ip access-list extended VPN-BR1
+ permit ip 10.66.0.0 0.0.0.255 10.66.1.0 0.0.0.255     ! "interesting traffic": what gets encrypted
+crypto map VALMORA-MAP 10 ipsec-isakmp
+ set peer 10.66.250.2
+ set transform-set VALMORA-TS-OLD
+ match address VPN-BR1
+interface GigabitEthernet0/2
+ crypto map VALMORA-MAP
+!
+! ---------- checks ----------
+! show crypto ikev2 sa          phase 1 up (READY)
+! show crypto ipsec sa          phase 2: encaps/decaps counters rising
+! show ip ospf neighbor         OSPF FULL over Tunnel1-3
+! lab equivalents: wg show (latest handshake), vtysh -c 'show ip ospf neighbor'

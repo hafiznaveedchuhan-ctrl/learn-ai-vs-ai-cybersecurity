@@ -15,7 +15,8 @@ ip route 10.66.0.0 255.255.255.0 10.66.250.1        ! HQ's block, next hop hq-rt
 
 ! ===================== 2. OSPF, single area 0 =====================
 ! Design call: each branch's own link to HQ costs 10 (main path); branch-to-branch links cost 100 (backup);
-! hq-rtr2's link to br1 costs 50. No two paths to a site have the same cost, so OSPF never splits traffic.
+! hq-rtr2's link to br1 costs 200 (50 until step 6): used only when hq-rtr fails, so the stateful access lists on hq-rtr
+! always see both directions of a conversation. No two paths to a site have the same cost, so OSPF never splits traffic.
 ! Every router: passive-interface default (no hellos toward hosts), WAN links turned back on, point-to-point.
 ! Each site sends its whole /24 as one summary: a static to Null0, redistributed into OSPF (metric-type 1).
 ! (In one area OSPF can't summarise inside the area; "area range" only works on an ABR between areas.)
@@ -87,7 +88,7 @@ interface GigabitEthernet0/2
  ip address 10.66.250.237 255.255.255.252
  ip ospf 1 area 0
  ip ospf network point-to-point
- ip ospf cost 50
+ ip ospf cost 200
 router ospf 1
  router-id 10.66.255.2
  passive-interface default
@@ -114,7 +115,7 @@ interface GigabitEthernet0/5
  ip address 10.66.250.238 255.255.255.252
  ip ospf 1 area 0
  ip ospf network point-to-point
- ip ospf cost 50
+ ip ospf cost 200
 router ospf 1
  router-id 10.66.255.11
  passive-interface default

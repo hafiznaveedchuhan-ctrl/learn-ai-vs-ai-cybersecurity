@@ -1,0 +1,138 @@
+! Valmora Bank, access lists between zones (step 6): the Cisco IOS form of lab/configs/hq-rtr/nftables.nft and
+! lab/configs/br*-rtr/nftables.nft. Each rule keeps the id that tests/zones.sh tests (A1, S1, ...).
+!
+! Where each list goes, and why. Extended lists go CLOSE TO THE SOURCE, so a denied packet dies before it uses the
+! WAN or the core; standard lists (source only) go close to the destination, or they would block too much.
+!   STAFF-IN    in on each staff interface (HQ Gi0/1.10, branch Gi0/2)  staff traffic is judged where it enters
+!   ATM-IN      in on Gi0/1.30                                          ATMs can only start what this allows
+!   GUEST-IN    in on Gi0/1.40                                          guests never reach a single inside host
+!   VOICE-IN    in on Gi0/1.50                                          phones stay in their VLAN
+!   MGMT-IN     in on Gi0/1.60                                          the admin desktop's own rights
+!   SERVERS-IN  in on Gi0/1.20                                          servers answer; they don't start anything outside
+!   ROUTER-IN   on the vty lines (access-class) and the control plane   the router's own protection
+!
+! IOS extended ACLs are stateless: answers need "established" (TCP) or a reflexive / zone-based firewall.
+! nftables is stateful (ct state established,related accept), which is what the lab uses; ZBF is the closer IOS match.
+
+object-group network STAFF
+ description HQ and branch staff subnets (a 0.0.3.255 wildcard would also take in HQ's ATM, guest and voice /27s)
+ 10.66.0.0 255.255.255.224
+ 10.66.1.0 255.255.255.224
+ 10.66.2.0 255.255.255.224
+ 10.66.3.0 255.255.255.224
+
+ip access-list extended STAFF-IN
+ remark S1 staff to the web server (banking app), HTTP and HTTPS only
+ permit tcp object-group STAFF host 10.66.0.42 eq www
+ permit tcp object-group STAFF host 10.66.0.42 eq 443
+ remark S2 staff to the file server, SMB only
+ permit tcp object-group STAFF host 10.66.0.41 eq 445
+ remark S4 staff desktops may ping each other across sites
+ permit icmp object-group STAFF object-group STAFF echo
+ remark R0 DNS and NTP to hq-rtr
+ permit udp object-group STAFF host 10.66.0.33 eq domain
+ permit tcp object-group STAFF host 10.66.0.33 eq domain
+ permit udp object-group STAFF host 10.66.0.33 eq ntp
+ remark D1 nothing else inside Valmora
+ deny   ip any 10.66.0.0 0.0.255.255 log
+ remark S3 staff to the internet, web only
+ permit tcp object-group STAFF any eq www
+ permit tcp object-group STAFF any eq 443
+ remark D1 explicit deny, logged (the implicit deny would drop silently and uncounted)
+ deny   ip any any log
+
+ip access-list extended ATM-IN
+ remark T1 ATMs reach only the ATM controller, on its one port
+ permit tcp 10.66.0.64 0.0.0.31 host 10.66.0.45 eq 8443
+ permit udp 10.66.0.64 0.0.0.31 host 10.66.0.33 eq ntp
+ deny   ip any any log
+
+ip access-list extended GUEST-IN
+ remark DHCP and DNS from the router, nothing else inside
+ permit udp any eq bootpc any eq bootps
+ permit udp 10.66.0.96 0.0.0.31 host 10.66.0.33 eq domain
+ remark G1 guests: nothing inside Valmora, in any zone, at any port
+ deny   ip any 10.66.0.0 0.0.255.255 log
+ remark G1 guests to the internet
+ permit ip 10.66.0.96 0.0.0.31 any
+ deny   ip any any log
+
+ip access-list extended VOICE-IN
+ remark voice has no path out of its VLAN yet; a call server will get its own line here
+ permit udp any eq bootpc any eq bootps
+ permit udp 10.66.0.128 0.0.0.31 host 10.66.0.33 eq domain
+ permit udp 10.66.0.128 0.0.0.31 host 10.66.0.33 eq ntp
+ deny   ip any any log
+
+ip access-list extended MGMT-IN
+ remark A1 A2 A3 the admin desktop manages everything
+ permit tcp host 10.66.0.170 any eq 22
+ permit udp host 10.66.0.170 any eq snmp
+ permit icmp host 10.66.0.170 any echo
+ remark the switches and the radius server answer, they don't start sessions out
+ deny   ip any any log
+
+ip access-list extended SERVERS-IN
+ remark servers only answer (established); they never start a connection out
+ permit tcp 10.66.0.32 0.0.0.31 any established
+ deny   ip any any log
+
+! Out-bound on the management VLAN interface: the only ways in (A1 and R1).
+ip access-list extended TO-MGMT
+ permit tcp host 10.66.0.170 any eq 22                         ! (from inside the VLAN, not routed: shown for clarity)
+ remark R1 devices' syslog to the collector
+ permit udp object-group DEVICES host 10.66.0.171 eq syslog
+ permit tcp any 10.66.0.160 0.0.0.31 established
+ permit udp any eq snmp host 10.66.0.170
+ deny   ip any any log
+object-group network DEVICES
+ host 10.66.0.2
+ host 10.66.0.3
+ host 10.66.0.162
+ host 10.66.0.163
+ host 10.66.1.1
+ host 10.66.2.1
+ host 10.66.3.1
+ 10.66.250.0 255.255.255.0
+ 10.66.251.0 255.255.255.0
+
+interface GigabitEthernet0/1.10
+ ip access-group STAFF-IN in
+interface GigabitEthernet0/1.20
+ ip access-group SERVERS-IN in
+interface GigabitEthernet0/1.30
+ ip access-group ATM-IN in
+interface GigabitEthernet0/1.40
+ ip access-group GUEST-IN in
+interface GigabitEthernet0/1.50
+ ip access-group VOICE-IN in
+interface GigabitEthernet0/1.60
+ ip access-group MGMT-IN in
+ ip access-group TO-MGMT out
+
+! ---------- the router's own protection (nftables chain input) ----------
+ip access-list standard VTY-ADMIN
+ remark SSH to the router from the admin desktop only
+ permit host 10.66.0.170
+ deny   any log
+line vty 0 4
+ access-class VTY-ADMIN in
+ transport input ssh
+
+! ---------- each branch router (br1 shown; br2 and br3 the same with their own subnet) ----------
+ip access-list extended BR1-LAN-IN
+ remark B3 anything not from this branch's staff subnet is spoofed
+ permit udp any eq bootpc any eq bootps                      ! DHCP Discover comes from 0.0.0.0, so it goes first
+ remark B4 staff may ping other branches
+ permit icmp 10.66.1.0 0.0.0.31 10.66.0.0 0.0.255.255 echo
+ remark B5 no direct branch-to-branch traffic
+ deny   ip 10.66.1.0 0.0.0.31 10.66.2.0 0.0.0.255 log
+ deny   ip 10.66.1.0 0.0.0.31 10.66.3.0 0.0.0.255 log
+ remark B6 the rest goes on to HQ, where the zone rules decide
+ permit ip 10.66.1.0 0.0.0.31 any
+ deny   ip any any log
+interface GigabitEthernet0/2
+ ip access-group BR1-LAN-IN in
+
+! ---------- the five-packet reading (step 6 instruction 10) uses lists like these: read top to bottom,
+! first match wins, and every list ends with an invisible "deny ip any any".

@@ -1,0 +1,199 @@
+! Valmora Bank, network services (step 6): the Cisco IOS form of what lab/configs/ does on the lab routers.
+! Passwords and keys are never written here: <SNMP-AUTH> and <SNMP-PRIV> are typed on the device.
+! Lab file beside each part: hq-rtr/dnsmasq.conf, services/router-services.sh, hq-rtr/nftables.nft, services/qos.sh.
+
+! ===================== 1. DHCP server on hq-rtr (dnsmasq.conf) =====================
+! One pool per zone with DHCP clients. Gateway (default-router), DNS and NTP options, 8-hour leases.
+ip dhcp excluded-address 10.66.0.1 10.66.0.9
+ip dhcp excluded-address 10.66.1.1 10.66.1.9
+ip dhcp excluded-address 10.66.2.1 10.66.2.9
+ip dhcp excluded-address 10.66.3.1 10.66.3.9
+!
+ip dhcp pool HQ-STAFF
+ network 10.66.0.0 255.255.255.224
+ default-router 10.66.0.1
+ dns-server 10.66.0.33
+ domain-name valmora.lab
+ option 42 ip 10.66.0.33
+ lease 0 8
+ip dhcp pool HQ-GUEST
+ network 10.66.0.96 255.255.255.224
+ default-router 10.66.0.97
+ dns-server 10.66.0.33
+ lease 0 2
+ip dhcp pool HQ-VOICE
+ network 10.66.0.128 255.255.255.224
+ default-router 10.66.0.129
+ dns-server 10.66.0.33
+ option 42 ip 10.66.0.33
+ lease 0 8
+! The branch pools: the server picks the pool from the relay's address (giaddr) in the request.
+ip dhcp pool BR1-STAFF
+ network 10.66.1.0 255.255.255.224
+ default-router 10.66.1.1
+ dns-server 10.66.0.33
+ domain-name valmora.lab
+ option 42 ip 10.66.0.33
+ lease 0 8
+! (BR2-STAFF and BR3-STAFF the same, with 10.66.2.0 and 10.66.3.0.)
+! Reservations: the lab reserves by hostname; IOS reserves by client-identifier (01 + MAC):
+ip dhcp pool RES-BR1-STAFF1
+ host 10.66.1.10 255.255.255.224
+ client-identifier 01xx.xxxx.xxxx.xx
+
+! ===================== 2. DHCP relay on each branch router (router-services.sh: dnsmasq --dhcp-relay) =====================
+! On the LAN interface that hears the client's broadcast. The router sends it on, unicast, to the server,
+! with its own LAN address as giaddr, so the server knows which pool to use.
+interface GigabitEthernet0/2
+ description branch 1 staff LAN
+ ip address 10.66.1.1 255.255.255.224
+ ip helper-address 10.66.0.33
+
+! ===================== 3. DNS on hq-rtr (dnsmasq.conf) =====================
+! IOS can act as a small DNS server for internal names (the lab uses dnsmasq for this).
+ip dns server
+ip domain name valmora.lab
+ip host web.valmora.lab 10.66.0.42
+ip host files.valmora.lab 10.66.0.41
+ip host dc1.valmora.lab 10.66.0.40
+ip host mail.valmora.lab 10.66.0.43
+ip host atm-ctl.valmora.lab 10.66.0.45
+ip host radius.valmora.lab 10.66.0.171
+no ip domain lookup                  ! the sealed lab has no outside resolver
+
+! ===================== 4. PAT at the internet edge, hq-rtr (nftables.nft, table ip nat) =====================
+! Every inside address shares the outside address 203.0.113.2, told apart by source port ("overload").
+access-list 10 remark Valmora's inside addresses that may be translated
+access-list 10 permit 10.66.0.0 0.0.255.255
+!
+interface GigabitEthernet0/1.10
+ ip nat inside
+! (and every other inside sub-interface and tunnel: .20 .30 .40 .50 .60, Tunnel1-3)
+interface GigabitEthernet0/5
+ description internet edge
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+!
+ip nat inside source list 10 interface GigabitEthernet0/5 overload
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+router ospf 1
+ default-information originate metric 20 metric-type 2
+! Check: show ip nat translations   (lab: conntrack -L, see step-06 evidence/pat-translations.txt)
+
+! ===================== 5. NTP: one source for every device (router-services.sh, chrony) =====================
+! hq-rtr (sealed lab, so its own clock at stratum 8):
+ntp master 8
+ntp source GigabitEthernet0/1.20
+! every other router:
+ntp server 10.66.0.33 prefer
+ntp source GigabitEthernet0/2
+clock timezone UTC 0
+service timestamps log datetime msec localtime show-timezone
+! Check: show ntp associations / show ntp status   (lab: chronyc tracking)
+
+! ===================== 6. Syslog to the collector (router-services.sh, rsyslog) =====================
+! Severity 6 (informational) and more serious: 0 emergencies ... 6 informational. Debugging (7) stays off,
+! because it floods the WAN. 6 includes link changes (%LINK-3, %LINEPROTO-5), OSPF neighbour changes (%OSPF-5)
+! and logins (%SEC_LOGIN-5), which a SOC needs.
+logging host 10.66.0.171 transport udp port 514
+logging trap informational
+logging source-interface GigabitEthernet0/2
+logging buffered 64000 informational
+no logging console
+
+! ===================== 7. SNMPv3, authPriv only (router-services.sh, net-snmp) =====================
+! A view, a group that needs authentication AND encryption (priv), and one user. No community strings, so no v1/v2c.
+! Only the admin desktop may ask (access-list 99), matching the router's own input rules.
+access-list 99 permit host 10.66.0.170
+snmp-server view VALMORA-RO iso included
+snmp-server group MONITOR v3 priv read VALMORA-RO access 99
+snmp-server user monitor MONITOR v3 auth sha256 <SNMP-AUTH> priv aes 128 <SNMP-PRIV>
+no snmp-server community public
+no snmp-server community private
+snmp-server location Valmora Bank, br1-rtr
+snmp-server contact noc@valmora.lab
+! Check from the admin desktop: snmpget -v3 -l authPriv -u monitor -a SHA-256 ... -x AES ... <router> sysName.0
+
+! ===================== 8. QoS: mark at the edge, queue on the link to HQ (nftables.nft chain qos, services/qos.sh) =====================
+! Design call: voice first (EF), then ATM transactions (AF41), then the core banking app (AF31), then other staff;
+! guest internet (CS1) is dropped first. Voice gets a priority queue capped at a third of the link.
+! Marking, on the LAN side (desktops' own marks are not trusted: anything unmatched is set back to 0):
+class-map match-any VOICE-IN
+ match access-group name VOICE-RTP-SIP
+class-map match-any ATM-IN
+ match access-group name ATM-ZONE
+class-map match-any BANKING-IN
+ match access-group name BANKING-APP
+class-map match-any GUEST-IN
+ match access-group name GUEST-ZONE
+policy-map MARK-IN
+ class VOICE-IN
+  set dscp ef
+ class ATM-IN
+  set dscp af41
+ class BANKING-IN
+  set dscp af31
+ class GUEST-IN
+  set dscp cs1
+ class class-default
+  set dscp default
+!
+ip access-list extended VOICE-RTP-SIP
+ permit udp 10.66.0.128 0.0.0.31 any range 16384 32767
+ permit udp 10.66.0.128 0.0.0.31 any eq 5060
+ permit udp 10.66.1.0 0.0.0.31 any range 16384 32767
+ip access-list extended ATM-ZONE
+ permit ip 10.66.0.64 0.0.0.31 any
+ip access-list extended BANKING-APP
+ permit tcp 10.66.0.0 0.0.3.255 host 10.66.0.42 eq 443
+ip access-list extended GUEST-ZONE
+ permit ip 10.66.0.96 0.0.0.31 any
+!
+! Queuing, on the link to HQ (the lab shapes the tunnel to 10 Mbit/s):
+class-map match-any EF
+ match dscp ef
+class-map match-any AF41
+ match dscp af41
+class-map match-any AF31
+ match dscp af31
+class-map match-any CS1
+ match dscp cs1
+policy-map WAN-OUT
+ class EF
+  priority percent 33              ! strict priority, but never more than a third: ATMs keep their share
+ class AF41
+  bandwidth percent 20
+ class AF31
+  bandwidth percent 30
+ class CS1
+  bandwidth percent 5              ! smallest share: guests are dropped first when the link is full
+ class class-default
+  bandwidth percent 12
+  fair-queue
+policy-map WAN-SHAPE
+ class class-default
+  shape average 10000000
+  service-policy WAN-OUT
+!
+interface GigabitEthernet0/2
+ service-policy input MARK-IN
+interface Tunnel0
+ service-policy output WAN-SHAPE
+! On IOS a GRE/IPsec tunnel can copy the mark to the outer header (qos pre-classify); WireGuard can't, which is
+! why the lab queues on the tunnel interface itself.
+
+! ===================== 9. Hardening: services off (router-services.sh, nftables.nft chain input) =====================
+no ip http server
+no ip http secure-server
+no service pad
+no ip source-route
+no cdp run                          ! or per interface toward users and the internet: no cdp enable
+no lldp run
+no ip bootp server
+no service tcp-small-servers
+no service udp-small-servers
+service password-encryption
+interface GigabitEthernet0/5
+ no ip proxy-arp
+ no ip redirects
+ no ip unreachables
