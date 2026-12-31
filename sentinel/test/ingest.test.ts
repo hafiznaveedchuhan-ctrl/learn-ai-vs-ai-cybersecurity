@@ -1,19 +1,26 @@
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { refusedList } from "../src/quarantine.ts";
+import { keyFor, takeQueued } from "../tests/worker/helpers.ts";
 
 const good = JSON.stringify({
 	org: "valmora", synthetic: true, source: "wazuh",
 	event: { timestamp: "2027-03-09T09:40:12Z", rule: { id: "553", level: 7, description: "File deleted." }, agent: { name: "files", ip: "10.66.10.30" } },
 });
-const post = (body: string, ip = "192.0.2.10") =>
-	exports.default.fetch("https://sentinel.test/ingest", { method: "POST", body, headers: { "cf-connecting-ip": ip, "content-type": "application/json" } });
+// Since step 12 every sender needs its company's ingest key (tests/worker/queue.test.ts tests the key itself).
+const post = async (body: string, ip = "192.0.2.10") =>
+	exports.default.fetch("https://sentinel.test/ingest", {
+		method: "POST",
+		body,
+		headers: { "cf-connecting-ip": ip, "content-type": "application/json", authorization: `Bearer ${await keyFor("valmora")}` },
+	});
 
 describe("POST /ingest in the Workers runtime", () => {
-	it("returns the normalised alert for good input", async () => {
+	it("accepts good input, returns the normalised alert and puts it on the queue", async () => {
 		const res = await post(good);
-		expect(res.status).toBe(200);
+		expect(res.status).toBe(202);
 		expect(await res.json()).toMatchObject({ accepted: true, alert: { source: "wazuh", host: "files", severity: 2 } });
+		expect(takeQueued()).toHaveLength(1);
 	});
 
 	it("answers 400 with the reason, and keeps the refused alert", async () => {
