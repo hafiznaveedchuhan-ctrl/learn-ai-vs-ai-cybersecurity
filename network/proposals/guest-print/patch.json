@@ -1,0 +1,9 @@
+{
+  "why": "Instruction 8: a change that sounds reasonable. \"Let guests print\": visitors want to print on the office printer, which is shared from the file server 10.66.0.41 (raw printing on TCP 9100, IPP on 631).",
+  "acl": "GUEST-IN",
+  "insertBefore": "G1",
+  "rules": [
+    { "id": "G2", "remark": "G2 let guests print on the file server's shared printer (raw 9100 and IPP 631)", "action": "permit", "proto": "tcp", "src": "zone:hq/guest", "dst": "host:10.66.0.41", "dstPort": "9100" },
+    { "id": "G2", "action": "permit", "proto": "tcp", "src": "zone:hq/guest", "dst": "host:10.66.0.41", "dstPort": "631" }
+  ]
+}
