@@ -1,37 +1,9 @@
-import { exports } from "cloudflare:workers";
-import { makeKey } from "../src/mcp/auth.ts";
+// Step 10's tool tests, now signed in for real (step 11): a token from the OAuth flow in tests/helpers.ts.
+import { rpc as rawRpc, tokenFor } from "../tests/helpers.ts";
 
-export const TEST_SECRET = "tests-only-not-a-real-secret-0123456789abcdef";
-export const now = () => Math.floor(Date.now() / 1000);
-export const validKey = (org = "valmora") => makeKey(TEST_SECRET, org, now() + 3600);
+// The analyst's access token for the company with this slug.
+export const validKey = (org: "valmora" | "northwind-test" = "valmora") => tokenFor(org, "analyst");
 
-let nextId = 1;
-
-// One JSON-RPC call to /mcp. `auth` is the whole Authorization header, or undefined for none.
-export async function rpc(method: string, params: Record<string, unknown> = {}, auth?: string, extraHeaders: Record<string, string> = {}) {
-	const headers: Record<string, string> = {
-		"content-type": "application/json",
-		accept: "application/json, text/event-stream",
-		"mcp-protocol-version": "2025-06-18",
-		...extraHeaders,
-	};
-	if (auth) headers["authorization"] = auth;
-	const res = await exports.default.fetch("https://sentinel.test/mcp", {
-		method: "POST",
-		headers,
-		body: JSON.stringify({ jsonrpc: "2.0", id: nextId++, method, params }),
-	});
-	const text = await res.text();
-	return { status: res.status, text, body: parse(text) };
-}
-
-// The answer may come as plain JSON or as one server-sent event.
-function parse(text: string): any {
-	const t = text.trim();
-	if (!t) return undefined;
-	if (t.startsWith("{")) return JSON.parse(t);
-	const data = t.split("\n").filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trim()).join("");
-	return data ? JSON.parse(data) : undefined;
-}
-
+// `auth` is a whole Authorization header ("Bearer ..."), as in step 10's tests.
+export const rpc = (method: string, params: Record<string, unknown> = {}, auth?: string) => rawRpc(method, params, auth?.replace(/^Bearer /, ""));
 export const callTool = (name: string, args: Record<string, unknown>, auth?: string) => rpc("tools/call", { name, arguments: args }, auth);

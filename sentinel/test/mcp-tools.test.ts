@@ -1,4 +1,4 @@
-// The three tools, called the way a client calls them, with a valid key.
+// Step 10's three alert tools, called the way a client calls them, signed in as an analyst (step 11).
 import { beforeAll, describe, expect, it } from "vitest";
 import { callTool, rpc, validKey } from "./mcp-helpers.ts";
 
@@ -12,9 +12,11 @@ beforeAll(async () => {
 const sc = (r: { body: any }) => r.body.result.structuredContent;
 
 describe("tools/list", () => {
-	it("every tool is read-only, has a description, an input schema and an output schema", async () => {
+	it("every alert tool is read-only, has a description, an input schema and an output schema", async () => {
 		const r = await rpc("tools/list", {}, auth);
-		for (const t of r.body.result.tools) {
+		const alertTools = r.body.result.tools.filter((t: { name: string }) => ["list_alerts", "lookup_asset", "explain_alert"].includes(t.name));
+		expect(alertTools).toHaveLength(3);
+		for (const t of alertTools) {
 			expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
 			expect(t.description.length).toBeGreaterThan(80);
 			expect(t.inputSchema.type).toBe("object");
