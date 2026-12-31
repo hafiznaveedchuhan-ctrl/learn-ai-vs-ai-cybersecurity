@@ -1,0 +1,59 @@
+#!/usr/sbin/nft -f
+# br1-rtr: the branch's own access lists, the router's protection and QoS marking (step 6). Loaded by router-services.sh.
+# Change rules ONLY by editing this file. Most zone rules are enforced at HQ (hq-rtr/nftables.nft); these keep the
+# branch safe even when its traffic takes a backup link that bypasses HQ. IOS form: ios/acls.txt.
+flush ruleset
+
+define LAN        = "eth2"
+define BR_STAFF   = 10.66.1.0/27
+define BRANCHES   = { 10.66.1.0/24, 10.66.2.0/24, 10.66.3.0/24 }
+define STAFF      = { 10.66.0.0/27, 10.66.1.0/27, 10.66.2.0/27, 10.66.3.0/27 }
+define INSIDE     = 10.66.0.0/16
+define ADMIN      = 10.66.0.170
+define WEB        = 10.66.0.42
+
+table inet valmora {
+
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    # Into the branch LAN: only the admin desktop (SSH, ping) and staff pings.
+    oifname $LAN ip saddr $ADMIN tcp dport 22 accept comment "B1 admin SSH to branch desktops"
+    oifname $LAN ip saddr { $ADMIN, $STAFF } icmp type echo-request accept comment "B2 admin and staff ping branch desktops"
+    # Out of the branch LAN: staff never reach another branch directly (only pings); everything else goes on to HQ,
+    # where the zone rules decide. Anything not from this branch's staff subnet is spoofed and dropped.
+    iifname $LAN ip saddr != $BR_STAFF counter drop comment "B3 spoofed source from the LAN"
+    iifname $LAN ip daddr $BRANCHES icmp type echo-request accept comment "B4 staff ping other branches"
+    iifname $LAN ip daddr $BRANCHES counter drop comment "B5 no direct branch-to-branch traffic"
+    iifname $LAN accept comment "B6 the rest goes to HQ's rules"
+    # Transit: another site's traffic crossing this router on a backup path (step 5); HQ's rules still apply to it.
+    iifname != $LAN oifname != $LAN accept comment "B7 backup-path transit"
+    log prefix "ACL-DENY " level info counter drop comment "D1 explicit deny, logged"
+  }
+
+  chain input {
+    type filter hook input priority filter; policy drop;
+    iif lo accept
+    ct state established,related accept
+    ct state invalid drop
+    meta l4proto 89 ip saddr { $INSIDE, 224.0.0.0/4 } accept comment "OSPF on the tunnel and the backup links"
+    meta l4proto 89 iifname { wg0, eth4, eth5 } accept comment "OSPF hellos to 224.0.0.5"
+    udp dport 51820 iifname "eth1" accept comment "WireGuard from HQ, WAN only"
+    udp dport 67 iifname $LAN accept comment "DHCP from the LAN, for the relay"
+    udp sport 67 udp dport 67 ip saddr $INSIDE accept comment "DHCP answers from HQ to the relay (they come from the tunnel address)"
+    tcp dport 22 ip saddr $ADMIN accept comment "SSH from the admin desktop only"
+    udp dport 161 ip saddr $ADMIN accept comment "SNMPv3 from the admin desktop only"
+    icmp type echo-request ip saddr $INSIDE accept
+    log prefix "ACL-DENY-RTR " level info counter drop
+  }
+
+  # QoS marking on the way to HQ (design call: voice EF first, then the banking app). Desktops' own marks are reset.
+  chain qos {
+    type filter hook prerouting priority mangle; policy accept;
+    iifname $LAN ip dscp set cs0
+    iifname $LAN udp dport 16384-32767 ip dscp set ef comment "Q2 softphone RTP EF 46"
+    iifname $LAN udp dport 5060 ip dscp set ef comment "Q2 SIP EF 46"
+    iifname $LAN ip daddr $WEB tcp dport 443 ip dscp set af31 comment "Q4 core banking app AF31 26"
+  }
+}
