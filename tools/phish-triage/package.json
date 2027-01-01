@@ -1,0 +1,11 @@
+{
+  "name": "phish-triage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Step 21: score a reported email for phishing signs and decide block / human-review / warn / deliver (tiered, design call 3).",
+  "scripts": {
+    "test": "node --experimental-strip-types --test ./phish-triage.test.ts",
+    "score": "node --experimental-strip-types ./run.ts ../../sentinel/test/samples/lures.jsonl"
+  }
+}
