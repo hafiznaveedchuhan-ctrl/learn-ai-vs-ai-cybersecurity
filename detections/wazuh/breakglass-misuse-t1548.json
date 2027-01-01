@@ -1,0 +1,9 @@
+{
+  "id": "breakglass-misuse-t1548",
+  "title": "Break-glass misuse: no reason, wrong role, or an attempt to disable a control",
+  "description": "A break-glass open was refused (no written reason or a role not allowed to use it), or someone tried to disable an admin-alert or other control. Break-glass must be rare, reasoned, time-limited and reviewed; any refusal or control-disable attempt is raised at once.",
+  "mitre": ["T1548", "T1562.001"],
+  "level": 13,
+  "match": { "event": "audit.admin", "action_any": ["break_glass:open", "disable_control"], "outcome": "refused" },
+  "group": ["insider", "break-glass", "defense-evasion"]
+}
