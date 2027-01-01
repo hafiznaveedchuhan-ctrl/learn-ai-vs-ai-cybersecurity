@@ -1,0 +1,4 @@
+{"template-id":"CVE-2024-7347","info":{"name":"nginx mp4 module overflow","severity":"high","classification":{"cve-id":["CVE-2024-7347"],"cvss-score":7.5}},"ip":"10.66.10.40","matched-at":"http://10.66.10.40:80/video"}
+{"template-id":"tls-version","info":{"name":"TLS 1.0 enabled","severity":"low"},"ip":"10.66.10.42","matched-at":"10.66.10.42:993"}
+{"template-id":"exposed-panel","info":{"name":"Login panel exposed","severity":"info"},"host":"https://10.66.10.40","matched-at":"https://10.66.10.40:80/admin"}
+{"broken json line

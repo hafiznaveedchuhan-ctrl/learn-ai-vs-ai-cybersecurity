@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<nmaprun scanner="nmap" args="nmap -sV --script vulners">
+  <host>
+    <address addr="10.66.10.40" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="80"><state state="open"/><service name="http" product="nginx" version="1.27.0"/>
+        <script id="vulners"><table><elem key="id">CVE-2024-7347</elem><elem key="cvss">7.5</elem></table></script>
+      </port>
+      <port protocol="tcp" portid="22"><state state="open"/><service name="ssh" product="OpenSSH" version="9.6"/></port>
+      <port protocol="tcp" portid="3306"><state state="closed"/><service name="mysql"/></port>
+    </ports>
+  </host>
+  <host>
+    <address addr="10.66.10.41" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="445"><state state="open"/><service name="netbios-ssn" product="Samba smbd" version="4.19.0"/>
+        <script id="smb-vuln"><elem>CVE-2023-3347 looks applicable, cvss_score: 5.9</elem></script>
+      </port>
+    </ports>
+  </host>
+</nmaprun>
