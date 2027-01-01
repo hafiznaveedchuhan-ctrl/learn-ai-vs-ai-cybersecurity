@@ -1,0 +1,29 @@
+#!/usr/sbin/nft -f
+# Step 19 — payments microsegmentation (ENFORCING). Folds into the hq-rtr forward chain, placed ABOVE the
+# final "D1 explicit deny" so these payment rules decide first. The base step-6 rules still apply to every
+# other flow. Zones and server addresses are the step-2 plan (see hq-rtr/nftables.nft).
+#
+#   pay (payments server)  10.66.0.44     access proxy (identity-aware)  10.66.0.46
+#   Only the access proxy may reach payments; nothing else inside does, whatever zone it sits in. The proxy
+#   checks who you are and whether your device is managed (see lab/configs/access/), so "on the staff VLAN"
+#   is no longer enough — that is the zero-trust step beyond flat segmentation.
+
+define PAY        = 10.66.0.44
+define PAY_PROXY  = 10.66.0.46
+define PAY_PORT   = 8443
+
+# --- allow-list (only what the business needs) ---
+# P1: the identity-aware access proxy is the single front door to payments.
+ip saddr $PAY_PROXY ip daddr $PAY tcp dport $PAY_PORT accept comment "P1 access proxy to payments (the only path)"
+# P2: payments sends its logs to the collector (management) like every server.
+ip saddr $PAY ip daddr $SYSLOG udp dport 514 accept comment "P2 payments syslog to the collector"
+
+# --- explicit, logged denies for the attacker's routes to payments ---
+# Everything below would also be caught by the base D1 deny; naming them makes the test and the alert precise.
+ip daddr $PAY ip saddr $STAFF  log prefix "SEG-DENY-PAY " level warn counter drop comment "P9 staff VLAN direct to payments (must go through the proxy)"
+ip daddr $PAY ip saddr $GUESTS log prefix "SEG-DENY-PAY " level warn counter drop comment "P9 guests to payments"
+ip daddr $PAY ip saddr $ATMS   log prefix "SEG-DENY-PAY " level warn counter drop comment "P9 ATMs to payments"
+ip daddr $PAY ip saddr $VOICE  log prefix "SEG-DENY-PAY " level warn counter drop comment "P9 voice VLAN to payments"
+# Payments may not open connections outward (no internet, no lateral reach) — only its syslog above.
+ip saddr $PAY oifname $INTERNET log prefix "SEG-DENY-PAY-EGRESS " level warn counter drop comment "P10 payments must not reach the internet"
+ip saddr $PAY ip daddr $STAFF  log prefix "SEG-DENY-PAY-EGRESS " level warn counter drop comment "P10 payments must not reach staff desktops"

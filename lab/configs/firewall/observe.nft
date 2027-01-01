@@ -1,0 +1,18 @@
+#!/usr/sbin/nft -f
+# Step 19 — payments microsegmentation (OBSERVE / log-only). Identical matches to segmentation.nft, but it
+# LOGS and does NOT drop, so you can find every real flow before default-deny bites (design call: observe
+# first). Run a normal day, then: grep "SEG-WOULD-DROP" from the router's log. Each line is a flow the
+# allow-list would block — add it with a reason, or confirm it should die. Then switch to segmentation.nft.
+define PAY        = 10.66.0.44
+define PAY_PROXY  = 10.66.0.46
+define PAY_PORT   = 8443
+
+# The allow-list is the same; in observe mode we only need to SEE what the denies would catch.
+ip saddr $PAY_PROXY ip daddr $PAY tcp dport $PAY_PORT accept comment "P1 access proxy to payments (the only path)"
+ip saddr $PAY ip daddr $SYSLOG udp dport 514 accept comment "P2 payments syslog to the collector"
+
+# Would-drop, but only logged for now. No 'drop' here on purpose.
+ip daddr $PAY ip saddr { 10.66.0.0/27, 10.66.1.0/27, 10.66.2.0/27, 10.66.3.0/27, 10.66.4.0/27 } log prefix "SEG-WOULD-DROP " level info counter comment "staff to payments (would be denied)"
+ip daddr $PAY ip saddr $GUESTS log prefix "SEG-WOULD-DROP " level info counter comment "guests to payments (would be denied)"
+ip daddr $PAY ip saddr $ATMS   log prefix "SEG-WOULD-DROP " level info counter comment "ATMs to payments (would be denied)"
+ip daddr $PAY ip saddr $VOICE  log prefix "SEG-WOULD-DROP " level info counter comment "voice to payments (would be denied)"
