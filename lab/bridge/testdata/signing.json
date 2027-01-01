@@ -1,0 +1,54 @@
+{
+  "key": "lab-only-example-key-not-a-secret-0123456789",
+  "rule": "signature = v1= + hex(HMAC-SHA256(key, 'v1' LF timestamp LF id LF body))",
+  "examples": [
+    {
+      "name": "basic",
+      "timestamp": "1767225600",
+      "id": "1767225600.1234",
+      "body_base64": "eyJvcmciOiJ2YWxtb3JhIiwic3ludGhldGljIjp0cnVlLCJzb3VyY2UiOiJ3YXp1aCIsImV2ZW50Ijp7fX0=",
+      "signature": "v1=c78598bf42370d7e3d43890165b4ab68e0a0ff20ed80008986e49b2c1407f245",
+      "valid": true
+    },
+    {
+      "name": "empty body",
+      "timestamp": "1767225601",
+      "id": "a-1",
+      "body_base64": "",
+      "signature": "v1=324e0b442edcd80e57f7acd3d60672ef11e8fb60482e43e644641ada98d7e93b",
+      "valid": true
+    },
+    {
+      "name": "unicode and newline",
+      "timestamp": "1767225602",
+      "id": "b.2",
+      "body_base64": "eyJub3RlIjoiS2Fyw6JjaGkg4pyTCmxpbmUyIn0=",
+      "signature": "v1=0ec0ae0a10d60ba8212ebc37b5d292d02f9ddbdf393ae80d24cfb05377b68ceb",
+      "valid": true
+    },
+    {
+      "name": "trailing space matters",
+      "timestamp": "1767225603",
+      "id": "c:3",
+      "body_base64": "eyJhIjoxfSA=",
+      "signature": "v1=e97741ca5b7eaddc6661352a26911dd1225fd1e8c4a4c3fd9c153ddeccac5c40",
+      "valid": true
+    },
+    {
+      "name": "long id",
+      "timestamp": "1767225604",
+      "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "body_base64": "eyJzZXEiOjQyfQ==",
+      "signature": "v1=43d231115e3d0837a595f6853a118387c94b49194586884cc7265ebf8c64fa6f",
+      "valid": true
+    },
+    {
+      "name": "tampered body (must fail)",
+      "timestamp": "1767225600",
+      "id": "1767225600.1234",
+      "body_base64": "eyJvcmciOiJub3J0aHdpbmQiLCJzeW50aGV0aWMiOnRydWUsInNvdXJjZSI6IndhenVoIiwiZXZlbnQiOnt9fQ==",
+      "signature": "v1=c78598bf42370d7e3d43890165b4ab68e0a0ff20ed80008986e49b2c1407f245",
+      "valid": false
+    }
+  ]
+}
