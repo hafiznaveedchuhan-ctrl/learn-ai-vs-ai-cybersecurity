@@ -1,0 +1,21 @@
+# Step 20 — application allowlisting for POWER USERS (IT / developers) — AUDIT / PERMISSIVE.
+# Same intent as the teller rules, but nothing is blocked yet: every would-block is LOGGED so you can build
+# the real allowlist from what these users actually run, then switch this role to enforce (design call).
+# Run fapolicyd in permissive mode for this role (permissive = 1 in fapolicyd.conf), or use only
+# deny_audit rules as below so decisions are logged without enforcing.
+#
+# Trusted system locations still allowed outright (keeps the log to the interesting cases).
+allow perm=execute all : dir=/usr/bin/
+allow perm=execute all : dir=/usr/sbin/
+allow perm=execute all : dir=/bin/
+allow perm=execute all : dir=/sbin/
+allow perm=execute all : dir=/usr/lib/
+# Developer tool locations power users legitimately use (review and trim before enforcing).
+allow perm=execute all : dir=/usr/local/bin/
+allow perm=execute all : dir=/home/%u/.local/bin/
+# Would-block, logged only (no 'deny'): these surface as FAPOLICY-WOULD-DENY for the allowlist build.
+# In permissive mode fapolicyd logs the decision and still lets it run. Review /var/log/fapolicyd before
+# switching this role to the teller-style enforce set.
+deny_audit perm=execute all : dir=/tmp/
+deny_audit perm=execute all : dir=/dev/shm/
+deny_audit perm=execute all : all

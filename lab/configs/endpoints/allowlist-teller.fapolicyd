@@ -1,0 +1,20 @@
+# Step 20 — application allowlisting for TELLER / KIOSK desktops (ENFORCE).
+# fapolicyd rules.d file. Fixed-role machines: only the approved software runs; anything else is denied and
+# logged. This is the desktop the teller clicked on — an attacker's downloaded tool won't execute here.
+# Rule order matters: first match wins. Lower-numbered files load first; deny is the backstop.
+#
+# Allow the OS and the approved banking apps from trusted, system-owned locations only.
+allow perm=execute all : dir=/usr/bin/
+allow perm=execute all : dir=/usr/sbin/
+allow perm=execute all : dir=/bin/
+allow perm=execute all : dir=/sbin/
+allow perm=execute all : dir=/usr/lib/
+# The approved banking client (installed by IT under /opt/valmora, owned by root).
+allow perm=execute all : dir=/opt/valmora/ ftype=application/x-executable trust=1
+# Deny execution from anywhere a user can write — temp, home, removable media, shared memory.
+deny_audit perm=execute all : dir=/tmp/
+deny_audit perm=execute all : dir=/dev/shm/
+deny_audit perm=execute all : dir=/home/
+deny_audit perm=execute all : dir=/media/
+# Backstop: anything not explicitly allowed above is denied and logged.
+deny_audit perm=execute all : all

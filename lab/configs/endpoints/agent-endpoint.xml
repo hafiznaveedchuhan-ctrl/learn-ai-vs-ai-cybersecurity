@@ -1,0 +1,18 @@
+<!-- Step 20: added to each staff-desktop Wazuh agent's ossec.conf (after step-14 agent-extra.xml).
+     auditd is already shipped by agent-extra.xml; this adds the endpoint file-integrity watches for
+     persistence and startup, so a new autostart entry raises a finding at once. -->
+<ossec_config>
+  <syscheck>
+    <!-- Persistence and startup locations, watched live. -->
+    <directories realtime="yes" check_all="yes" report_changes="yes">/etc/systemd/system</directories>
+    <directories realtime="yes" check_all="yes" report_changes="yes">/etc/cron.d</directories>
+    <directories realtime="yes" check_all="yes" report_changes="yes">/etc/profile.d</directories>
+    <directories realtime="yes" check_all="yes">/var/spool/cron</directories>
+    <!-- fapolicyd's decision log, so a would-block / block reaches Sentinel. -->
+    <directories realtime="yes" check_all="no">/var/log/fapolicyd</directories>
+  </syscheck>
+  <localfile>
+    <log_format>syslog</log_format>
+    <location>/var/log/fapolicyd/fapolicyd.log</location>
+  </localfile>
+</ossec_config>

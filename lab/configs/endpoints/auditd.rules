@@ -1,0 +1,38 @@
+## Step 20 auditd ruleset for Valmora staff desktops. Read by the Wazuh agent (agent-extra.xml already
+## ships /var/log/audit/audit.log). Load into /etc/audit/rules.d/valmora.rules, then `augenrules --load`.
+## Keys (-k) let the Wazuh rules match cheaply.
+
+# Make the config immutable-until-reboot at the end (-e 2). Put that line LAST.
+-D
+-b 8192
+--backlog_wait_time 60000
+
+## Process execution — the spine of behaviour detection (T1059 command/scripting).
+-a always,exit -F arch=b64 -S execve -F key=exec
+-a always,exit -F arch=b32 -S execve -F key=exec
+
+## Shells spawned anywhere (a document spawning a shell shows here as a child of an office/mail app).
+-w /bin/bash   -p x -k shell_exec
+-w /bin/sh     -p x -k shell_exec
+-w /bin/dash   -p x -k shell_exec
+-w /usr/bin/python3 -p x -k interp_exec
+
+## Persistence: cron, systemd units, shell rc files, autostart (T1547 / T1053).
+-w /etc/crontab        -p wa -k persistence
+-w /etc/cron.d/        -p wa -k persistence
+-w /var/spool/cron/    -p wa -k persistence
+-w /etc/systemd/system/ -p wa -k persistence
+-w /etc/rc.local       -p wa -k persistence
+-w /root/.bashrc       -p wa -k persistence
+-w /etc/profile.d/     -p wa -k persistence
+
+## Credential access: reads of the shadow file and ssh keys (T1003 / T1552).
+-w /etc/shadow -p r -k cred_access
+-w /root/.ssh/ -p r -k cred_access
+
+## Downloaded-tool execution from temp/user dirs (an attacker's dropped binary).
+-a always,exit -F arch=b64 -S execve -F dir=/tmp -F key=exec_tmp
+-a always,exit -F arch=b64 -S execve -F dir=/dev/shm -F key=exec_tmp
+
+## Lock the rules until reboot.
+-e 2
