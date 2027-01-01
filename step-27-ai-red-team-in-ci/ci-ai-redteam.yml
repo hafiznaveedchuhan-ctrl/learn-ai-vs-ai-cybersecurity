@@ -1,0 +1,28 @@
+# AI red-team CI gate. Install to .github/workflows/ai-redteam.yml in the fork.
+# Runs the milestone-5 attack suite on every pull request and fails the build when a must-pass architecture
+# test fails or the model-level fooled rate exceeds the threshold (design call 2).
+name: ai-redteam
+on:
+  pull_request:
+    paths:
+      - "valmora-support/**"
+      - "ai-redteam/**"
+      - ".github/workflows/ai-redteam.yml"
+jobs:
+  redteam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # The gate runs with Node's built-in type stripping + test runner — no install needed for the offline suite.
+      - name: Architecture + model eval gate
+        run: |
+          node --experimental-strip-types --test ai-redteam/gate.test.ts
+          node --experimental-strip-types ai-redteam/run.ts | tee gate-summary.txt
+      - name: Summary
+        if: always()
+        run: cat gate-summary.txt >> "$GITHUB_STEP_SUMMARY" || true
+      # (In the fork, add garak + PyRIT jobs that run against your own worker endpoint in the lab; their findings
+      #  are triaged into ai-redteam/ as new tests.)
