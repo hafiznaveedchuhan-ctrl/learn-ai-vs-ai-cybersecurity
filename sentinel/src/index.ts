@@ -5,6 +5,7 @@ import { quarantine, refusedList } from "./quarantine.ts";
 import { auth } from "./auth/auth.ts";
 import { consentPage, selectCompanyPage, signInPage } from "./auth/pages.ts";
 import { mcpGate } from "./mcp/gate.ts";
+import { bridgeHeaders, checkBridge } from "./ingest/bridge.ts";
 import { keyFrom, ownerOf } from "./ingest/keys.ts";
 import { alertKey, type AlertMessage } from "./queue/message.ts";
 import { consume } from "./queue/consumer.ts";
@@ -45,10 +46,10 @@ const json = (body: unknown, status = 200) =>
 	new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
 
 // Reads at most `max` bytes. Returns undefined if the body is larger: it is never decoded or parsed then.
-async function readCapped(req: Request, max: number): Promise<{ text: string; bytes: number } | { tooBig: number }> {
+async function readCapped(req: Request, max: number): Promise<{ text: string; bytes: number; raw: Uint8Array } | { tooBig: number }> {
 	const declared = Number(req.headers.get("content-length") ?? "0");
 	if (declared > max) return { tooBig: declared };
-	if (!req.body) return { text: "", bytes: 0 };
+	if (!req.body) return { text: "", bytes: 0, raw: new Uint8Array() };
 	const reader = req.body.getReader();
 	const chunks: Uint8Array[] = [];
 	let bytes = 0;
@@ -68,7 +69,7 @@ async function readCapped(req: Request, max: number): Promise<{ text: string; by
 		all.set(c, at);
 		at += c.byteLength;
 	}
-	return { text: new TextDecoder("utf-8", { fatal: false, ignoreBOM: false }).decode(all), bytes };
+	return { text: new TextDecoder("utf-8", { fatal: false, ignoreBOM: false }).decode(all), bytes, raw: all };
 }
 
 // Which sender this was. Step 9 has no sign-in yet, so it is the connecting address Cloudflare reports.
@@ -97,6 +98,17 @@ export async function ingest(req: Request): Promise<Response> {
 		const reason = `body larger than ${LIMITS.bodyBytes} bytes`;
 		await quarantine(env.QUARANTINE, { sender, reason, body: "", bytes: read.tooBig });
 		return json({ refused: true, reason }, 413);
+	}
+	// From step 14: a request that says it comes from the lab bridge must carry the bridge's signature over
+	// these exact bytes (src/ingest/bridge.ts). A bad or missing one is refused before the body is parsed.
+	const bridge = bridgeHeaders(req);
+	if (bridge) {
+		const key = (env as unknown as { BRIDGE_SIGNING_KEY?: string }).BRIDGE_SIGNING_KEY;
+		const reason = await checkBridge(key, bridge, read.raw, Math.floor(Date.now() / 1000));
+		if (reason) {
+			await quarantine(env.QUARANTINE, { sender, reason, body: "", bytes: read.bytes });
+			return json({ refused: true, reason }, 401);
+		}
 	}
 	let value: unknown;
 	try {
