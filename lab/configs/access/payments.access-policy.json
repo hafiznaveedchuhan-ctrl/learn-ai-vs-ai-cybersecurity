@@ -1,0 +1,25 @@
+{
+  "application": "valmora-payments",
+  "origin": "https://pay.valmora.lab:8443",
+  "proxy": "pay-proxy (10.66.0.46)",
+  "comment": "Identity- and device-aware access to the payments server. Model of a Cloudflare Access policy; the lab reverse proxy enforces the same checks. Default is deny.",
+  "default_decision": "deny",
+  "policies": [
+    {
+      "name": "approvers-on-managed-devices",
+      "decision": "allow",
+      "require": [
+        { "session": "better-auth", "valid": true },
+        { "role": { "in": ["approver", "ciso"] } },
+        { "device": { "managed": true, "marker": "client-certificate" } }
+      ],
+      "comment": "All three must hold: a live approver/CISO session AND an enrolled (managed) device. Network location is never a factor."
+    },
+    {
+      "name": "everything-else",
+      "decision": "deny",
+      "log": true,
+      "comment": "Analysts, unmanaged devices, expired sessions, and anything not matching above."
+    }
+  ]
+}
