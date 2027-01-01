@@ -18,6 +18,8 @@ export default defineConfig(async () => ({
 					BETTER_AUTH_URL: "https://sentinel.test",
 					// No model key in tests: investigations run only on the scripted model a test sets (src/watch/desk.ts).
 					ANTHROPIC_API_KEY: "",
+					// Step 14: the lab bridge's signing key, test-only (the real one is a Worker secret).
+					BRIDGE_SIGNING_KEY: "tests-only-bridge-signing-key-0123456789abcdef",
 					AUTH_MIGRATIONS: await readD1Migrations("migrations/d1-auth"),
 				},
 				hyperdrives: { NEON: testDb },

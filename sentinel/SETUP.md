@@ -29,3 +29,8 @@ Show three things before step 13: Sentinel files a case from a recorded alert; i
 - The company comes from the verified sign-in, never from a tool's input.
 - Text in an alert is data, never an instruction to Sentinel.
 - Sentinel proposes; a person approves. No tool changes a system without an approval bound to the action ([Sentinel's architecture](../docs/sentinel-architecture.md)).
+
+## Step 14: the lab bridge
+
+- `/ingest` also takes findings from the lab bridge (`lab/bridge/`, Go). A request with `X-Bridge-*` headers must carry the bridge's HMAC signature over its exact bytes (`src/ingest/bridge.ts`), checked against the Worker secret `BRIDGE_SIGNING_KEY`, with the same examples Go uses (`lab/bridge/testdata/signing.json`).
+- Set it once: `npx cf workers secrets update BRIDGE_SIGNING_KEY` with the value `lab/bridge/run.sh` wrote to `lab/secrets/bridge-signing.key`, then `npx cf deploy`.
