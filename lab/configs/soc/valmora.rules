@@ -1,0 +1,11 @@
+# auditd rules for Valmora's servers (step 14). Loaded by lab/soc/connect.sh; Wazuh's agent reads /var/log/audit/audit.log.
+# Log tampering: any write, attribute change or delete under /var/log (the Wazuh rule ignores the log daemons).
+-w /var/log/ -p wa -k log_tamper
+-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat,truncate,ftruncate -F dir=/var/log -k log_tamper
+# Who changes accounts and sudo rights.
+-w /etc/passwd -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k privilege
+-w /etc/sudoers.d/ -p wa -k privilege
+# Commands run as root.
+-a always,exit -F arch=b64 -S execve -F euid=0 -F auid>=1000 -F auid!=unset -k root_cmd

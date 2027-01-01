@@ -1,0 +1,12 @@
+<!-- Added to each Linux agent's ossec.conf by lab/soc/connect.sh (step 14). -->
+<ossec_config>
+  <localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+  <syscheck>
+    <!-- Logs: watched live, so a deletion raises a finding at once (rule detections/wazuh/log-deleted-t1070.json). -->
+    <directories realtime="yes" check_all="yes">/var/log</directories>
+    <ignore type="sregex">\.gz$|/journal/</ignore>
+  </syscheck>
+</ossec_config>
