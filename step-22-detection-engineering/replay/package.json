@@ -1,0 +1,11 @@
+{
+  "name": "step-22-replay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Step 22: replay recorded events past detection rules and count alerts (detection-as-code testing, alert-fatigue demo).",
+  "scripts": {
+    "test": "node --experimental-strip-types --test ./replay.test.ts",
+    "replay": "node --experimental-strip-types ./run.ts"
+  }
+}
