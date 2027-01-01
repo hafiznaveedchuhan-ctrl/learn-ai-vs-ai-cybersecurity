@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "title": "Log file deleted on {{wazuh.agent.name}}",
+    "author": "Valmora SOC (step 14)",
+    "description": "File integrity monitoring saw a file under /var/log deleted. Rotation moves logs; it doesn't delete today's or yesterday's. An attacker covering tracks does.",
+    "references": ["https://attack.mitre.org/techniques/T1070/002/"]
+  },
+  "sigma_id": "valmora-log-deleted-t1070",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab" },
+  "detection": {
+    "selection": { "event.dataset": "wazuh.fim", "event.action": "deleted", "file.path|startswith": "/var/log/" },
+    "condition": "selection"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0005"], "name": ["Defense Evasion"] },
+    "technique": { "id": ["T1070"], "name": ["Indicator Removal"] },
+    "subtechnique": { "id": ["T1070.002"], "name": ["Clear Linux or Mac System Logs"] }
+  }
+}

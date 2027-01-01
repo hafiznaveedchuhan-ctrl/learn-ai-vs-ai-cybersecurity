@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "title": "Logs cleared or tampered with on {{wazuh.agent.name}}",
+    "author": "Valmora SOC (step 14)",
+    "description": "auditd saw a write, truncation or delete in /var/log by anything other than the log daemons (audit key log_tamper, lab/configs/soc/valmora.rules). Catches emptying a log (> auth.log, truncate, shred) that leaves the file in place, which FIM alone can miss.",
+    "references": ["https://attack.mitre.org/techniques/T1070/002/"]
+  },
+  "sigma_id": "valmora-log-cleared-t1070",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab" },
+  "detection": {
+    "keywords": ["key=\"log_tamper\""],
+    "filter": { "message|contains": ["comm=\"rsyslogd\"", "comm=\"logrotate\"", "comm=\"auditd\"", "comm=\"wazuh-agentd\"", "comm=\"wazuh-logcollec\""] },
+    "condition": "keywords and not filter"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0005"], "name": ["Defense Evasion"] },
+    "technique": { "id": ["T1070"], "name": ["Indicator Removal"] },
+    "subtechnique": { "id": ["T1070.002"], "name": ["Clear Linux or Mac System Logs"] }
+  }
+}
