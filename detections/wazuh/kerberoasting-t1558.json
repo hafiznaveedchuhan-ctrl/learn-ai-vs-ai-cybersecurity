@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "title": "Kerberoasting: service-ticket request flood / weak encryption",
+    "author": "Valmora SOC (step 17)",
+    "description": "One account requests Kerberos service tickets (TGS-REQ) for many distinct service SPNs in a short window, or requests RC4 (etype 23) tickets in an AES-only domain. That is how an attacker harvests service tickets to crack offline: ATT&CK T1558.003 Kerberoasting.",
+    "references": ["https://attack.mitre.org/techniques/T1558/003/"]
+  },
+  "sigma_id": "valmora-kerberoasting-t1558",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab", "service": "kerberos" },
+  "detection": {
+    "tgs": { "keywords": ["TGS-REQ", "TGS_REQ", "service ticket"] },
+    "weak_etype": { "keywords": ["etype 23", "rc4-hmac", "RC4_HMAC"] },
+    "flood": "tgs | count(service.name) by user.name > 10",
+    "condition": "tgs and (weak_etype or flood)",
+    "timeframe": "10m"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0006"], "name": ["Credential Access"] },
+    "technique": { "id": ["T1558.003"], "name": ["Steal or Forge Kerberos Tickets: Kerberoasting"] }
+  }
+}
