@@ -1,0 +1,12 @@
+{
+  "name": "sentinel-night",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sentinel night-shift triage: three outcomes, proposal-only workflow, allow-listed bridge (step 31).",
+  "scripts": {
+    "triage": "node --experimental-strip-types test/run.ts",
+    "lab": "node --experimental-strip-types test/lab/night-shift.ts",
+    "test": "node --experimental-strip-types --test test/night.test.ts"
+  }
+}
