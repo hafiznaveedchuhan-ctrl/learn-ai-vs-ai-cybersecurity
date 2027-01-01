@@ -1,0 +1,13 @@
+{
+  "name": "valmora-triage",
+  "private": true,
+  "type": "module",
+  "description": "Step 15: group nmap and Nuclei findings by service and CVE, then rank them by real exposure.",
+  "scripts": {
+    "triage": "node --experimental-strip-types triage.ts",
+    "test": "node --experimental-strip-types --test"
+  },
+  "dependencies": {
+    "fast-xml-parser": "4.5.0"
+  }
+}
