@@ -1,0 +1,14 @@
+# Step 22: weak, supplementary network signs of an AI attack agent (ARTEX/AOF family).
+# These key on self-reported strings, which an attacker changes freely, so they are a floor that
+# supplements the behaviour rules (detections/wazuh/ai-agent-*.json), never a substitute. Lab only,
+# sids in the local 1,000,000 range. Loaded by Suricata on hq-rtr.
+
+# FBI FLASH-20261113-001: user agents containing "artex", or claiming to be "authorized" or a
+# "security-scan". Easy to spoof — see the note below.
+alert http any any -> $HOME_NET any (msg:"VALMORA AI-agent sign (weak): ARTEX/authorized/security-scan User-Agent"; flow:to_server,established; http.user_agent; pcre:"/artex|authorized|security[-_ ]?scan/i"; classtype:attempted-recon; sid:1000221; rev:1; metadata:confidence low, supplements behaviour-rules;)
+
+# WHY THIS IS WEAK: the User-Agent is attacker-controlled. A single flag flip makes ARTEX send a
+# normal browser UA, and this rule goes silent. It only catches a careless or default-config operator.
+# The behaviour rules (breadth-and-speed, rewrite-and-retry, fast-credential-use, model-API egress)
+# key on what the agent DOES, which it cannot turn off, so those carry the detection; this one is a
+# cheap extra that costs almost nothing to keep.
