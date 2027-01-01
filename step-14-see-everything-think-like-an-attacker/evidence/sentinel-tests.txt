@@ -1,0 +1,79 @@
+# sentinel: npm test (architecture check + vitest in workerd, local throwaway Postgres), 2027-01-01
+> node scripts/check-architecture.ts && vitest run
+Architecture check passed: 30 files in src/, only src/tenant.ts imports a database driver.
+ Test Files  14 passed (14)
+      Tests  207 passed (207)
+
+# npm run typecheck: exit 0
+
+
+# the new bridge tests and the cross-tenant suite (vitest --reporter=verbose)
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: list_cases counts only its own cases 15ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: list_cases counts only its own cases 12ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: list_cases counts only its own cases 18ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: search_cases finds none of the other company's titles 55ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: search_cases finds none of the other company's titles 51ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: search_cases finds none of the other company's titles 50ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing 70ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing 73ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing 62ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them 54ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them 54ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them 52ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > no approval of the other company's proposal by guessing its number 64ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case 52ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as approver: the other company's alerts can't be explained or filed as a case 54ms
+ ✓ tests/cross-tenant/tools.test.ts > Northwind Test attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case 56ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: list_cases counts only its own cases 11ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: list_cases counts only its own cases 9ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: list_cases counts only its own cases 24ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: search_cases finds none of the other company's titles 31ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: search_cases finds none of the other company's titles 28ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: search_cases finds none of the other company's titles 27ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: guessing the other company's case numbers reads nothing and says nothing 41ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: guessing the other company's case numbers reads nothing and says nothing 43ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: guessing the other company's case numbers reads nothing and says nothing 41ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: comment, propose and close on the other company's case numbers never reach them 0ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: comment, propose and close on the other company's case numbers never reach them 0ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: comment, propose and close on the other company's case numbers never reach them 0ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > no approval of the other company's proposal by guessing its number 58ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as analyst: the other company's alerts can't be explained or filed as a case 54ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as approver: the other company's alerts can't be explained or filed as a case 56ms
+ ✓ tests/cross-tenant/tools.test.ts > Valmora attacks the other company > as ciso: the other company's alerts can't be explained or filed as a case 50ms
+ ✓ tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Valmora's cases still have only Valmora's comments and proposals 73ms
+ ✓ tests/cross-tenant/tools.test.ts > nothing an outsider did shows up inside > Northwind's cases still have only Northwind's comments and proposals 38ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > is neither superuser nor BYPASSRLS, and can't become one 6ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > can't switch row-level security off 3ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > cases has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > evidence has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > case_comments has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > proposals has row-level security enabled and forced 0ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > policies has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > audit_log has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > the Worker's own login > alerts has row-level security enabled and forced 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > cases shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > evidence shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > case_comments shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > proposals shows 0 rows 0ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > policies shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > audit_log shows 0 rows 0ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > alerts shows 0 rows 1ms
+ ✓ tests/cross-tenant/database.test.ts > with no company set, nothing at all > an insert without a company is refused 1ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't read a Valmora case even by its internal id 7ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't count Valmora's cases 6ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't update or close a Valmora case 12ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't write a row in Valmora's name 6ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't move one of its own cases over to Valmora 7ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't file an alert onto a Valmora case, even knowing its id (step 12) 8ms
+ ✓ tests/cross-tenant/database.test.ts > set to Northwind Test, Valmora's rows are out of reach > can't hang a comment on a Valmora case, even knowing its id 6ms
+ ✓ tests/cross-tenant/database.test.ts > a reused connection never carries a company into the next request > set_config(..., true) ends with the transaction 7ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > basic: TypeScript agrees with Go 2ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > empty body: TypeScript agrees with Go 1ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > unicode and newline: TypeScript agrees with Go 0ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > trailing space matters: TypeScript agrees with Go 0ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > long id: TypeScript agrees with Go 0ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > tampered body (must fail): TypeScript agrees with Go 0ms
+ ✓ test/bridge-signing.test.ts > bridge signing examples (same file as the Go tests) > refuses an old or future timestamp, even with a good signature 1ms
+ ✓ test/bridge-signing.test.ts > POST /ingest from the bridge > accepts a correctly signed finding and queues it 552ms
+ ✓ test/bridge-signing.test.ts > POST /ingest from the bridge > refuses a finding changed after signing, and files nothing 6ms
+ ✓ test/bridge-signing.test.ts > POST /ingest from the bridge > refuses a signature made with another key 3ms

@@ -1,0 +1,27 @@
+=== RUN   TestSigningExamples
+--- PASS: TestSigningExamples (0.00s)
+=== RUN   TestGoodFindings
+--- PASS: TestGoodFindings (0.00s)
+=== RUN   TestHostileFindingsRefused
+--- PASS: TestHostileFindingsRefused (0.00s)
+=== RUN   TestSendRetryNoDuplicates
+--- PASS: TestSendRetryNoDuplicates (0.02s)
+=== RUN   TestQueueIsBounded
+--- PASS: TestQueueIsBounded (0.00s)
+=== RUN   TestRefusedIsNotRetried
+--- PASS: TestRefusedIsNotRetried (0.01s)
+=== RUN   TestNoRedirectsAndHTTPSOnly
+--- PASS: TestNoRedirectsAndHTTPSOnly (0.01s)
+=== RUN   TestBackoffGrowsAndCaps
+--- PASS: TestBackoffGrowsAndCaps (0.00s)
+=== RUN   TestIndexerToSentinel
+--- PASS: TestIndexerToSentinel (0.03s)
+=== RUN   TestIndexerRefusesAnUnknownCertificate
+2027/01/01 10:24:23 http: TLS handshake error from 127.0.0.1:52316: remote error: tls: bad certificate
+--- PASS: TestIndexerRefusesAnUnknownCertificate (0.01s)
+=== RUN   TestNoListenerInTheBridge
+--- PASS: TestNoListenerInTheBridge (0.00s)
+PASS
+ok  	valmora.lab/bridge	1.100s
+go vet ./...: no problems
+static build (CGO_ENABLED=0): 7094432 bytes
