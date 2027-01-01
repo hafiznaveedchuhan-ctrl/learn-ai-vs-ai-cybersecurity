@@ -1,0 +1,21 @@
+{
+  "title": "Inbound mail fails SPF/DKIM/DMARC (possible spoof)",
+  "id": "valmora-mail-auth-fail-t1566",
+  "status": "experimental",
+  "description": "Mail received for a Valmora domain that failed SPF, DKIM or DMARC. A spoof of valmora.lab is the high-value case; the phishing-triage tool blocks these. Tune out known-broken legitimate senders during the DMARC monitor phase before moving to reject.",
+  "references": ["https://attack.mitre.org/techniques/T1566/", "https://dmarc.org/overview/"],
+  "tags": ["attack.initial-access", "attack.t1566", "attack.t1566.001"],
+  "logsource": { "product": "postfix", "service": "mail" },
+  "detection": {
+    "selection_authresult": {
+      "authentication_results|contains": ["dmarc=fail", "spf=fail", "dkim=fail"]
+    },
+    "selection_ourdomain": {
+      "header_from|endswith": "valmora.lab"
+    },
+    "condition": "selection_authresult and selection_ourdomain"
+  },
+  "fields": ["header_from", "envelope_from", "client_address", "authentication_results"],
+  "falsepositives": ["A legitimate sender not yet SPF-listed or DKIM-signing during the DMARC monitor phase"],
+  "level": "high"
+}
