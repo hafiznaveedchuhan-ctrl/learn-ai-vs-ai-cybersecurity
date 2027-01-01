@@ -14,6 +14,21 @@ The most common attack on AI workers is the simplest: write instructions into te
 
 ## Learn first
 
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 39, Prompt Injection and Too Much Power**
+  - [39.1 An Order in the Text](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/an-order-in-the-text/)
+  - [39.2 Talking It Round](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/talking-it-round/)
+  - [39.3 Too Much Power](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/too-much-power/)
+  - [39.4 Whose Fault Is the Answer?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/whose-fault-is-the-answer/)
+  - [39.5 Reading the Evidence](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/injection-and-too-much-power/reading-the-evidence/)
+- **Chapter 41, Controls at the Model and the Gate**
+  - [41.1 The Guard Beside the Model](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/the-guard-beside-the-model/)
+
+**Helps too, and can wait:** [41.4 From the Wish to the Control](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/from-the-wish-to-the-control/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): prompt injection, layers of defence, least privilege, hooks and failing closed
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): the authority envelope: the line a tricked worker still can't cross
 

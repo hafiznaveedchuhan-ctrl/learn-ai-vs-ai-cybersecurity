@@ -14,7 +14,14 @@
 
 **Step 20.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 15 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 30, Walls Inside the Walls**
+  - [30.4 What Is This Program Doing?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/what-is-this-program-doing/)
+  - [30.5 Approved Programs Only, and the Lost Laptop](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/approved-programs-and-the-lost-laptop/)
+  - [30.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/what-an-attacker-does/)
+
+**Helps too, and can wait:** [18.5 What Runs on a Computer?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-runs-on-a-computer/).
 
 **Official docs**
 
@@ -25,7 +32,15 @@
 
 **Step 21.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 31, The Doors You Don't Own**
+  - [31.1 Who May Send Email in Your Name?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-doors-you-dont-own/who-may-send-email-in-your-name/)
+  - [31.2 An Employee Reports an Email. What Now?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-doors-you-dont-own/sorting-reported-emails/)
+  - [31.3 Who Is Responsible in the Cloud?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-doors-you-dont-own/who-is-responsible-in-the-cloud/)
+  - [31.4 When a Key Leaks](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-doors-you-dont-own/when-a-key-leaks/)
+  - [31.5 Suppliers and Packages](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-doors-you-dont-own/suppliers-and-packages/)
+  - [31.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-doors-you-dont-own/what-an-attacker-does/)
 
 **Official docs**
 
@@ -37,6 +52,25 @@
 - [OWASP Top 10](https://owasp.org/Top10/): insecure design and vulnerable components
 
 **Step 22.**
+
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 29, What a SOC Does**
+  - [29.1 Who Works in a SOC?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/who-works-in-a-soc/)
+  - [29.2 From Event to Alert to Incident](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/event-alert-incident/)
+  - [29.4 Is This Alert Real?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/is-this-alert-real/)
+- **Chapter 32, Turning an Attack into a Rule**
+  - [32.1 A Rule That Knows Its Attack](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/the-signature/)
+  - [32.2 A Rule for the Unusual](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/unusual-behaviour/)
+  - [32.3 False Alarms and Missed Attacks](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/false-alarms-and-missed-attacks/)
+  - [32.4 Does the Rule Work? Play the Attack Again](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/testing-by-replay/)
+  - [32.5 Hunting: Looking Although No Alarm Rang](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/hunting/)
+  - [32.6 Rules Against Sentinel, Round One](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/rules-against-sentinel/)
+  - [32.7 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/an-attack-into-a-rule/what-an-attacker-does/)
+
+**Helps too, and can wait:** [29.5 Where Does Sentinel Fit?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/where-sentinel-fits/), [29.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/what-an-attacker-does/), [35.7 The Verdict of the Experiment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-verdict/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/): evals: measuring a worker against a labelled set with a threshold
 

@@ -14,6 +14,27 @@
 
 **Step 14.**
 
+**Read in the book first** (about 35 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 4, How an Autonomous Attack Unfolds**
+  - [4.4 The Stages of an Attack](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/stages-of-an-attack/)
+  - [4.5 A Planner and Its Workers](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/planner-and-workers/)
+- **Chapter 19, What a Defender Must Know**
+  - [19.3 Logs That Can Be Trusted](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/logs-you-can-trust/)
+  - [19.4 Many Formats, One Shape, and No Blind Trust in Data](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/many-formats-one-shape/)
+  - [19.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/what-an-attacker-does/)
+- **Chapter 20, Can You Read What Your Agent Wrote?**
+  - [20.5 Many Things at Once, and a Time Limit](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/many-things-at-once/)
+  - [20.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/what-an-attacker-does/)
+- **Chapter 21, The Defender's Tools**
+  - [21.5 A Bridge into a Client's Own Network](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/a-bridge-into-the-network/)
+- **Chapter 29, What a SOC Does**
+  - [29.3 Which Tool Sees What?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/which-tool-sees-what/)
+
+**Helps too, and can wait:** [4.7 What an AI Attacker Hides, and What It Leaves Behind](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/hides-and-leaves-behind/), [20.1 One Job in Two Languages](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/one-job-in-two-languages/), [21.1 Where AI Helps, and Where a Plain Tool Is Better](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/where-ai-helps/), [29.1 Who Works in a SOC?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/who-works-in-a-soc/), [29.2 From Event to Alert to Incident](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/event-alert-incident/), [29.4 Is This Alert Real?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/is-this-alert-real/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): what Sentinel may do alone, and what needs a person
 
 **Official docs**
@@ -26,7 +47,30 @@
 
 **Step 15.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 2, Getting Started: Your Workbench, OpenCode**
+  - [2.11 Choose a Model for Security Work](https://aicybersecurity.panaversity.org/docs/getting-started/a-model-for-security-work/)
+- **Chapter 24, Red, Blue and Purple**
+  - [24.1 Two Teams, One Table](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/two-teams/)
+  - [24.3 The Scope: What You May Touch, When, and How Far](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/the-scope/)
+- **Chapter 25, Raider and the Machine Attacker**
+  - [25.1 A Scanner, a Script or an Agent?](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/scanner-script-or-agent/)
+  - [25.2 What Public Reports Say, and What They Leave Out](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/reading-the-reports/)
+  - [25.3 What Does ARTEX Really Do? Old Techniques, New Speed](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/what-artex-does/)
+  - [25.4 How Raider Works: a Planner, Its Workers and a Memory](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/how-raider-works/)
+  - [25.5 Limits in the Code, Not in the Prompt](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/limits-in-the-code/)
+  - [25.6 Did It Really Find It? Claims and Proof](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/claims-and-proof/)
+  - [25.7 What the Defender Sees](https://aicybersecurity.panaversity.org/docs/attacking-safely/raider-and-the-machine-attacker/what-the-defender-sees/)
+- **Chapter 26, Finding Weak Points**
+  - [26.1 What Can the World See of Us?](https://aicybersecurity.panaversity.org/docs/attacking-safely/finding-weak-points/what-the-world-sees/)
+  - [26.2 Looking and Touching: Passive and Active Checks](https://aicybersecurity.panaversity.org/docs/attacking-safely/finding-weak-points/looking-and-touching/)
+  - [26.3 From an Open Door to a Known Flaw: CVE and CVSS](https://aicybersecurity.panaversity.org/docs/attacking-safely/finding-weak-points/doors-versions-and-flaws/)
+  - [26.4 What Do We Fix First?](https://aicybersecurity.panaversity.org/docs/attacking-safely/finding-weak-points/what-to-fix-first/)
+  - [26.5 Fix It, Work Around It or Accept It, Then Scan Again](https://aicybersecurity.panaversity.org/docs/attacking-safely/finding-weak-points/fix-accept-scan-again/)
+  - [26.6 What the Defender Sees](https://aicybersecurity.panaversity.org/docs/attacking-safely/finding-weak-points/what-the-defender-sees/)
+
+**Helps too, and can wait:** [4.7 What an AI Attacker Hides, and What It Leaves Behind](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/hides-and-leaves-behind/), [20.5 Many Things at Once, and a Time Limit](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/many-things-at-once/).
 
 **Official docs**
 
@@ -36,10 +80,20 @@
 - [CVSS v4.0 specification (FIRST)](https://www.first.org/cvss/v4-0/): how to score a finding's severity
 - [Metasploit documentation](https://docs.metasploit.com/): a safe, known exploit against your own unpatched lab service
 - [Neon documentation](https://neon.com/docs): where Raider's asset and exploration graphs live
+- [A Tour of Go](https://go.dev/tour/): enough Go to read your Raider; you did the Basics section in step 14
 
 **Step 16.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.7 How a Web Application and Its API Work](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/web-application-and-api/)
+- **Chapter 27, Web Applications, Passwords and the Directory**
+  - [27.1 When Data Becomes a Command: Injection](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/data-becomes-a-command/)
+  - [27.2 Seeing Another Customer's Data: Broken Access Control](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/another-customers-data/)
+  - [27.3 A Page That Runs a Stranger's Code: Cross-Site Scripting](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/strangers-code/)
+  - [27.4 Fix the Code, and Buy Time with a Filter](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/fix-and-filter/)
+  - [27.8 What the Defender Sees](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/what-the-defender-sees/)
 
 **Official docs**
 

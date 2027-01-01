@@ -14,6 +14,19 @@ Attacks on AI workers don't only come through today's ticket. They come through 
 
 ## Learn first
 
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 40, Poisoned Memory, Tools and Models**
+  - [40.1 Who Taught It That?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/who-taught-it-that/)
+  - [40.2 A Door That Nobody Sees](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/a-door-nobody-sees/)
+  - [40.3 Everything That Came in a Box](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/everything-that-came-in-a-box/)
+  - [40.4 What Somebody Can Take Out](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/what-somebody-can-take-out/)
+  - [40.6 Which Control Helps Now?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/which-control-now/)
+
+**Helps too, and can wait:** [40.5 Slow and Expensive on Purpose](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/slow-and-expensive-on-purpose/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 31: Self-Improving AI Workers](https://agentfactory.panaversity.org/building-ai-workers/self-improving-ai-workers/): governed learning: how a worker improves without being poisoned
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): layers of defence around tools
 

@@ -14,6 +14,21 @@ Sentinel becomes a product that serves companies. People sign in with Better Aut
 
 ## Learn first
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.3 Who Are You, and What May You Do?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/who-are-you/)
+  - [18.4 Least Privilege, for People, Programs and Agents](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/least-privilege/)
+- **Chapter 19, What a Defender Must Know**
+  - [19.5 Cases, Evidence and Walls Between Customers](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/cases-evidence-walls/)
+- **Chapter 23, The Approval Rule**
+  - [23.3 Who May Say Yes, and for How Long?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/who-may-say-yes/)
+  - [23.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/what-an-attacker-does/)
+
+**Helps too, and can wait:** [18.7 How a Web Application and Its API Work](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/web-application-and-api/), [19.3 Logs That Can Be Trusted](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/logs-you-can-trust/), [23.2 A Request That a Person Can Judge](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/a-request-a-person-can-judge/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/): OAuth, token audience and the confused deputy
 - [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/): row-level security and per-transaction company context
 

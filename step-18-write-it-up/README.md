@@ -16,7 +16,15 @@ A test nobody can read is worth nothing. You turn milestone 3's findings into a 
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 28, A Report That Gets Things Fixed**
+  - [28.1 What Makes a Finding?](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/what-makes-a-finding/)
+  - [28.2 How Bad Is It, in the Client's Words?](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/how-bad-is-it/)
+  - [28.3 One Page for the Leaders](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/one-page-for-the-leaders/)
+  - [28.4 When AI Writes the Summary](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/when-ai-writes-the-summary/)
+  - [28.5 The Retest](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/the-retest/)
+  - [28.6 Telling a Stranger About Their Flaw](https://aicybersecurity.panaversity.org/docs/attacking-safely/a-report-that-gets-things-fixed/telling-a-stranger/)
 
 **Official docs**
 

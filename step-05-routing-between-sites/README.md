@@ -14,7 +14,22 @@ You join head office and the branches into one network. You start with static ro
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 11, Routing**
+  - [11.1 Reading a Routing Table](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/reading-a-routing-table/)
+  - [11.2 Which Route Wins?](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/which-route-wins/)
+  - [11.3 Network Routes, Host Routes and the Default Route](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/static-routes/)
+  - [11.4 A Spare Route: Floating Static](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/floating-static/)
+  - [11.5 The Same in IPv6, and Finding a Route Fault](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/ipv6-routes-and-faults/)
+  - [11.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routing/what-an-attacker-does/)
+- **Chapter 12, Routers That Talk to Each Other**
+  - [12.1 What OSPF Shares, and the Router ID](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/what-ospf-shares/)
+  - [12.2 Neighbours, and Why They Fail](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/neighbours/)
+  - [12.3 Point-to-Point Links, and Choosing the DR and BDR](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/dr-and-bdr/)
+  - [12.4 OSPFv3 for IPv6](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/ospfv3/)
+  - [12.5 Two Gateways That Look Like One](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/hsrp-and-vrrp/)
+  - [12.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/routers-that-talk/what-an-attacker-does/)
 
 **Official docs**
 

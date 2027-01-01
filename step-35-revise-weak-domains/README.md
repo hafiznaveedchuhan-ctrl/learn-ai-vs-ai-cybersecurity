@@ -14,7 +14,11 @@ You revise the way an engineer does: by fixing things that break. For each weak 
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 10 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 46, Three Exams, One Preparation**
+  - [46.2 A Study Plan Built on Your Weak Areas](https://aicybersecurity.panaversity.org/docs/proving-it/three-exams-one-preparation/a-plan-from-your-weak-areas/)
+- Then the lessons of your weak topics: the [exam map](https://aicybersecurity.panaversity.org/docs/exam-map/) names them for every topic
 
 **Official docs**
 

@@ -86,7 +86,8 @@ Codex is optional ([how the agent drives tools](how-the-agent-drives-tools.md#ot
 
 | Command | What it does |
 | --- | --- |
-| `lab/up.sh` (`--servers` from step 13, `--soc` for Wazuh from step 14) | Starts the lab |
+| `lab/up.sh` (`--servers` in step 1 and from step 13, `--soc` for Wazuh from step 14) | Starts the lab |
+| `lab/up.sh --restart <device>` | Restarts one device and keeps its cables, which `docker restart` would unplug |
 | `lab/status.sh` | Shows what is running, and the lab's memory use |
 | `lab/down.sh` | The emergency stop: tears the lab down in seconds |
 | `docker exec clab-valmora-<device> ...` | Runs a command on one lab device; attack tools only on `clab-valmora-kali` |

@@ -14,7 +14,18 @@ You design the addresses for a bank with a head office and forty branches, in IP
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 40 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 7, Addresses and Subnets**
+  - [7.1 Counting in Binary and Hexadecimal](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/binary-and-hexadecimal/)
+  - [7.2 An IPv4 Address, Its Mask, and Public and Private Ranges](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/ipv4-address-and-mask/)
+  - [7.3 Near or Far? The Default Gateway and ARP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/near-or-far/)
+  - [7.4 Dividing a Network: Subnets of the Right Size](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/dividing-a-network/)
+  - [7.5 Subnetting at Exam Speed](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/subnetting-at-exam-speed/)
+  - [7.6 IPv6 Addresses, Prefixes and Neighbours](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/ipv6-addresses/)
+  - [7.7 How a Device Gets an IPv6 Address, and Modified EUI-64](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/how-a-device-gets-ipv6/)
+  - [7.8 Finding an Address Fault](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/finding-an-address-fault/)
+  - [7.9 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/addresses-and-subnets/what-an-attacker-does/)
 
 **Official docs**
 

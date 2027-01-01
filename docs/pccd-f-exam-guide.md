@@ -41,16 +41,16 @@ You may sit the papers on the same day or apart, in either order. Your PCCD-F sc
 
 ## Read in the book
 
-The book, [AI vs. AI: Learn Cyber Security in the Age of AI Attackers](https://aicybersecurity.panaversity.org), explains the ideas behind both papers. The last column of each blueprint names its chapters. Chapters in *italics* aren't written yet, and the others are published one by one, after a person has checked them. Until a chapter is out, the step pages are enough. The book also has an exam map, which goes down to the single lesson, and a practice exam of 40 questions for Paper N. None of its questions is in the four mocks below.
+The book, [AI vs. AI: Learn Cyber Security in the Age of AI Attackers](https://aicybersecurity.panaversity.org), explains the ideas behind both papers. The last column of each blueprint names its chapters. The book also has an [exam map](https://aicybersecurity.panaversity.org/docs/exam-map/), which goes down to the single lesson, a practice exam of 40 questions for each paper ([Paper N](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/practice-exam/), [Paper S](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/practice-exam/)), and [its own copy of this guide](https://aicybersecurity.panaversity.org/docs/pccd-f-exam-guide/) with the four mocks below. None of the 80 practice exam questions is in the mocks.
 
 ## Paper S blueprint
 
 | Domain | Mirrors SecAI+ domain | Questions | Minimum to pass (60%) | Main steps | Book chapters |
 | --- | --- | --- | --- | --- | --- |
-| S1 | 1. Basic AI concepts related to cybersecurity | 10 | 6 | 14, 23, 25 | 4, 22, 23, *36 to 38* |
-| S2 | 2. Securing AI systems | 24 | 15 | 10, 11, 21, 23 to 27, 31 | 18, 19, 21, *38 to 43* |
-| S3 | 3. AI-assisted security | 14 | 9 | 10, 12, 14 to 16, 18, 20 to 22, 27, 29, 31, 32 | 3 to 5, 21 to 23, *Parts 4 to 6* |
-| S4 | 4. AI governance, risk and compliance | 12 | 8 | 00, 7, 26, 30, 32 | *44, 45* |
+| S1 | 1. Basic AI concepts related to cybersecurity | 10 | 6 | 14, 23, 25 | 4, 22, 23, 36 to 38 |
+| S2 | 2. Securing AI systems | 24 | 15 | 10, 11, 21, 23 to 27, 31 | 18, 19, 21, 38 to 43 |
+| S3 | 3. AI-assisted security | 14 | 9 | 10, 12, 14 to 16, 18, 20 to 22, 27, 29, 31, 32 | 3, 4, 21 to 23, 25 to 29, 31 to 35, 43 |
+| S4 | 4. AI governance, risk and compliance | 12 | 8 | 00, 7, 26, 30, 32 | 44, 45 |
 
 The question counts follow the outside exams' published weights: CCNA v2.0's five domains and SecAI+'s 17, 40, 24 and 19 percent. The step 33 capstone touches every domain. The [certification map](certification-map.md) shows every step's domains, and step 34 asks you to map each domain to the files in your own fork that show it. Step 28's bank-fraud work maps to neither outside exam; it is bootcamp only.
 

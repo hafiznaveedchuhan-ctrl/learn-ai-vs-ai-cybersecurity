@@ -16,7 +16,15 @@ You stop an attacker who is already inside from reaching the money. You turn the
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 30, Walls Inside the Walls**
+  - [30.1 Why Isn't One Wall Enough?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/why-one-wall-isnt-enough/)
+  - [30.2 Zones, Closed by Default](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/zones-closed-by-default/)
+  - [30.3 Zero Trust: Being Inside Proves Nothing](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/zero-trust/)
+  - [30.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/what-an-attacker-does/)
+
+**Helps too, and can wait:** [15.1 Access Lists: Standard and Extended, by Number and by Name](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/access-lists/), [18.4 Least Privilege, for People, Programs and Agents](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/least-privilege/).
 
 **Official docs**
 

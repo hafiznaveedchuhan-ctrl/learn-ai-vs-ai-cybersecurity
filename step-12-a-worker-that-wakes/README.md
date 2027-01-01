@@ -16,6 +16,20 @@ Sentinel stops being something you ask and becomes something that watches. Alert
 
 ## Learn first
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 22, A Worker That Watches Every Hour**
+  - [22.1 What Wakes a Worker?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/what-wakes-a-worker/)
+  - [22.2 When the Same Alert Comes Twice, or the Worker Falls Over](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/twice-or-half-done/)
+  - [22.3 What It Costs, and How It Stops](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/cost-and-stop/)
+  - [22.4 Low-Code, No-Code or a Script?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/low-code-no-code-or-a-script/)
+  - [22.5 Who Watches the Watcher?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/who-watches-the-watcher/)
+  - [22.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/what-an-attacker-does/)
+
+**Helps too, and can wait:** [23.1 Which Actions Need a Person?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/which-actions-need-a-person/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/): agent harnesses, and how a worker runs a loop with tools
 
 **Official docs**

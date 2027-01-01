@@ -16,6 +16,19 @@ You do the whole bootcamp again, for a new client, on your own. You choose a sec
 
 ## Learn first
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 35, When It Happens**
+  - [35.7 The Verdict of the Experiment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-verdict/)
+- **Chapter 47, Work in AI-Driven Defence**
+  - [47.4 The First Client: The Offer and the Scope](https://aicybersecurity.panaversity.org/docs/proving-it/work-in-ai-driven-defence/the-first-client/)
+  - [47.5 Price, Contract and Handover](https://aicybersecurity.panaversity.org/docs/proving-it/work-in-ai-driven-defence/price-contract-handover/)
+  - [47.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/proving-it/work-in-ai-driven-defence/what-an-attacker-does/)
+
+**Helps too, and can wait:** [47.1 The Jobs, and What Changes When AI Looks First](https://aicybersecurity.panaversity.org/docs/proving-it/work-in-ai-driven-defence/the-jobs/), [47.2 A Portfolio That Somebody Can Check](https://aicybersecurity.panaversity.org/docs/proving-it/work-in-ai-driven-defence/a-portfolio/), [47.3 The CV and the Interview, in Honest Words](https://aicybersecurity.panaversity.org/docs/proving-it/work-in-ai-driven-defence/cv-and-interview/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): the authority envelope you set for a new client
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): governance and data protection for the client
 - [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/): the evidence that Sentinel works for them

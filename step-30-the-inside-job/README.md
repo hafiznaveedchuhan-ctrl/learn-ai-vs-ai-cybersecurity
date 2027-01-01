@@ -16,6 +16,17 @@ Some of the most damaging breaches need help from inside, and the Bank of Khyber
 
 ## Learn first
 
+**Read in the book first** (about 10 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 23, The Approval Rule**
+  - [23.3 Who May Say Yes, and for How Long?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/who-may-say-yes/)
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.5 The Inside Job](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/the-inside-job/)
+
+**Helps too, and can wait:** [23.1 Which Actions Need a Person?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/which-actions-need-a-person/), [33.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/what-an-attacker-does/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): an authority envelope for staff as well as workers
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): governance: who may do what, and who checks
 

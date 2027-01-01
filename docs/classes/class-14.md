@@ -12,6 +12,29 @@
 
 **Step 31.**
 
+**Read in the book first** (about 50 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 5, Speed Decides**
+  - [5.2 What a Machine May Do Before a Person Looks](https://aicybersecurity.panaversity.org/docs/the-new-threat/speed-decides/before-a-person-looks/)
+- **Chapter 23, The Approval Rule**
+  - [23.1 Which Actions Need a Person?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/which-actions-need-a-person/)
+  - [23.2 A Request That a Person Can Judge](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/a-request-a-person-can-judge/)
+  - [23.4 What AI May Check in an Approval, and What It May Not](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/what-ai-may-check/)
+  - [23.5 Making the Change, and Taking It Back](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/making-the-change/)
+- **Chapter 29, What a SOC Does**
+  - [29.5 Where Does Sentinel Fit?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/what-a-soc-does/where-sentinel-fits/)
+- **Chapter 34, The Night Shift**
+  - [34.1 Alone at Three in the Morning](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-night-shift/alone-at-three/)
+  - [34.2 One Incident, Step by Step](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-night-shift/one-incident-step-by-step/)
+  - [34.3 \"I Don't Know\"](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-night-shift/i-dont-know/)
+  - [34.4 The Morning Handover](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-night-shift/the-morning-handover/)
+  - [34.5 Round Two of the Experiment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-night-shift/round-two/)
+  - [34.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-night-shift/what-an-attacker-does/)
+
+**Helps too, and can wait:** [5.1 The Attacker's Clock and the Defender's Clock](https://aicybersecurity.panaversity.org/docs/the-new-threat/speed-decides/two-clocks/), [5.3 \"Only AI Can Defend Against AI\": How to Test It](https://aicybersecurity.panaversity.org/docs/the-new-threat/speed-decides/only-ai/), [22.5 Who Watches the Watcher?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/a-worker-that-watches-every-hour/who-watches-the-watcher/), [23.3 Who May Say Yes, and for How Long?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/who-may-say-yes/), [23.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/what-an-attacker-does/), [35.7 The Verdict of the Experiment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-verdict/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/): scoring Sentinel on a labelled set with a threshold
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): Sentinel itself as a target: untrusted log text, fail closed
 - [Chapter 22: Agent SDKs](https://agentfactory.panaversity.org/building-ai-workers/agent-sdks/): the harness running the night shift
@@ -25,6 +48,30 @@
 - [MCP elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation): approval by elicitation in the AI client you use
 
 **Step 32.**
+
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 35, When It Happens**
+  - [35.1 The First Hour](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-first-hour/)
+  - [35.2 Evidence](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/evidence/)
+  - [35.3 The Ticket and the Timeline](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/ticket-and-timeline/)
+  - [35.4 Back to Work, and the Kill Switch](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/back-to-work/)
+  - [35.5 An Honest Public Notice](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/an-honest-notice/)
+  - [35.6 A Review Without Blame](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/a-review-without-blame/)
+- **Chapter 44, Who Answers for the AI?**
+  - [44.1 Rules That Somebody Can Follow](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/rules-that-somebody-can-follow/)
+  - [44.2 Ten Roles, and Who Answers](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/ten-roles/)
+  - [44.3 The Tools That Nobody Approved](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/the-tools-nobody-approved/)
+  - [44.4 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/what-an-attacker-does/)
+- **Chapter 45, The Risks and the Rules**
+  - [45.1 What Does Responsible Mean?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/what-does-responsible-mean/)
+  - [45.4 The EU AI Act](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/the-eu-ai-act/)
+  - [45.5 Three Frames: NIST, ISO and OECD](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/three-frames/)
+  - [45.6 Somebody Else's Model](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/somebody-elses-model/)
+
+**Helps too, and can wait:** [35.7 The Verdict of the Experiment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-verdict/), [45.2 Privacy and Noise](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/privacy-and-noise/), [45.3 Whose Is It, and Who Looks Bad?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/whose-is-it-and-who-looks-bad/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/): handling an incident and running the post-mortem
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): the first hour after data goes where it should not

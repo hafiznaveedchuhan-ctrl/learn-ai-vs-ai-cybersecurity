@@ -16,7 +16,15 @@ You take on the two things attackers want most: passwords and the directory that
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.6 One Directory for the Whole Company](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/one-directory/)
+- **Chapter 27, Web Applications, Passwords and the Directory**
+  - [27.5 How Passwords Are Guessed, Stolen and Stored](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/passwords/)
+  - [27.6 Second Factors and Passkeys: Which Attack Does Each One Stop?](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/second-factors/)
+  - [27.7 From One Weak Account to the Whole Company](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/one-weak-account/)
+  - [27.8 What the Defender Sees](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/what-the-defender-sees/)
 
 **Official docs**
 

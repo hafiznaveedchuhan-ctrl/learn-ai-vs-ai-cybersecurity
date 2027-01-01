@@ -12,7 +12,19 @@ Now the bank gets its servers. You start the ready-made Valmora HQ lab (a Samba 
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.1 What Are We Protecting?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-are-we-protecting/)
+  - [18.2 Threat, Weakness and Risk](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/threat-weakness-risk/)
+  - [18.5 What Runs on a Computer?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-runs-on-a-computer/)
+  - [18.6 One Directory for the Whole Company](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/one-directory/)
+  - [18.8 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-an-attacker-does/)
+- **Chapter 19, What a Defender Must Know**
+  - [19.1 The List of Everything You Own](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/the-list-of-everything/)
+  - [19.2 Hardening and Updates](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/hardening-and-updates/)
+
+**Helps too, and can wait:** [18.7 How a Web Application and Its API Work](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/web-application-and-api/).
 
 **Official docs**
 

@@ -12,7 +12,11 @@ You learn the three exams the way you learned Valmora's network: by mapping them
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 10 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 46, Three Exams, One Preparation**
+  - [46.1 The Three Blueprints Side by Side](https://aicybersecurity.panaversity.org/docs/proving-it/three-exams-one-preparation/three-blueprints/)
+  - [46.3 The Question Forms, and How to Read a Case](https://aicybersecurity.panaversity.org/docs/proving-it/three-exams-one-preparation/reading-a-case/)
 
 **Official docs**
 

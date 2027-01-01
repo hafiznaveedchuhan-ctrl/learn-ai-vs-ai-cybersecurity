@@ -14,6 +14,17 @@ Every AI attack from milestone 5 becomes a test that runs on every change. You b
 
 ## Learn first
 
+**Read in the book first** (about 15 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 43, Watching and Testing an AI System**
+  - [43.4 A Test for Every Change](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/a-test-for-every-change/)
+  - [43.5 Your Own Red Team, and a Way Back](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/your-own-red-team-and-a-way-back/)
+  - [43.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/what-an-attacker-does/)
+
+**Helps too, and can wait:** [36.5 Is It Any Good?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/how-ai-models-work/is-it-any-good/), [43.3 An Honest Audit](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/an-honest-audit/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 24: Evaluating AI Workers](https://agentfactory.panaversity.org/building-ai-workers/evaluating-ai-workers/): evals with a threshold, and why a failed test outweighs a good grade
 
 **Official docs**

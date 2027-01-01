@@ -14,6 +14,27 @@ An AI worker can leak data in ways a normal app can't: through a link it writes,
 
 ## Learn first
 
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 40, Poisoned Memory, Tools and Models**
+  - [40.5 Slow and Expensive on Purpose](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/poisoned-before-you-begin/slow-and-expensive-on-purpose/)
+- **Chapter 41, Controls at the Model and the Gate**
+  - [41.2 One Gate for Everything](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/one-gate-for-everything/)
+  - [41.3 Who May Do What?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/who-may-do-what/)
+  - [41.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/what-an-attacker-does/)
+- **Chapter 42, Protecting the Data**
+  - [42.1 Three States, Three Locks](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/three-states-three-locks/)
+  - [42.2 A Label, and a Smaller Bag](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/a-label-and-a-smaller-bag/)
+  - [42.3 Covering a Name](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/covering-a-name/)
+  - [42.4 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/protecting-the-data/what-an-attacker-does/)
+- **Chapter 43, Watching and Testing an AI System**
+  - [43.1 What to Write Down](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/what-to-write-down/)
+  - [43.2 Three Meters: Rate, Cost, Confidence](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/three-meters/)
+
+**Helps too, and can wait:** [37.1 Tables, Forms and Free Text](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/three-kinds-of-data/), [37.2 Where Does This Come From?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-data-behind-the-ai/where-does-it-come-from/), [41.4 From the Wish to the Control](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/controls-at-the-gate/from-the-wish-to-the-control/), [43.3 An Honest Audit](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/watching-and-testing/an-honest-audit/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): the first hour after data goes where it should not
 - [Chapter 28: Guardrails and Agent Security](https://agentfactory.panaversity.org/building-ai-workers/guardrails-and-agent-security/): output controls and least privilege
 

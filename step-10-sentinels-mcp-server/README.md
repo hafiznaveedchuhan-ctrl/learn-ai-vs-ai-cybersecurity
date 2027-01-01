@@ -14,6 +14,19 @@ Sentinel gets hands. You build its first tools (read alerts, look up an asset, e
 
 ## Learn first
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 21, The Defender's Tools**
+  - [21.1 Where AI Helps, and Where a Plain Tool Is Better](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/where-ai-helps/)
+  - [21.2 Assistants in the Editor, the Browser, the Command Line and the Chat](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/five-kinds-of-assistant/)
+  - [21.3 What Is an MCP Server?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/mcp-server/)
+  - [21.4 A Tool That a Model Uses Correctly](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/a-good-tool/)
+  - [21.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/what-an-attacker-does/)
+
+**Helps too, and can wait:** [2.9 MCP Servers, Also Called Connectors](https://aicybersecurity.panaversity.org/docs/getting-started/mcp-servers/), [4.2 What Makes It an Agent?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/what-makes-an-agent/), [21.5 A Bridge into a Client's Own Network](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-defenders-tools/a-bridge-into-the-network/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 17: Building Connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/): how MCP servers, tools and descriptions work, and how to design them
 - [Chapter 18: Securing Connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/): why a server with no sign-in is an open door
 

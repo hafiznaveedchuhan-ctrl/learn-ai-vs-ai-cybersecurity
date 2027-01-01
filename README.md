@@ -339,9 +339,15 @@ Here is the kind of thing these checks catch. A sign-in page answers `200 OK` to
 
 ## How you learn: Read, Build, Defend
 
-This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**. **Read** the official docs and the book's chapters on governing and securing AI Workers at home, for understanding. **Build** each step in your own fork, for skill. **Defend** your work, through AI versus AI drills, AI-closed checks, seven recorded defences and grading against a public rubric, for proof that someone else can check. Competence first; the certificate follows.
+This bootcamp is taught with the **[Panaversity AI Learning Framework (PALF): Read, Build, Defend](docs/ai-learning-framework.md)**. **Read** the lessons that the step names in our book at home, for understanding. **Build** each step in your own fork, for skill. **Defend** your work, through AI versus AI drills, AI-closed checks, seven recorded defences and grading against a public rubric, for proof that someone else can check. Competence first; the certificate follows.
 
-The book, *The AI Agent Factory*, covers how to govern and secure AI Workers and the code that runs them, but it has no chapters on networking, servers, directories, endpoints or forensics. So milestones 1 to 4 link official sources (Cisco's CCNA exam topics, MITRE ATT&CK, OWASP, CIS, NIST and each tool's docs), and milestones 5 to 7 link the book. Those missing subjects are in this bootcamp's own new book, [*AI vs. AI: Learn Cyber Security in the Age of AI Attackers*](https://aicybersecurity.panaversity.org), which comes out page by page. The [PCCD-F exam guide](docs/pccd-f-exam-guide.md) says which of its chapters go with each exam domain.
+This bootcamp has its own book, [*AI vs. AI: Learn Cyber Security in the Age of AI Attackers*](https://aicybersecurity.panaversity.org), free to read online. **The two belong together: the book explains, and the bootcamp builds.**
+
+- **From a step to the book.** Every step opens its **Learn first** section with the lessons to read before you start. The book has [the whole list on one page](https://aicybersecurity.panaversity.org/docs/bootcamp-map/).
+- **From the book to a step.** Every lesson and chapter shows, under its title, which topics of CCNA, SecAI+ and PCCD-F it covers, and which steps it prepares.
+- **For the exams.** The book's [exam map](https://aicybersecurity.panaversity.org/docs/exam-map/) names the lessons for every exam topic, and the [PCCD-F exam guide](docs/pccd-f-exam-guide.md) the chapters for every domain.
+
+Where a step builds an AI worker, it also links [*The AI Agent Factory*](https://agentfactory.panaversity.org/), our book on building and governing AI Workers. And every step links the official sources: Cisco's exam topics, MITRE ATT&CK, OWASP, CIS, NIST and each tool's docs.
 
 ## Getting started
 

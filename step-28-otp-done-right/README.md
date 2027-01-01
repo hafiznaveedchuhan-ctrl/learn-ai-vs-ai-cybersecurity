@@ -14,7 +14,12 @@ One-time passwords protect most of the world's bank transfers, and attackers hav
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 5 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.1 A Code for Exactly One Payment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/a-code-for-one-payment/)
+
+**Helps too, and can wait:** [4.6 False Faces and False News](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/false-faces-false-news/), [27.6 Second Factors and Passkeys: Which Attack Does Each One Stop?](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/second-factors/).
 
 **Official docs**
 

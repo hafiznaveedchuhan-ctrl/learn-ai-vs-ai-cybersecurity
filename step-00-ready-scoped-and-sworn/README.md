@@ -14,6 +14,30 @@ Before you touch a single tool, you set up the three things every ethical hacker
 
 ## Learn first
 
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 2, Getting Started: Your Workbench, OpenCode**
+  - [2.1 Meet OpenCode](https://aicybersecurity.panaversity.org/docs/getting-started/meet-opencode/)
+  - [2.2 Choose a Model](https://aicybersecurity.panaversity.org/docs/getting-started/choose-a-model/)
+  - [2.3 Set the Limits First](https://aicybersecurity.panaversity.org/docs/getting-started/set-the-limits-first/)
+  - [2.4 Plan, Then Build](https://aicybersecurity.panaversity.org/docs/getting-started/plan-then-build/)
+  - [2.5 Give It Standing Instructions](https://aicybersecurity.panaversity.org/docs/getting-started/standing-instructions/)
+  - [2.8 A Skill That Checks Your Computer](https://aicybersecurity.panaversity.org/docs/getting-started/a-skill-that-checks-your-computer/)
+  - [2.12 What an Attacker Does With It](https://aicybersecurity.panaversity.org/docs/getting-started/what-an-attacker-does/)
+- **Chapter 24, Red, Blue and Purple**
+  - [24.2 Who Can Give Permission?](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/who-can-give-permission/)
+  - [24.3 The Scope: What You May Touch, When, and How Far](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/the-scope/)
+  - [24.4 A Sealed Lab, and How to Check It](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/a-sealed-lab/)
+  - [24.5 When to Stop, and Whom to Call](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/when-to-stop/)
+  - [24.6 Who Answers When a Test Goes Wrong?](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/who-answers/)
+- **Chapter 48, The Law and Your Word**
+  - [48.1 Permission in Writing](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/permission-in-writing/)
+  - [48.5 Your Word, and the End of the Book](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/your-word/)
+
+**Helps too, and can wait:** [all of Chapter 1, Is Your Own Computer Safe?](https://aicybersecurity.panaversity.org/docs/is-your-computer-safe/overview/), [2.6 Read What Your Agent Wrote](https://aicybersecurity.panaversity.org/docs/getting-started/read-what-your-agent-wrote/), [2.7 Skills](https://aicybersecurity.panaversity.org/docs/getting-started/skills/), [2.10 Commands, Agents and Plugins](https://aicybersecurity.panaversity.org/docs/getting-started/commands-agents-plugins/), [2.11 Choose a Model for Security Work](https://aicybersecurity.panaversity.org/docs/getting-started/a-model-for-security-work/), [all of Chapter 3, The Hackpocalypse, in Plain Words](https://aicybersecurity.panaversity.org/docs/the-new-threat/the-hackpocalypse/overview/), [24.1 Two Teams, One Table](https://aicybersecurity.panaversity.org/docs/attacking-safely/red-blue-and-purple/two-teams/), [48.2 What Computer-Crime Laws Have in Common](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/what-laws-have-in-common/), [48.3 How to Read Your Own Country's Law](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/reading-your-own-law/), [48.4 When You Find Something: Whom to Tell, and What to Keep](https://aicybersecurity.panaversity.org/docs/proving-it/the-law-and-your-word/when-you-find-something/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/): Claude Code's permissions and hooks, the base of the scope guard (tested today in Claude Code)
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): an authority envelope: what an agent may do alone, written down before it acts
 

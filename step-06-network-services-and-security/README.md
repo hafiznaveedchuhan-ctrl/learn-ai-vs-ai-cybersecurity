@@ -14,7 +14,28 @@ You give Valmora the services every network quietly depends on (DHCP, DNS, NAT, 
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 13, The Services Everything Leans On**
+  - [13.1 DHCP: Who Gives Out the Addresses?](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/dhcp/)
+  - [13.2 DNS and Its Records](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/dns/)
+  - [13.3 NAT and PAT](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/nat-and-pat/)
+  - [13.4 The Right Time: NTP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/ntp/)
+  - [13.5 Syslog: Messages, Severity and Facilities](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/syslog/)
+  - [13.6 SNMP: What You Can Ask a Device](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/snmp/)
+  - [13.7 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/services/what-an-attacker-does/)
+- **Chapter 14, Who May Touch the Network?**
+  - [14.2 Moving Files Safely: SCP and SFTP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/moving-files-safely/)
+  - [14.4 False Answers on the Local Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/false-answers/)
+  - [14.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/what-an-attacker-does/)
+- **Chapter 15, What May Pass?**
+  - [15.1 Access Lists: Standard and Extended, by Number and by Name](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/access-lists/)
+  - [15.2 Where a List Goes, and How to Read One](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/where-a-list-goes/)
+  - [15.3 IPsec: The Protocols and the Two Modes](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/ipsec/)
+  - [15.4 VPNs Between Sites and for One Person](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/vpns/)
+  - [15.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/what-may-pass/what-an-attacker-does/)
+
+**Helps too, and can wait:** [14.1 Who May Log In? Local Users and AAA](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/who-may-log-in/), [14.3 Port Security and Storm Control](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/port-security-and-storm-control/).
 
 **Official docs**
 

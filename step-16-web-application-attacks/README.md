@@ -16,7 +16,16 @@ Valmora's website and a practice app teach the web's worst holes: injection, bro
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 18, Security from the Ground Up**
+  - [18.7 How a Web Application and Its API Work](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/web-application-and-api/)
+- **Chapter 27, Web Applications, Passwords and the Directory**
+  - [27.1 When Data Becomes a Command: Injection](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/data-becomes-a-command/)
+  - [27.2 Seeing Another Customer's Data: Broken Access Control](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/another-customers-data/)
+  - [27.3 A Page That Runs a Stranger's Code: Cross-Site Scripting](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/strangers-code/)
+  - [27.4 Fix the Code, and Buy Time with a Filter](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/fix-and-filter/)
+  - [27.8 What the Defender Sees](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/what-the-defender-sees/)
 
 **Official docs**
 

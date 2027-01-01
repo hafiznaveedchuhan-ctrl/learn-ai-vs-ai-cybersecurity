@@ -12,7 +12,15 @@ You sit the mocks under exam conditions: two timed mocks of each PCCD-F paper, w
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 10 minutes, and a few questions at the end of each lesson)
+
+- [Practice exam of Part 2](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/practice-exam/)
+- [Practice exam of Part 6](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/practice-exam/)
+- **Chapter 46, Three Exams, One Preparation**
+  - [46.4 The Clock, With and Without a Way Back](https://aicybersecurity.panaversity.org/docs/proving-it/three-exams-one-preparation/the-clock/)
+  - [46.5 The Last Week, the Exam Day, and After a Fail](https://aicybersecurity.panaversity.org/docs/proving-it/three-exams-one-preparation/the-day-and-after/)
+
+**Helps too, and can wait:** [46.3 The Question Forms, and How to Read a Case](https://aicybersecurity.panaversity.org/docs/proving-it/three-exams-one-preparation/reading-a-case/).
 
 **Official docs**
 

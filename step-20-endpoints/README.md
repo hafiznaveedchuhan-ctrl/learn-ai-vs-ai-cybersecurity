@@ -16,7 +16,14 @@ Desktops and laptops are where staff click, where malware lands and where an att
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 15 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 30, Walls Inside the Walls**
+  - [30.4 What Is This Program Doing?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/what-is-this-program-doing/)
+  - [30.5 Approved Programs Only, and the Lost Laptop](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/approved-programs-and-the-lost-laptop/)
+  - [30.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/walls-inside-the-walls/what-an-attacker-does/)
+
+**Helps too, and can wait:** [18.5 What Runs on a Computer?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/security-from-the-ground-up/what-runs-on-a-computer/).
 
 **Official docs**
 

@@ -14,6 +14,20 @@ You learn just enough TypeScript to build a security worker, and you learn it on
 
 ## Learn first
 
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 19, What a Defender Must Know**
+  - [19.4 Many Formats, One Shape, and No Blind Trust in Data](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/what-a-defender-must-know/many-formats-one-shape/)
+- **Chapter 20, Can You Read What Your Agent Wrote?**
+  - [20.1 One Job in Two Languages](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/one-job-in-two-languages/)
+  - [20.2 What Is in the Box? Types and Structs](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/types-and-structs/)
+  - [20.3 When Something Goes Wrong: Errors](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/errors/)
+  - [20.4 Data from Outside: the Check, Line by Line](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/read-what-your-agent-wrote/data-from-outside/)
+
+**Helps too, and can wait:** [2.6 Read What Your Agent Wrote](https://aicybersecurity.panaversity.org/docs/getting-started/read-what-your-agent-wrote/), [4.1 What Is an AI Model, and How Does It Learn?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/what-is-a-model/), [4.2 What Makes It an Agent?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/what-makes-an-agent/), [4.3 Why Can AI Be Sure and Wrong?](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/sure-and-wrong/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 12: Agentic Coding](https://agentfactory.panaversity.org/building-ai-workers/agentic-coding/): how Claude Code works on a codebase, and the permissions you keep tight
 
 **Official docs**

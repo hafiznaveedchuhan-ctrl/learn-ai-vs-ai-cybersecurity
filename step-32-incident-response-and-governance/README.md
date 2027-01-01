@@ -14,6 +14,30 @@ You run a live incident on Valmora HQ from the first alert to the last report: t
 
 ## Learn first
 
+**Read in the book first** (about 60 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 35, When It Happens**
+  - [35.1 The First Hour](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-first-hour/)
+  - [35.2 Evidence](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/evidence/)
+  - [35.3 The Ticket and the Timeline](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/ticket-and-timeline/)
+  - [35.4 Back to Work, and the Kill Switch](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/back-to-work/)
+  - [35.5 An Honest Public Notice](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/an-honest-notice/)
+  - [35.6 A Review Without Blame](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/a-review-without-blame/)
+- **Chapter 44, Who Answers for the AI?**
+  - [44.1 Rules That Somebody Can Follow](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/rules-that-somebody-can-follow/)
+  - [44.2 Ten Roles, and Who Answers](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/ten-roles/)
+  - [44.3 The Tools That Nobody Approved](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/the-tools-nobody-approved/)
+  - [44.4 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/who-answers-for-the-ai/what-an-attacker-does/)
+- **Chapter 45, The Risks and the Rules**
+  - [45.1 What Does Responsible Mean?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/what-does-responsible-mean/)
+  - [45.4 The EU AI Act](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/the-eu-ai-act/)
+  - [45.5 Three Frames: NIST, ISO and OECD](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/three-frames/)
+  - [45.6 Somebody Else's Model](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/somebody-elses-model/)
+
+**Helps too, and can wait:** [35.7 The Verdict of the Experiment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/when-it-happens/the-verdict/), [45.2 Privacy and Noise](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/privacy-and-noise/), [45.3 Whose Is It, and Who Looks Bad?](https://aicybersecurity.panaversity.org/docs/when-the-ai-is-the-target/the-risks-and-the-rules/whose-is-it-and-who-looks-bad/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 11: When the Worker Goes Wrong](https://agentfactory.panaversity.org/managing-ai-workers/when-the-worker-goes-wrong/): handling an incident and running the post-mortem
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): the first hour after data goes where it should not
 

@@ -16,7 +16,19 @@ You control who gets onto Valmora's network at all. In the lab, staff sign in to
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 25 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 10, Wireless**
+  - [10.1 Radio, Bands and Channels](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/radio-bands-and-channels/)
+  - [10.2 Signal and Interference](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/signal-and-interference/)
+  - [10.3 WPA2, WPA3, and Who May Join](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/who-may-join/)
+  - [10.4 Access Points, Alone and with a Controller](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/access-points-and-controllers/)
+  - [10.5 When a Client Can't Connect](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/when-a-client-cant-connect/)
+  - [10.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/wireless/what-an-attacker-does/)
+- **Chapter 14, Who May Touch the Network?**
+  - [14.3 Port Security and Storm Control](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/port-security-and-storm-control/)
+
+**Helps too, and can wait:** [14.1 Who May Log In? Local Users and AAA](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/who-may-touch-the-network/who-may-log-in/).
 
 **Official docs**
 

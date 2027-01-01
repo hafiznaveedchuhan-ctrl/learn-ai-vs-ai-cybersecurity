@@ -14,7 +14,23 @@ You divide Valmora's network into zones at layer 2: VLANs for staff, servers, AT
 
 ## Learn first
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 45 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 8, Switching**
+  - [8.1 How a Switch Learns, and Where a Broadcast Stops](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/how-a-switch-learns/)
+  - [8.2 VLANs: Several Networks in One Box](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/vlans/)
+  - [8.3 Trunks: Many VLANs on One Cable](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/trunks/)
+  - [8.4 Ports for Phones, Printers, Access Points and Hosts](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/ports-for-devices/)
+  - [8.5 Several Links as One: EtherChannel and LACP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/etherchannel/)
+  - [8.6 From One VLAN to Another: a Router, or a Switch with SVIs](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/between-vlans/)
+  - [8.7 Is the Network Map True? CDP and LLDP](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/is-the-map-true/)
+  - [8.8 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/switching/what-an-attacker-does/)
+- **Chapter 9, Loops and Spanning Tree**
+  - [9.1 Why a Loop Stops a Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/why-a-loop-stops-a-network/)
+  - [9.2 Who Is the Root? Port Roles and the Blocked Port](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/who-is-the-root/)
+  - [9.3 Fast, and for Each VLAN: Rapid PVST+ and PortFast](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/rapid-and-portfast/)
+  - [9.4 Three Guards: BPDU Guard, Root Guard and Loop Guard](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/three-guards/)
+  - [9.5 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/loops-and-spanning-tree/what-an-attacker-does/)
 
 **Official docs**
 

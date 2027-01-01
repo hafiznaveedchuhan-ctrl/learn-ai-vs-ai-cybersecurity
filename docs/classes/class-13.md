@@ -14,7 +14,12 @@
 
 **Step 28.**
 
-> 📚 The book has no chapter on this step's subject (networking, servers, directories and endpoints are outside it), so this step links the official sources instead.
+**Read in the book first** (about 5 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.1 A Code for Exactly One Payment](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/a-code-for-one-payment/)
+
+**Helps too, and can wait:** [4.6 False Faces and False News](https://aicybersecurity.panaversity.org/docs/the-new-threat/how-an-attack-unfolds/false-faces-false-news/), [27.6 Second Factors and Passkeys: Which Attack Does Each One Stop?](https://aicybersecurity.panaversity.org/docs/attacking-safely/web-passwords-and-directory/second-factors/).
 
 **Official docs**
 
@@ -23,6 +28,16 @@
 - [Passkeys (FIDO Alliance)](https://fidoalliance.org/passkeys/): a sign-in that can't be read out over the phone
 
 **Step 29.**
+
+**Read in the book first** (about 20 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.2 Is This Really the Customer?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/signs-of-a-takeover/)
+  - [33.3 Where Does the Money Run To?](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/where-the-money-runs/)
+  - [33.4 Holding a Payment Fairly](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/holding-a-payment-fairly/)
+  - [33.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/what-an-attacker-does/)
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 19: Business Data and Retrieval](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/): queries over business data, here the money-mule query
 
@@ -33,6 +48,17 @@
 - [MITRE ATT&CK](https://attack.mitre.org/): valid-account abuse and its traces
 
 **Step 30.**
+
+**Read in the book first** (about 10 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 23, The Approval Rule**
+  - [23.3 Who May Say Yes, and for How Long?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/who-may-say-yes/)
+- **Chapter 33, The Bank Robbery Pattern**
+  - [33.5 The Inside Job](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/the-inside-job/)
+
+**Helps too, and can wait:** [23.1 Which Actions Need a Person?](https://aicybersecurity.panaversity.org/docs/building-an-ai-defender/the-approval-rule/which-actions-need-a-person/), [33.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/the-soc-that-never-sleeps/the-bank-robbery-pattern/what-an-attacker-does/).
+
+**Go deeper, in *The AI Agent Factory*:**
 
 - [Chapter 7: The Authority Envelope](https://agentfactory.panaversity.org/managing-ai-workers/the-authority-envelope/): an authority envelope for staff as well as workers
 - [Chapter 10: Governance and Responsible Use](https://agentfactory.panaversity.org/managing-ai-workers/governance-and-responsible-use/): governance: who may do what, and who checks

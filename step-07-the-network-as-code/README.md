@@ -14,6 +14,22 @@ You stop changing the network by hand. Every configuration now lives in Git, is 
 
 ## Learn first
 
+**Read in the book first** (about 30 minutes, and a few questions at the end of each lesson)
+
+- **Chapter 2, Getting Started: Your Workbench, OpenCode**
+  - [2.9 MCP Servers, Also Called Connectors](https://aicybersecurity.panaversity.org/docs/getting-started/mcp-servers/)
+- **Chapter 16, The Network as Data**
+  - [16.1 Five Ways to Manage a Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/five-ways-to-manage/)
+  - [16.2 The Network as Code](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/network-as-code/)
+  - [16.3 Ansible: One File, Many Devices](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/ansible/)
+  - [16.4 What an AI Agent May Do in a Network](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/what-an-agent-may-do/)
+  - [16.5 Choosing a Prompt](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/choosing-a-prompt/)
+  - [16.6 What an Attacker Does with It](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/the-network-as-data/what-an-attacker-does/)
+
+**Helps too, and can wait:** [17.6 Checking an AI's Diagnosis](https://aicybersecurity.panaversity.org/docs/networks-for-defenders/troubleshooting/checking-an-ai/).
+
+**Go deeper, in *The AI Agent Factory*:**
+
 - [Chapter 15: Trusting Code in the AI Era](https://agentfactory.panaversity.org/building-ai-workers/code-review/): how to trust code and configs you didn't write: review, tests and checks
 - [Chapter 17: Building Connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/): what an MCP server is, from NetBox's to the ones you will build
 

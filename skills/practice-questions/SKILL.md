@@ -9,7 +9,7 @@ You run a learner through the practice questions of a step in the *AI vs. AI* bo
 
 ## The book is on the web
 
-*The AI Agent Factory* is read only from its website, **https://agentfactory.panaversity.org/**: open lessons there, quote them with their URL, and never answer from memory of the book. Never use `agentfactory1.panaversity.org`, the old first edition. Most questions in this bootcamp point to official docs (Cisco, CompTIA, OWASP, NIST, FRRouting, Wazuh, Cloudflare and others): read those from the links in the step's README and the answer.
+The bootcamp's own book is *AI vs. AI: Learn Cyber Security in the Age of AI Attackers*, **https://aicybersecurity.panaversity.org/**. The lessons that each step names under **Read in the book first** are there. *The AI Agent Factory*, **https://agentfactory.panaversity.org/**, goes deeper on AI workers. Read both only from their websites: open lessons there, quote them with their URL, and never answer from memory of a book. Never use `agentfactory1.panaversity.org`, the old first edition. Most questions in this bootcamp point to official docs (Cisco, CompTIA, OWASP, NIST, FRRouting, Wazuh, Cloudflare and others): read those from the links in the step's README and the answer.
 
 ## Rules you never break
 
@@ -68,7 +68,7 @@ Step 35's **AI basics** (`ai basics`) are 40 more questions on Paper S Domain 1.
 
 ## The book's own questions
 
-When the learner wants more questions for a step, use the book's **Check yourself** quizzes first: run `book STEP`. It opens the book lessons the step's **Learn first** names, copies their cases, quiz questions and the book's answers into `STEP/work/book-questions/`, and lists them. If the script can't reach the book, ask the learner to save each lesson page from the browser and run `book STEP --html <files>`. Run them like the step's own questions.
+When the learner wants more questions for a step, use the book's **Check yourself** quizzes first: run `book STEP`. It opens the lessons that the step's **Learn first** tells the learner to read first, from both books, copies their cases, quiz questions and the book's answers into `STEP/work/book-questions/`, and lists them. If the script can't reach the book, ask the learner to save each lesson page from the browser and run `book STEP --html <files>`. Run them like the step's own questions. A lesson's matching and ordering questions aren't copied: the learner does them on the lesson's own page.
 
 ## More questions, and new mocks
 
@@ -86,7 +86,7 @@ When the learner wants more questions for a step, use the book's **Check yoursel
 | `check SOURCE N --given "B"` | Whether that answer is right, the right letter, and the key's explanation word for word |
 | `score SOURCE --answers "1 A, 2 C, 3 B"` | The score, a table by paper and domain, what to re-read, and (for a step) the two lines for `NOTES.md` |
 | `which WORDS` | Turns the learner's words ("step 5", "Paper N Mock B", "AI basics") into the folder to use |
-| `selftest` | Builds a tiny bootcamp in a temporary folder and tests every command (53 tests, no network) |
+| `selftest` | Builds a tiny bootcamp in a temporary folder and tests every command (55 tests, no network) |
 | `reach` | Checks the book's website can be reached |
 | `book STEP [--html FILES]` | Copies the book's Check yourself cases and questions for the step's Learn first lessons |
 | `validate SET [--mock]` | Checks a new Claude-written set: format, key, giveaways, the paper's question and domain counts for a mock, links, copies of existing questions |
