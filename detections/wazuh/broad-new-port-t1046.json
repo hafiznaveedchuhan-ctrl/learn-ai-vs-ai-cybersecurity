@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "title": "BROAD (noisy, pre-tuning): any connection to a new destination port",
+    "author": "Valmora SOC (step 22)",
+    "description": "The alert-fatigue lesson. This fires on every connection to a destination port not seen before for that host. On a normal day it buries the team (in the bootcamp's test one scan produced 1,900+ alerts). Kept only to show the before/after; replaced by the tuned rule below. Never ship a rule shaped like this.",
+    "references": ["https://attack.mitre.org/techniques/T1046/"]
+  },
+  "sigma_id": "valmora-broad-new-port-t1046",
+  "enabled": false,
+  "status": "deprecated",
+  "level": "low",
+  "logsource": { "product": "valmora-lab", "category": "firewall" },
+  "detection": {
+    "selection": { "event_class": ["connection"], "dst_port_is_new_for_host": true },
+    "condition": "selection"
+  },
+  "mitre": { "tactic": { "id": ["TA0007"], "name": ["Discovery"] }, "technique": { "id": ["T1046"], "name": ["Network Service Discovery"] } },
+  "severity_budget": "blows the budget — tuned to valmora-port-sweep-t1046 below"
+}

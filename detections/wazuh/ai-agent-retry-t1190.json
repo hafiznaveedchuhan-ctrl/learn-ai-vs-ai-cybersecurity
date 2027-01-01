@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "title": "AI attack agent: a failed request rewritten and retried within seconds",
+    "author": "Valmora SOC (step 22)",
+    "description": "The same endpoint returns an error (4xx/5xx or a WAF block) and a changed request to that endpoint from the same source follows within a few seconds, repeatedly. An agent reads the failure and rewrites the payload at machine speed; a human does not iterate this fast. ATT&CK Exploit Public-Facing Application (TA0001, T1190).",
+    "references": ["https://attack.mitre.org/techniques/T1190/", "https://www.ic3.gov/PSA/2026/PSA261205"]
+  },
+  "sigma_id": "valmora-ai-agent-retry-t1190",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab", "category": "webserver" },
+  "detection": {
+    "failed": { "status|gte": 400 },
+    "retry_same_target": { "same": ["src_ip", "dst_host", "url_path"], "body_changed": true },
+    "condition": "failed followed by retry_same_target | count by src_ip >= 4",
+    "timeframe": "30s"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0001"], "name": ["Initial Access"] },
+    "technique": { "id": ["T1190"], "name": ["Exploit Public-Facing Application"] }
+  },
+  "severity_budget": "high — priority lane (design call 3)"
+}

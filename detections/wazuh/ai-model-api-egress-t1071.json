@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "title": "Unexpected outbound call to an AI model API (not Sentinel bridge or support worker)",
+    "author": "Valmora SOC (step 22)",
+    "description": "The FBI's network sign that matters most here: the attacker's agents call an outside model provider from inside the network. In Valmora only Sentinel's bridge and the support worker may call a model API; any other lab host doing so is an AI attack agent running on a foothold. Allowlist by source, alert on the rest. ATT&CK Application Layer Protocol / Web (TA0011, T1071).",
+    "references": ["https://www.ic3.gov/PSA/2026/PSA261205", "https://attack.mitre.org/techniques/T1071/"]
+  },
+  "sigma_id": "valmora-ai-model-api-egress-t1071",
+  "enabled": true,
+  "status": "experimental",
+  "level": "critical",
+  "logsource": { "product": "valmora-lab", "category": "dns-http-egress" },
+  "detection": {
+    "model_api": { "dst_host|endswith": ["api.anthropic.com", "api.openai.com", "generativelanguage.googleapis.com", "api.mistral.ai"] },
+    "allowed_source": { "src_host": ["sentinel-bridge", "support-worker"] },
+    "condition": "model_api and not allowed_source",
+    "timeframe": "1m"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0011"], "name": ["Command and Control"] },
+    "technique": { "id": ["T1071"], "name": ["Application Layer Protocol"] }
+  },
+  "severity_budget": "exempt — critical rule, priority lane (design call 3); allowlist is the tuning, not volume suppression"
+}

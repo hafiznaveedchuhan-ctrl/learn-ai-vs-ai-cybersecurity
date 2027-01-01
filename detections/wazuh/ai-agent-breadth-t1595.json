@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "title": "AI attack agent: many techniques against many hosts in minutes",
+    "author": "Valmora SOC (step 22)",
+    "description": "One source touches many distinct hosts with several distinct ATT&CK techniques inside a few minutes. That breadth-and-speed is how an autonomous agent (ARTEX/Cairn/Strix-style) works, not a human operator. Keys on the pattern, not a tool name, so changing the tool doesn't evade it. ATT&CK Reconnaissance/Active Scanning (TA0043, T1595).",
+    "references": ["https://attack.mitre.org/techniques/T1595/", "https://www.ic3.gov/CSA/2026/261113.pdf"]
+  },
+  "sigma_id": "valmora-ai-agent-breadth-t1595",
+  "enabled": true,
+  "status": "experimental",
+  "level": "critical",
+  "logsource": { "product": "valmora-lab", "category": "correlation" },
+  "detection": {
+    "selection": { "event_class": ["attack-technique"] },
+    "condition": "selection | count(distinct technique) by src_ip >= 3 and count(distinct dst_host) by src_ip >= 5",
+    "timeframe": "5m"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0043"], "name": ["Reconnaissance"] },
+    "technique": { "id": ["T1595"], "name": ["Active Scanning"] }
+  },
+  "severity_budget": "exempt — critical rule, priority lane (design call 3); never suppressed by volume"
+}

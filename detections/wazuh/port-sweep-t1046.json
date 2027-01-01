@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "title": "TUNED: one source hitting many new ports across hosts in a short window (port sweep)",
+    "author": "Valmora SOC (step 22)",
+    "description": "The tuned replacement for the broad new-port rule. Instead of one alert per new-port connection, it fires once when a single source opens many distinct new ports across several hosts inside a minute — the real scan — and stays quiet on ordinary new connections. Keeps the true catch, drops the noise. ATT&CK Network Service Discovery (TA0007, T1046).",
+    "references": ["https://attack.mitre.org/techniques/T1046/"]
+  },
+  "sigma_id": "valmora-port-sweep-t1046",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab", "category": "firewall" },
+  "detection": {
+    "selection": { "event_class": ["connection"], "dst_port_is_new_for_host": true },
+    "condition": "selection | count(distinct dst_port) by src_ip >= 20 and count(distinct dst_host) by src_ip >= 3",
+    "timeframe": "1m"
+  },
+  "mitre": { "tactic": { "id": ["TA0007"], "name": ["Discovery"] }, "technique": { "id": ["T1046"], "name": ["Network Service Discovery"] } },
+  "severity_budget": "within budget — one alert per sweep; supersedes the broad rule"
+}
