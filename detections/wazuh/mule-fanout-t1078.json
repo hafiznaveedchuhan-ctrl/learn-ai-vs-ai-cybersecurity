@@ -1,0 +1,9 @@
+{
+  "id": "mule-fanout-t1078",
+  "title": "Money-mule fan-out: many accounts paying one receiver in minutes",
+  "description": "One receiving account (a mule or wallet) is paid by several different accounts within a short window. This is the fan-out stage of a takeover, when stolen money spreads to mule accounts before it is withdrawn. Raised from the fan-out query over synthetic transfers.",
+  "mitre": ["T1078"],
+  "level": 13,
+  "match": { "event": "transfer.fanout", "min_senders": 2, "window_minutes": 10 },
+  "group": ["fraud", "money-mule", "fan-out"]
+}

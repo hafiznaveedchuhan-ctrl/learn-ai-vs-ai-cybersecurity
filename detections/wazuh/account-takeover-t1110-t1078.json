@@ -1,0 +1,9 @@
+{
+  "id": "account-takeover-burst-t1110-t1078",
+  "title": "Account takeover: many failures across accounts, then a success from a new device",
+  "description": "A burst of failed logins against many accounts from many addresses, followed by a success from a device never seen for that account, with the OTP relayed. This is large-scale account takeover: per-login checks miss it because each address tries once, so the rule looks across accounts, devices and time.",
+  "mitre": ["T1110", "T1078"],
+  "level": 14,
+  "match": { "event": "login.scored", "min_score": 5, "signals_any": ["new device", "OTP relayed", "success after repeated failures", "account velocity"] },
+  "group": ["fraud", "account-takeover", "credential-stuffing"]
+}
