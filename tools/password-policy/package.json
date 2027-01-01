@@ -1,0 +1,10 @@
+{
+  "name": "password-policy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Step 17 defensive patterns: modern password policy, slow hashing, and throttle-based lockout for Valmora's portal.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test ./password-policy.test.ts"
+  }
+}
