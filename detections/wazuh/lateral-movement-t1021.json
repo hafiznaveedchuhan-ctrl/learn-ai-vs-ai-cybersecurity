@@ -1,0 +1,23 @@
+{
+  "metadata": {
+    "title": "Lateral movement: a host crossing a zone boundary it shouldn't",
+    "author": "Valmora SOC (step 19)",
+    "description": "The segmentation firewall logged a dropped cross-zone connection (SEG-DENY-PAY or an ACL-DENY toward a server zone) from a desktop that should never open it. That is an attacker, on a foothold, trying to move toward the payments server or another zone: ATT&CK Lateral Movement (TA0008, T1021 Remote Services).",
+    "references": ["https://attack.mitre.org/tactics/TA0008/", "https://attack.mitre.org/techniques/T1021/"]
+  },
+  "sigma_id": "valmora-lateral-movement-t1021",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab", "category": "firewall" },
+  "detection": {
+    "seg_deny": { "keywords": ["SEG-DENY-PAY", "SEG-DENY-PAY-EGRESS"] },
+    "acl_deny_to_server_zone": { "keywords": ["ACL-DENY"], "dst_zone": "servers|management" },
+    "condition": "seg_deny or acl_deny_to_server_zone",
+    "timeframe": "5m"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0008"], "name": ["Lateral Movement"] },
+    "technique": { "id": ["T1021"], "name": ["Remote Services"] }
+  }
+}
