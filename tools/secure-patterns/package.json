@@ -1,0 +1,7 @@
+{
+  "name": "valmora-secure-patterns",
+  "private": true,
+  "type": "module",
+  "description": "Step 16: the correct fix for each OWASP class on Valmora's portal, with a test that fails on the broken pattern and passes on the fix. Lift each pattern into the portal.",
+  "scripts": { "test": "node --experimental-strip-types --test" }
+}
