@@ -1,0 +1,9 @@
+{
+  "id": "otp-wrong-payee-t1111",
+  "title": "OTP tried against a different payee than it was issued for",
+  "description": "An OTP verify failed with reason 'code not valid for this amount/payee', meaning a code issued for one transfer was presented for another payee or amount. This is the signature of an OTP relay or reuse attempt.",
+  "mitre": ["T1111"],
+  "level": 12,
+  "match": { "event": "otp.verify", "reason": "code not valid for this amount/payee (relay or reuse)" },
+  "group": ["fraud", "otp", "relay"]
+}

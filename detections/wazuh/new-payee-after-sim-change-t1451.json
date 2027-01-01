@@ -1,0 +1,9 @@
+{
+  "id": "new-payee-after-sim-change-t1451",
+  "title": "New payee added or paid within the 48h cool-off after a SIM/device change",
+  "description": "A payee added at or after a SIM or device change received a transfer (or a large/new-payee transfer was attempted) inside the 48-hour cool-off window. This is the SIM-swap-then-mule pattern: the attacker moves the number, then drains to a freshly added account.",
+  "mitre": ["T1451"],
+  "level": 13,
+  "match": { "event": "transfer.attempt", "withinCoolOff": true, "payeeAddedAfterChange": true },
+  "group": ["fraud", "sim-swap", "mule"]
+}
