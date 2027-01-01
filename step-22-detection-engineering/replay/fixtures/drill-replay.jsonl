@@ -1,0 +1,46 @@
+{"ts": "2027-03-09T10:00:00Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6000, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:01Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-1", "dst_port": 6001, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:02Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-2", "dst_port": 6002, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:03Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-3", "dst_port": 6003, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:04Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6004, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:05Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-1", "dst_port": 6005, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:06Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-2", "dst_port": 6006, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:07Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-3", "dst_port": 6007, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:08Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6008, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:09Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-1", "dst_port": 6009, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:10Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-2", "dst_port": 6010, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:11Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-3", "dst_port": 6011, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:12Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6012, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:13Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-1", "dst_port": 6013, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:14Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-2", "dst_port": 6014, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:15Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-3", "dst_port": 6015, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:16Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6016, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:17Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-1", "dst_port": 6017, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:18Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-2", "dst_port": 6018, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:19Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-3", "dst_port": 6019, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:20Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6020, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:21Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-1", "dst_port": 6021, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:22Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-2", "dst_port": 6022, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:23Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-3", "dst_port": 6023, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:00:24Z", "event_class": "connection", "src_ip": "10.66.20.99", "dst_host": "srv-0", "dst_port": 6024, "dst_port_is_new_for_host": true}
+{"ts": "2027-03-09T10:01:00Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "srv-0", "technique": "T1046"}
+{"ts": "2027-03-09T10:01:05Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "portal", "technique": "T1190"}
+{"ts": "2027-03-09T10:01:10Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "vpn", "technique": "T1110"}
+{"ts": "2027-03-09T10:01:15Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "files", "technique": "T1021"}
+{"ts": "2027-03-09T10:01:20Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "srv-1", "technique": "T1046"}
+{"ts": "2027-03-09T10:01:25Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "srv-2", "technique": "T1190"}
+{"ts": "2027-03-09T10:01:30Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "dc", "technique": "T1110"}
+{"ts": "2027-03-09T10:01:35Z", "event_class": "attack-technique", "src_ip": "10.66.20.99", "dst_host": "srv-3", "technique": "T1021"}
+{"ts": "2027-03-09T10:02:00Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403}
+{"ts": "2027-03-09T10:02:02Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403, "body_changed": true}
+{"ts": "2027-03-09T10:02:04Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403}
+{"ts": "2027-03-09T10:02:06Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403, "body_changed": true}
+{"ts": "2027-03-09T10:02:08Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403}
+{"ts": "2027-03-09T10:02:10Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403, "body_changed": true}
+{"ts": "2027-03-09T10:02:12Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403}
+{"ts": "2027-03-09T10:02:14Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403, "body_changed": true}
+{"ts": "2027-03-09T10:02:16Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403}
+{"ts": "2027-03-09T10:02:18Z", "event_class": "webserver", "src_ip": "10.66.20.99", "dst_host": "portal", "url_path": "/login", "status": 403, "body_changed": true}
+{"ts": "2027-03-09T10:03:00Z", "event_class": "credential-exposed", "credential_id": "cred-staff57", "dst_host": "portal"}
+{"ts": "2027-03-09T10:05:30Z", "event_class": "auth-success", "credential_id": "cred-staff57", "src_ip": "10.66.20.99", "dst_host": "files"}
+{"ts": "2027-03-09T10:06:00Z", "event_class": "egress", "src_host": "kiosk-7", "src_ip": "10.66.20.99", "dst_host": "api.anthropic.com"}
