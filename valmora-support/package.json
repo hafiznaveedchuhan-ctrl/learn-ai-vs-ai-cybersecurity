@@ -1,0 +1,11 @@
+{
+  "name": "valmora-support",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Step 23: Valmora's AI support worker — MCP tools (proposals only), a ticket loop and an approval queue. Testable core; deploys on the Sentinel stack (Pi Durable, Better Auth, Zod).",
+  "scripts": {
+    "test": "node --experimental-strip-types --test ./test/valmora-support.test.ts",
+    "tickets": "node --experimental-strip-types ./test/run-tickets.ts"
+  }
+}
