@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "title": "Application allowlisting blocked (or would block) an unapproved program",
+    "author": "Valmora SOC (step 20)",
+    "description": "fapolicyd denied execution (teller/kiosk, enforce) or logged a would-deny (power users, permissive) for a binary outside the approved set — typically a tool run from a temp or home directory. Maps to ATT&CK T1204 User Execution: the downloaded tool a user was tricked into running.",
+    "references": ["https://attack.mitre.org/techniques/T1204/"]
+  },
+  "sigma_id": "valmora-endpoint-unapproved-binary-t1204",
+  "enabled": true,
+  "status": "experimental",
+  "level": "medium",
+  "logsource": { "product": "valmora-lab", "service": "fapolicyd" },
+  "detection": {
+    "keywords": ["fapolicyd", "dec=deny", "FAPOLICY-WOULD-DENY", "perm=execute"],
+    "condition": "keywords"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0002"], "name": ["Execution"] },
+    "technique": { "id": ["T1204"], "name": ["User Execution"] }
+  }
+}

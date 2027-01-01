@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "title": "New persistence on a desktop (startup, cron, systemd)",
+    "author": "Valmora SOC (step 20)",
+    "description": "A write to a startup, cron or systemd location on a staff desktop, from auditd (key=persistence) or the agent's file-integrity watch. That is an attacker keeping a foothold across reboots: ATT&CK T1547 Boot or Logon Autostart Execution (and T1053 Scheduled Task/Job for cron).",
+    "references": ["https://attack.mitre.org/techniques/T1547/", "https://attack.mitre.org/techniques/T1053/"]
+  },
+  "sigma_id": "valmora-endpoint-persistence-t1547",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab", "category": "file_event" },
+  "detection": {
+    "persist": { "keywords": ["key=\"persistence\""] },
+    "fim_paths": { "file|startswith": ["/etc/systemd/system/", "/etc/cron.d/", "/etc/profile.d/", "/var/spool/cron/"] },
+    "condition": "persist or fim_paths"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0003"], "name": ["Persistence"] },
+    "technique": { "id": ["T1547"], "name": ["Boot or Logon Autostart Execution"] }
+  }
+}

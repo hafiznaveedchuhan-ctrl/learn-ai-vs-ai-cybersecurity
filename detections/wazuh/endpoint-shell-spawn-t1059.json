@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "title": "A document or office app spawned a shell (endpoint)",
+    "author": "Valmora SOC (step 20)",
+    "description": "auditd saw a shell (bash/sh/dash) or interpreter executed as a child of a document, mail or office process on a staff desktop. That is the classic foothold from a clicked link or attachment: ATT&CK T1059 Command and Scripting Interpreter.",
+    "references": ["https://attack.mitre.org/techniques/T1059/"]
+  },
+  "sigma_id": "valmora-endpoint-shell-spawn-t1059",
+  "enabled": true,
+  "status": "experimental",
+  "level": "high",
+  "logsource": { "product": "valmora-lab", "category": "process_creation" },
+  "detection": {
+    "audit_exec": { "keywords": ["key=\"exec\"", "key=\"shell_exec\"", "type=EXECVE"] },
+    "shell_child": { "parent_process|endswith": ["soffice.bin", "thunderbird", "evolution", "firefox", "chromium"], "process|endswith": ["/bash", "/sh", "/dash", "/python3"] },
+    "condition": "audit_exec and shell_child"
+  },
+  "mitre": {
+    "tactic": { "id": ["TA0002"], "name": ["Execution"] },
+    "technique": { "id": ["T1059"], "name": ["Command and Scripting Interpreter"] }
+  }
+}
