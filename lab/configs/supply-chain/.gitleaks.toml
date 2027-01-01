@@ -1,0 +1,23 @@
+# gitleaks config for the Valmora repos (step 21). Extends the default rules with a few project-specific
+# patterns and an allowlist for the deliberately-fake placeholders in this bootcamp.
+title = "Valmora gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "valmora-better-auth-secret"
+description = "Better Auth secret (step 11) must never be committed"
+regex = '''(?i)better[_-]?auth[_-]?secret\s*[:=]\s*['"][0-9a-zA-Z/+=]{32,}['"]'''
+keywords = ["better_auth_secret", "better-auth-secret"]
+
+[[rules]]
+id = "valmora-bridge-signing-key"
+description = "Bridge HMAC signing key (step 14)"
+regex = '''(?i)bridge[_-]?signing[_-]?key\s*[:=]\s*['"][0-9a-fA-F]{32,}['"]'''
+keywords = ["bridge_signing_key"]
+
+[allowlist]
+description = "Deliberately fake placeholders used in the bootcamp docs and examples"
+regexes = ['''PLACEHOLDER_[A-Z_]+''', '''PASTE-[A-Z-]+''', '''p=PLACEHOLDER_PUBLIC_KEY_BASE64''']
+paths = ['''\.dev\.vars\.example$''', '''.*\.md$''']
